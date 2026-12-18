@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Install &amp; FAQ — Project Zest</title><meta name="description" content="How to install Project Zest step by step, plus answers to the most common questions.">
+<script src="boot.js?v=223"></script>
+<link rel="preload" as="style" href="style.css?v=223">
+<link rel="stylesheet" href="critical.css?v=223">
+<noscript><link rel="stylesheet" href="style.css?v=223"></noscript>
+<script src="style-loader.js?v=223" defer></script>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Project Zest">
+<meta property="og:description" content="Flagship Power. Engineered by Zest.">
+<meta property="og:image" content="https://projectzest.velytz.workers.dev/og.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630"><meta property="og:image:alt" content="Project Zest: flagship One UI experience by Zest"><meta name="twitter:image:alt" content="Project Zest: flagship One UI experience by Zest"><meta property="og:site_name" content="Project Zest"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:image" content="https://projectzest.velytz.workers.dev/og.jpg"><meta name="twitter:title" content="Install &amp; FAQ — Project Zest"><meta name="twitter:description" content="How to install Project Zest step by step, plus answers to the most common questions."><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1a0a44">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script defer src="config.js?v=223"></script>
+
+<link rel="stylesheet" href="install.css?v=223">
+<link rel="alternate" type="application/rss+xml" title="Project Zest" href="https://zestest.velytz.workers.dev/rss">
+<meta property="og:url" content="https://projectzest.velytz.workers.dev/install.html"><link rel="canonical" href="https://projectzest.velytz.workers.dev/install.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projectzest.velytz.workers.dev/"},{"@type":"ListItem","position":2,"name":"Install & FAQ","item":"https://projectzest.velytz.workers.dev/install.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which phones are supported?","acceptedAnswer":{"@type":"Answer","text":"Samsung Galaxy A23 (SM-A235F) Supported Phones"}},{"@type":"Question","name":"Will my data be erased?","acceptedAnswer":{"@type":"Answer","text":"Yes. Unlocking the bootloader factory resets your phone, and wiping the partitions in TWRP erases everything again. Back up all your data before you start."}},{"@type":"Question","name":"Which recovery should I use?","acceptedAnswer":{"@type":"Answer","text":"You can use TWRP or OrangeFox. The steps in this guide were written for TWRP."}},{"@type":"Question","name":"How do I update the ROM?","acceptedAnswer":{"@type":"Answer","text":"Read the release notes of the new build first. If they say a clean install is needed, repeat the wipe and flash steps above. Otherwise, back up your data, boot into recovery and flash the new zip over the current system without wiping Data. If something misbehaves afterwards, do a clean install."}},{"@type":"Question","name":"How do I check that my download is not corrupted?","acceptedAnswer":{"@type":"Answer","text":"Every build in the ROM list shows a SHA256 code. After downloading, calculate the SHA256 of the zip and compare. On Windows use certutil -hashfile file.zip SHA256. On Linux or Mac use sha256sum file.zip. If the codes are different, download the file again."}},{"@type":"Question","name":"Will I lose my warranty?","acceptedAnswer":{"@type":"Answer","text":"Most likely yes. Unlocking the bootloader permanently trips Knox, and Samsung may refuse warranty service afterwards. Samsung Pay and Secure Folder also stop working."}},{"@type":"Question","name":"Can I go back to the stock firmware?","acceptedAnswer":{"@type":"Answer","text":"Yes. Download the official firmware for your exact model, boot into Download mode and flash it with Odin. Back up first, because a clean flash erases your data. The Knox flag stays tripped."}},{"@type":"Question","name":"Where can I report a problem?","acceptedAnswer":{"@type":"Answer","text":"Join us on Telegram (the link is at the bottom of this page) and tell us your phone model, the step you were on, and what went wrong."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav><div class="wrap">
+  <a class="logo" href="index.html"><i>Z</i> Project <b>Zest</b></a>
+  <button class="menu" id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+  <div class="links" id="links"><a href="index.html"><i aria-hidden="true">🏠</i>Home</a><a href="about.html"><i aria-hidden="true">👤</i>The Contributor</a><a href="features.html"><i aria-hidden="true">✨</i>Features</a><a href="hub.html"><i aria-hidden="true">🎛️</i>ProjectZesT Settings</a><a href="screenshots.html"><i aria-hidden="true">🖼️</i>Screenshots</a><a href="supported.html"><i aria-hidden="true">📱</i>Supported Phones</a><a href="settings.html"><i aria-hidden="true">⚙️</i>Settings</a><a href="install.html" class="on" aria-current="page"><i aria-hidden="true">📘</i>Install &amp; FAQ</a><a href="chat.html"><i aria-hidden="true">💬</i>ZesT community</a><a href="download.html"><i aria-hidden="true">⬇️</i>Get Project Zest</a></div>
+</div></nav>
+
+<main id="main" tabindex="-1">
+<section id="install"><div class="wrap"><div class="ig">
+  <div class="ig-head rv"><div class="kicker">GETTING STARTED</div><h1 class="t2">Installation Guide</h1><p class="muted">Last updated: <time id="updated" datetime="2026-12-03">December 3, 2026</time></p></div>
+  <div class="card rv ig-warn" role="note"><h3>Before you start</h3><p>Flashing a custom ROM is done at your own risk. Unlocking the bootloader trips Knox permanently on Samsung phones, which can void the warranty and turn off Samsung Pay and Secure Folder.</p><p>Project Zest is an independent community project. It is not affiliated with or endorsed by Samsung.</p></div>
+  <!-- Steps: replace each "Details will be added soon." with tested instructions -->
+  <ol class="ig-steps">
+    <li class="card rv"><span class="ig-n" aria-hidden="true">1</span><div><h3>Requirements</h3><p>Get everything ready before you start.</p><ul class="sub"><li>A PC with a USB cable, Odin, and the platform-tools folder (ADB &amp; Fastboot)</li><li>TWRP or OrangeFox</li><li>VBMeta Disabler</li><li>The ROM zip</li><li>Optional: an SD Card or USB OTG drive to keep the files on</li></ul></div></li>
+    <li class="card rv"><span class="ig-n" aria-hidden="true">2</span><div><h3>Back up your data</h3><p>Back up all your data first. Unlocking the bootloader factory resets your phone, so everything on it will be erased. Follow the steps in order and read each one carefully before you do it.</p></div></li>
+    <li class="card rv"><span class="ig-n" aria-hidden="true">3</span><div><h3>Unlock the bootloader</h3><ol class="sub"><li>Turn on Developer options: go to Settings &gt; About phone &gt; Software information and tap Build number 7 times until “You are now a developer” appears.</li><li>Go to Settings &gt; Developer options and turn on OEM unlock.</li><li>Boot into Download mode: hold Volume Up + Volume Down, then connect the phone to your PC with a USB cable.</li><li>Confirm the unlock on the phone’s screen. It will reset and reboot with the bootloader unlocked.</li></ol></div></li>
+    <li class="card rv"><span class="ig-n" aria-hidden="true">4</span><div><h3>Install a recovery</h3><ol class="sub"><li>Flash TWRP or OrangeFox with Odin.</li><li>After flashing, hold Volume Up + Power to boot into recovery.</li></ol></div></li>
+    <li class="card rv"><span class="ig-n" aria-hidden="true">5</span><div><h3>Wipe partitions</h3><ol class="sub"><li>In TWRP, go to Wipe &gt; Advanced Wipe.</li><li>Select all partitions except SD Card and USB OTG, then swipe to wipe.</li></ol></div></li>
+    <li class="card rv"><span class="ig-n" aria-hidden="true">6</span><div><h3>Flash the ROM</h3><ol class="sub"><li>Go to TWRP.</li><li>Tap Install.</li><li>Select the ROM zip.</li><li>Swipe to flash.</li><li>Format data (optional).</li></ol></div></li>
+    <li class="card rv"><span class="ig-n" aria-hidden="true">7</span><div><h3>After installation</h3><ol class="sub"><li>Boot into the system and finish the first-time setup.</li></ol></div></li>
+    <li class="card rv"><span class="ig-n" aria-hidden="true">8</span><div><h3>Troubleshooting</h3><ul class="sub"><li>Odin does not see the phone: install the Samsung USB drivers, try another cable or USB port, then boot into Download mode again.</li><li>The phone shows “Only official released binaries are allowed to be flashed”: OEM unlock is still off. Turn it on in Developer options and unlock the bootloader again.</li><li>Recovery does not open and the phone starts the stock system: untick Auto Reboot in Odin, then hold Volume Up + Power as soon as the screen turns off after flashing.</li><li>The ROM zip fails to install: download it again and compare its SHA256 with the one shown in the ROM list.</li><li>Stuck on the Samsung logo or in a bootloop: boot into recovery, format Data, flash the VBMeta Disabler, then flash the ROM again.</li><li>Still stuck: ask on Telegram and include your phone model, the ROM version, the step you were on, and the recovery log (TWRP: Advanced &gt; Copy Log).</li></ul></div></li>
+  </ol>
+
+  <div class="ig-head rv" id="faq"><div class="kicker">FAQ</div><h2>Frequently Asked Questions</h2></div>
+  <!-- Questions: copy a <details> block to add one -->
+  <div class="ig-faq">
+    <details class="card rv"><summary>Which phones are supported?</summary><div class="ig-a"><p>Samsung Galaxy A23 (SM-A235F)</p><a href="supported.html">Supported Phones</a></div></details>
+    <details class="card rv"><summary>Will my data be erased?</summary><div class="ig-a"><p>Yes. Unlocking the bootloader factory resets your phone, and wiping the partitions in TWRP erases everything again. Back up all your data before you start.</p></div></details>
+    <details class="card rv"><summary>Which recovery should I use?</summary><div class="ig-a"><p>You can use TWRP or OrangeFox. The steps in this guide were written for TWRP.</p></div></details>
+    <details class="card rv"><summary>How do I update the ROM?</summary><div class="ig-a"><p>Read the release notes of the new build first. If they say a clean install is needed, repeat the wipe and flash steps above.</p><p>Otherwise, back up your data, boot into recovery and flash the new zip over the current system without wiping Data. If something misbehaves afterwards, do a clean install.</p></div></details>
+    <details class="card rv"><summary>How do I check that my download is not corrupted?</summary><div class="ig-a"><p>Every build in the ROM list shows a SHA256 code. After downloading, calculate the SHA256 of the zip and compare. On Windows use certutil -hashfile file.zip SHA256. On Linux or Mac use sha256sum file.zip.</p><p>If the codes are different, download the file again.</p></div></details>
+    <details class="card rv"><summary>Will I lose my warranty?</summary><div class="ig-a"><p>Most likely yes. Unlocking the bootloader permanently trips Knox, and Samsung may refuse warranty service afterwards. Samsung Pay and Secure Folder also stop working.</p></div></details>
+    <details class="card rv"><summary>Can I go back to the stock firmware?</summary><div class="ig-a"><p>Yes. Download the official firmware for your exact model, boot into Download mode and flash it with Odin. Back up first, because a clean flash erases your data. The Knox flag stays tripped.</p></div></details>
+    <details class="card rv"><summary>Where can I report a problem?</summary><div class="ig-a"><p>Join us on Telegram (the link is at the bottom of this page) and tell us your phone model, the step you were on, and what went wrong.</p></div></details>
+  </div>
+</div></div></section>
+</main>
+
+<footer><div class="wrap">
+  <div class="logo flogo"><i>Z</i> Project <b>Zest</b></div>
+  Made with ❤️ by <b>Zest</b> • Flagship Custom ROM Engineering &amp; Original Android Innovations.<br>
+  © Project Zest. Independent community project.<br>Not affiliated with or endorsed by Samsung.<br><a href="https://t.me/solstice081" target="_blank" rel="noopener" class="flink">Want to try the ROMs? Join on Telegram</a><br><a href="privacy.html" class="flink" lang="ar">الخصوصية</a> • <a href="addons.html" class="flink" lang="ar">الإضافات</a> • <a href="https://zestest.velytz.workers.dev/rss" class="flink">RSS</a>
+</div></footer>
+
+<script defer src="feature-flags.js?v=223"></script>
+<script defer src="perf-engine.js?v=223"></script>
+<script defer src="rum.js?v=223"></script>
+<script defer src="app.js?v=223"></script>
+
+<script defer src="ui.js?v=223"></script>
+<script src="fx-loader.js?v=223" defer></script>
+<script defer src="queue.js?v=223"></script>
+<script defer src="suggest.js?v=223"></script>
+<script defer src="banner.js?v=223"></script>
+<script defer src="resilience.js?v=223"></script>
+<script defer src="lang.js?v=223"></script>
+<script defer src="install.js?v=223"></script>
+<script defer src="install-extras.js?v=223"></script>
+<script defer src="sw-register.js?v=223"></script>
+<script defer src="site-msg.js?v=223"></script>
+</body>
+</html>

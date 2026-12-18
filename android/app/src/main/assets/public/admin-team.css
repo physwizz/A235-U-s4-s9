@@ -1,0 +1,7 @@
+/* Team management enhancements; classic admin.css remains untouched. */
+body.adm #sec-team .team-member{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+body.adm #sec-team .team-member:last-child{border-bottom:0}
+body.adm #sec-team .team-member-info{display:grid;gap:4px;min-width:0}
+body.adm #sec-team .team-member-info small{color:var(--muted)}
+body.adm #sec-team .team-member .btn{flex:none}
+body.adm #sec-team .field{max-width:100%}

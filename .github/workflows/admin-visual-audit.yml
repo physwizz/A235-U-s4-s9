@@ -1,0 +1,32 @@
+# Manual visual + accessibility smoke check (mocked API, no secrets, no deployment).
+name: Visual audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright && npx playwright install --with-deps chromium
+      - name: Serve the site and run both audits
+        run: |
+          python3 -m http.server 8123 >/dev/null 2>&1 &
+          sleep 2
+          node tools/admin-visual-audit.mjs http://localhost:8123/admin.html admin home,releases,security,tools | tee admin-audit.txt
+          node tools/site-visual-audit.mjs http://localhost:8123 site index.html,download.html,chat.html,settings.html,hub.html | tee site-audit.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-audit
+          path: |
+            /tmp/shots
+            admin-audit.txt
+            site-audit.txt

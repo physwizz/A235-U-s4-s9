@@ -1,0 +1,5 @@
+#!/bin/sh
+# Installed by `npm install` (package.json "prepare"). Refuses a commit when the generated files are stale.
+set -e
+python3 tools/build-admin-css.py --check || { echo "-> run: python3 tools/build-admin-css.py && python3 tools/build.py --bump"; exit 1; }
+python3 tools/build.py --check || { echo "-> run: python3 tools/build.py --bump"; exit 1; }

@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+# admin.html is kept out of search by noindex (meta tag + X-Robots-Tag header). A Disallow here would stop crawlers
+# from reading that noindex, and would announce where the panel is.
+Disallow: /offline.html
+
+Sitemap: https://projectzest.velytz.workers.dev/sitemap.xml

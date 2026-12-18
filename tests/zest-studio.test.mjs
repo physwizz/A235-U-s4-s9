@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {STUDIO_VERSION,DEFAULT_WORKFLOWS,PLUGINS,safeParse,validateBackup,summarizeEvents,matchCommands,validateWorkspace} from '../zest-studio-core.js';
+test('Studio release metadata and starter catalog are stable',()=>{assert.equal(STUDIO_VERSION,217);assert.equal(DEFAULT_WORKFLOWS.length,2);assert.ok(PLUGINS.length>=3)});
+test('safeParse falls back on malformed input',()=>{assert.deepEqual(safeParse('{bad',[]),[]);assert.equal(safeParse('{"x":2}',{}).x,2)});
+test('settings backup accepts only known schema and allowlisted scalar values',()=>{assert.equal(validateBackup({}).ok,false);const r=validateBackup({schema:'zest-studio-backup-v1',settings:{zestStudioAccent:'#abc',secret:'do-not-import',zFont:'large'}});assert.equal(r.ok,true);assert.deepEqual(r.settings,{zestStudioAccent:'#abc',zFont:'large'})});
+test('event summaries count only valid event types',()=>{assert.deepEqual(summarizeEvents([{type:'open'},{type:'open'},{type:'click'},{}]),{open:2,click:1})});
+test('global search is case-insensitive and searches tags',()=>{const rows=[{name:'Performance',description:'Metrics',tags:['speed']},{name:'Privacy',description:'Local data',tags:['security']}];assert.deepEqual(matchCommands('SPEED',rows),[rows[0]]);assert.equal(matchCommands('',rows).length,2)});
+test('workspace import rejects invalid files and sanitizes imported collections',()=>{assert.equal(validateWorkspace({}).ok,false);const r=validateWorkspace({schema:'zest-studio-sync-v1',data:{events:[{type:'open',detail:'x'.repeat(500)}],workflows:[{id:'x',name:'X',enabled:true}],notes:[{title:'N',body:'B'}],plugins:{'quick-notes':true,'unknown-plugin':true},permissions:{'unknown-plugin':['admin']},aiEndpoint:'javascript:alert(1)'}});assert.equal(r.ok,true);assert.equal(r.data.events[0].detail.length,120);assert.deepEqual(r.data.permissions['quick-notes'],['local-notes']);assert.equal(r.data.aiEndpoint,'')});

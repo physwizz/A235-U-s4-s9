@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Android 12+: the system splash screen would show the launcher icon (cropped into a circle) before the page.
+         Make it a plain dark screen with an invisible icon, so only the site's own screen is ever seen. -->
+    <style name="Theme.Zest" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/zest_bg</item>
+        <item name="android:colorBackground">@color/zest_bg</item>
+        <item name="android:statusBarColor">@color/zest_bg</item>
+        <item name="android:navigationBarColor">@color/zest_bg</item>
+        <item name="android:windowSplashScreenBackground">@color/zest_bg</item>
+        <item name="android:windowSplashScreenAnimatedIcon">@drawable/zest_splash_blank</item>
+        <item name="android:windowSplashScreenAnimationDuration">0</item>
+    </style>
+</resources>

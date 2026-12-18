@@ -1,0 +1,47 @@
+# Repeatable real-browser performance benchmark. Runs against the deployed site;
+# it does not deploy code. Reports are retained even when a budget fails.
+name: Lighthouse
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 6 * * 1'
+permissions:
+  contents: read
+env:
+  MIN_PERFORMANCE: '0.9'
+  MIN_ACCESSIBILITY: '0.9'
+  MIN_BEST_PRACTICES: '0.9'
+  MIN_SEO: '0.9'
+  MAX_LCP_MS: '2500'
+  MAX_CLS: '0.1'
+  MAX_TBT_MS: '200'
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install Lighthouse
+        run: npm install --no-save --no-package-lock lighthouse@12
+      - name: Create report directory
+        run: mkdir -p lighthouse-reports
+      - name: Audit home page (mobile)
+        run: npx lighthouse@12 https://projectzest.velytz.workers.dev/ --form-factor=mobile --output html --output json --output-path=./lighthouse-reports/home-mobile --chrome-flags="--headless=new --no-sandbox"
+      - name: Audit home page (desktop)
+        run: npx lighthouse@12 https://projectzest.velytz.workers.dev/ --preset=desktop --output html --output json --output-path=./lighthouse-reports/home-desktop --chrome-flags="--headless=new --no-sandbox"
+      - name: Audit chat page (mobile)
+        run: npx lighthouse@12 https://projectzest.velytz.workers.dev/chat.html --form-factor=mobile --output html --output json --output-path=./lighthouse-reports/chat-mobile --chrome-flags="--headless=new --no-sandbox"
+      - name: Audit features page (mobile)
+        run: npx lighthouse@12 https://projectzest.velytz.workers.dev/features.html --form-factor=mobile --output html --output json --output-path=./lighthouse-reports/features-mobile --chrome-flags="--headless=new --no-sandbox"
+      - name: Enforce performance budgets
+        run: node tools/lighthouse-budget.mjs lighthouse-reports/*.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: project-zest-lighthouse-reports
+          path: lighthouse-reports/
+          if-no-files-found: warn
+          retention-days: 30

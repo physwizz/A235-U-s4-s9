@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="files_bg">#F6F1E7</color>
+    <color name="widget_bg">#FFFDF8</color>
+    <color name="widget_text">#2B2620</color>
+    <color name="widget_sub">#6B6256</color>
+    <color name="widget_accent">#0F766E</color>
+    <color name="widget_bad">#B4532A</color>
+    <color name="widget_warn">#B7791F</color>
+    <color name="ic_launcher_bg">#1E3A8A</color>
+    <!-- alternate launcher icons (Settings > App icon) -->
+    <color name="ic_a_paper_bg">#F6F1E7</color>
+    <color name="ic_a_midnight_bg">#0B1220</color>
+    <color name="ic_a_sunset_bg">#9D174D</color>
+    <color name="ic_a_forest_bg">#14532D</color>
+    <color name="ic_a_terminal_bg">#050A05</color>
+    <color name="ic_a_folder_bg">#1F2937</color>
+    <color name="ic_a_mono_bg">#FFFFFF</color>
+    <color name="ic_a_neon_bg">#1E0A3C</color>
+    <color name="ic_a_ocean_bg">#0C4A6E</color>
+    <color name="ic_a_royal_bg">#1D4ED8</color>
+    <color name="ic_a_sky_bg">#7DD3FC</color>
+    <color name="ic_a_navy_bg">#0A1F44</color>
+    <color name="ic_a_cobalt_bg">#1E40AF</color>
+    <color name="ic_a_diamond_bg">#DBEAFE</color>
+    <color name="ic_a_stripes_bg">#1E3A8A</color>
+    <color name="ic_a_orbit_bg">#0F172A</color>
+    <color name="ic_a_shield_bg">#1E40AF</color>
+    <color name="ic_a_bolt_bg">#2563EB</color>
+    <color name="ic_a_dusk_bg">#172554</color>
+</resources>

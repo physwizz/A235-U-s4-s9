@@ -1,0 +1,64 @@
+# Records the baseline profile of the Admin and Site apps on an emulator, the same way as files-baseline-profile.yml.
+# Run it by hand (Actions -> Admin + Site baseline profile -> Run workflow). Each recorded profile replaces
+# android-<app>/app/src/main/baseline-prof.txt and is committed to the same branch.
+name: Admin + Site baseline profile
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      # one at a time: both jobs push to the same branch
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        app: [admin, site]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+      - name: Record on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: default
+          disable-animations: true
+          working-directory: android-${{ matrix.app }}
+          script: gradle -PzileProfile :baselineprofile:connectedBenchmarkAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.projectzest.${{ matrix.app }}.baselineprofile.ZestProfile --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.app }}-baseline-profile
+          path: android-${{ matrix.app }}/baselineprofile/build/outputs/connected_android_test_additional_output/**/*.txt
+          if-no-files-found: error
+      - name: Use the recorded profile
+        run: |
+          f=$(find android-${{ matrix.app }}/baselineprofile/build/outputs/connected_android_test_additional_output -name '*-baseline-prof.txt' | head -n 1)
+          test -n "$f" || { echo "no recorded profile found"; exit 1; }
+          test "$(wc -l < "$f")" -gt 100 || { echo "recorded profile is too small: $(wc -l < "$f") lines"; exit 1; }
+          cp "$f" android-${{ matrix.app }}/app/src/main/baseline-prof.txt
+      - name: Commit it
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add android-${{ matrix.app }}/app/src/main/baseline-prof.txt
+          if git diff --cached --quiet; then echo "profile unchanged"; exit 0; fi
+          git commit -m "${{ matrix.app }}: recorded baseline profile"
+          git pull --rebase
+          git push

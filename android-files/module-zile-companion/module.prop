@@ -1,0 +1,7 @@
+id=zile-companion
+name=Zile Companion
+version=v1.1
+versionCode=2
+author=Zile
+description=Gives Zile (com.projectzest.files) its extra permissions at every boot. Does not touch /system.
+updateJson=https://raw.githubusercontent.com/blxyzY/Project-Zest/main/android-files/zile-companion-update.json

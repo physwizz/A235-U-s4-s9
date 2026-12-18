@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zest Launcher</string>
+    <string name="lock_service_label">قفل الشاشة (Zest)</string>
+    <string name="lock_service_desc">بتستخدم بس لقفل الشاشة بضغطتين على فراغ في الرئيسية. مبتقرأ ولا بتسجّل أي حاجة من الشاشة.</string>
+</resources>

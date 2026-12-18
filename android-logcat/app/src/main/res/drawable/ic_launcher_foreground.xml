@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.82" android:scaleY="0.82">
+        <!-- نافذة التيرمنال الزجاجية -->
+        <path android:fillColor="#1FFFFFFF" android:strokeColor="#8CFFFFFF" android:strokeWidth="1.4"
+            android:pathData="M34,22H74A14,14 0 0 1 88,36V72A14,14 0 0 1 74,86H34A14,14 0 0 1 20,72V36A14,14 0 0 1 34,22Z" />
+        <!-- شريط العنوان -->
+        <path android:fillColor="#1AFFFFFF"
+            android:pathData="M20,36A14,14 0 0 1 34,22H74A14,14 0 0 1 88,36V40H20Z" />
+        <!-- النقط -->
+        <path android:fillColor="#F87171" android:pathData="M28.8,33a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0" />
+        <path android:fillColor="#FBBF24" android:pathData="M35.8,33a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0" />
+        <path android:fillColor="#34D399" android:pathData="M42.8,33a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0" />
+        <!-- حرف Z -->
+        <group android:translateX="15.84" android:translateY="28.1" android:scaleX="0.58" android:scaleY="0.58">
+            <path android:fillColor="#FFFFFF" android:pathData="M30,36H74V43.5L44,66.5H75V74H29V66.5L59,43.5H30Z" />
+        </group>
+        <!-- المؤشر -->
+        <path android:pathData="M67,69H78A2,2 0 0 1 80,71V72.5A2,2 0 0 1 78,74.5H67A2,2 0 0 1 65,72.5V71A2,2 0 0 1 67,69Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="65" android:startY="69" android:endX="80" android:endY="74.5">
+                    <item android:offset="0" android:color="#10B981" />
+                    <item android:offset="1" android:color="#BEF264" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+</vector>

@@ -1,0 +1,10 @@
+{
+  "_comment": "Upper limits for tools/check-benchmark.py. Key = test name in ZileBenchmarks.kt, then metric.statistic as written in benchmarkData.json. CI runs on a shared x86 emulator, which is slower and noisier than a phone: these are 'something got clearly worse' limits, not goals. Tune them after the first 3-4 runs on main (take the worst value you saw and add about 25 percent).",
+  "startupCold": {
+    "timeToInitialDisplayMs.median": 2500
+  },
+  "scrollFolder": {
+    "frameDurationCpuMs.P95": 40,
+    "frameOverrunMs.P95": 30
+  }
+}

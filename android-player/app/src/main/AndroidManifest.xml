@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- قراءة الأغاني من الجهاز (Android 13+ بيستخدم READ_MEDIA_AUDIO، الأقدم READ_EXTERNAL_STORAGE) -->
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <!-- مسح الأغاني على أندرويد 9 وأقدم (الأحدث بيستخدم نافذة تأكيد النظام) -->
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
+    <!-- تشغيل في الخلفية + إشعار التحكم -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- يمنع الجهاز من النوم أثناء تشغيل ملف محلي والشاشة مقفولة (ExoPlayer WAKE_MODE_LOCAL) -->
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- الـ Equalizer (AudioEffect) -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <!-- مفيش صلاحية INTERNET: المشغّل أوفلاين بالكامل -->
+
+    <application
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:enableOnBackInvokedCallback="true"
+        android:localeConfig="@xml/locales_config"
+        android:theme="@style/Theme.ZestPlayer">
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Shortcuts بالضغطة المطوّلة على الأيقونة: كمّل التشغيل / عشوائي للكل -->
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+            <!-- فتح أي ملف صوتي من تطبيق تاني (مدير ملفات، واتساب...) بـ Zplayer -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="audio/*" />
+                <data android:mimeType="application/ogg" />
+            </intent-filter>
+        </activity>
+        <!-- MediaSessionService: لازم exported + الـ action ده عشان النظام والبلوتوث وأزرار القفل يوصلوا للـ session -->
+        <service android:name=".PlayerService" android:exported="true" android:foregroundServiceType="mediaPlayback">
+            <intent-filter>
+                <action android:name="androidx.media3.session.MediaSessionService" />
+            </intent-filter>
+        </service>
+
+        <!-- ضغطة Play/Pause من البلوتوث أو السماعة والتطبيق مقفول: Media3 بيشغّل الخدمة وبينادي onPlaybackResumption -->
+        <receiver android:name="androidx.media3.session.MediaButtonReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Widget الشاشة الرئيسية. الـ provider بيستقبل تحديثات النظام بس، وأوامر الأزرار بتروح لـ receiver مش exported -->
+        <receiver android:name=".PlayerWidgetProvider" android:exported="true" android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/player_widget_info" />
+        </receiver>
+        <receiver android:name=".ShuffleAllWidgetProvider" android:exported="true" android:label="@string/shuffle_all">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/shuffle_widget_info" />
+        </receiver>
+        <receiver android:name=".ShuffleFavWidgetProvider" android:exported="true" android:label="@string/shuffle_favorites">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/shuffle_fav_widget_info" />
+        </receiver>
+        <receiver android:name=".SleepWidgetProvider" android:exported="true" android:label="@string/sleep_timer">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/sleep_widget_info" />
+        </receiver>
+        <receiver android:name=".WidgetControlReceiver" android:exported="false" />
+
+        <!-- Quick Settings tile: تشغيل/إيقاف بضغطة -->
+        <service
+            android:name=".PlayerTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_zest"
+            android:label="@string/app_name"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".ShuffleTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_w_shuffle"
+            android:label="@string/shuffle_all"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

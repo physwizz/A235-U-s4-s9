@@ -1,0 +1,7 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp" android:height="48dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FF3B82F6" android:pathData="M12,12m-11,0a11,11 0 1,1 22,0a11,11 0 1,1 -22,0"/>
+    <!-- نقطة بتنبض -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M12,12m-2,0a2,2 0 1,1 4,0a2,2 0 1,1 -4,0"/>
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.6" android:pathData="M12,7a5,5 0 1,0 0.01,0z"/>
+</vector>

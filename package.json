@@ -1,0 +1,36 @@
+{
+  "name": "project-zest",
+  "private": true,
+  "description": "Project Zest website + zestest Worker",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:api": "cd zestest && wrangler dev",
+    "check": "python3 tools/check.py",
+    "test": "node --test",
+    "bump": "python3 tools/build.py --bump",
+    "prepare": "git config core.hooksPath .githooks || true",
+    "deploy:site": "wrangler deploy",
+    "deploy:api": "cd zestest && wrangler deploy",
+    "verify": "npm run check && npm run architecture:check && npm run lint:strict && npm test",
+    "deploy": "npm run verify && npm run deploy:api && npm run deploy:site",
+    "lint": "eslint .",
+    "lint:strict": "eslint . --max-warnings 0",
+    "release": "bash tools/release.sh",
+    "foundation": "python3 tools/foundation.py",
+    "benchmark:budget": "node tools/lighthouse-budget.mjs lighthouse-reports/*.json",
+    "architecture:check": "python3 tools/check-architecture.py",
+    "architecture:snapshot": "python3 tools/check-architecture.py --refresh-android-snapshot",
+    "staging:smoke": "python3 tools/staging-smoke.py",
+    "bundle:admin-css": "python3 tools/build-admin-css.py",
+    "audit:admin": "node tools/admin-visual-audit.mjs http://localhost:8123/admin.html admin",
+    "audit:site": "node tools/site-visual-audit.mjs http://localhost:8123 site"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0",
+    "eslint": "^9.0.0"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

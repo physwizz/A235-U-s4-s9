@@ -1,0 +1,8 @@
+.langs.acc{max-width:420px;gap:10px}
+.langs.acc .acc-h{display:flex;align-items:center;gap:10px;width:100%;text-align:start}
+.langs.acc .acc-t{flex:1;font-weight:600}
+.langs.acc .acc-v{opacity:.75;font-size:.92rem}
+.langs.acc .acc-c{transition:transform .2s}
+.langs.acc .acc-h[aria-expanded="true"] .acc-c{transform:rotate(180deg)}
+.langs.acc .opts{display:grid;gap:10px}
+.langs.acc .opts[hidden]{display:none}

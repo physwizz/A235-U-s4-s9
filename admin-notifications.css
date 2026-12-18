@@ -1,0 +1,11 @@
+/* Phase 5 notification center styles; keeps protected legacy admin.css untouched. */
+body.adm .an-card{max-width:none}
+body.adm .an-setting{display:flex;align-items:center;gap:9px;margin:12px 0;color:var(--muted)}
+body.adm .an-setting input{width:18px;height:18px;accent-color:var(--a)}
+body.adm .an-list{display:grid;gap:8px;margin-top:12px}
+body.adm .an-item{display:grid;gap:5px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0}
+body.adm .an-item small{color:var(--muted);overflow-wrap:anywhere}
+body.adm .an-item[data-state="ok"]{border-inline-start:3px solid #16a34a}
+body.adm .an-item[data-state="warn"]{border-inline-start:3px solid #d97706}
+body.adm .an-item[data-state="bad"]{border-inline-start:3px solid #dc2626}
+@media(prefers-reduced-motion:reduce){body.adm .an-card *{transition:none!important;animation:none!important}}

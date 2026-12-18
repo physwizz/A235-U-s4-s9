@@ -1,0 +1,11 @@
+Zile is a file manager for Android with an optional root mode. Without root it browses and edits your shared storage; with root it also reaches protected folders.
+
+Browsing: tabs, list or grid with thumbnails, search (with an instant name index), sort, filter by type, colour tags, favourites, a two-pane view on tablets, foldables and DeX, hardware keyboard shortcuts and mouse right click.
+
+File operations: copy, cut, paste, rename, bulk rename with preview, zip / tar / 7z, archive browsing, a trash with Undo, a duplicate finder, and Organize / Deep clean rules that can run on a schedule.
+
+Editing: a text editor that shows a diff before every save, hex and text viewers, APK info, file hashes.
+
+Root tools (only with root): permissions and SELinux, module manager, system properties, boot image tools and more. Every root action is written to a tamper-evident audit log.
+
+Privacy: Zile does not declare the INTERNET permission, so Android itself stops it from sending anything over the network. The "Privacy" page lists every permission and why it is needed.

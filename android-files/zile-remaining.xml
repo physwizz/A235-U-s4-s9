@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Zile (was Zest Files) - ideas from the chosen list that are NOT built yet (2 of 57).
+  id     = the idea number from the chat (same numbers as zest-files-roadmap.xml)
+  root   = true (needs su) | optional (works without root, more with it) | false (no root needed)
+  effort = easy | medium | hard (rough size of the work)
+  how    = short note on how to build it
+  Built in the latest code (not compiled on Android yet): 4 17 21 48 55 64 75 (see android-files/PROGRESS.md).
+-->
+<roadmap app="Zile" package="com.projectzest.files" status="remaining" count="2">
+
+  <!-- Already built (55): 1 2 4 5 8 9 10 11 12 13 14 15 17 19 20 21 22 23 24 25 27 28 33 34 35 36 39 40 41 42 43 44 46 47 48 49 50 51 52 53 55 56 57 58 61 62 63 64 65 69 70 71 72 74 75 -->
+  <done count="55" ids="1 2 4 5 8 9 10 11 12 13 14 15 17 19 20 21 22 23 24 25 27 28 33 34 35 36 39 40 41 42 43 44 46 47 48 49 50 51 52 53 55 56 57 58 61 62 63 64 65 69 70 71 72 74 75"/>
+
+  <!-- ===================== Network ===================== -->
+  <group name="network">
+    <feature id="18" root="optional" effort="hard">
+      <title lang="en">Wi-Fi File Transfer Server</title>
+      <title lang="ar">نقل ملفات عبر الواي فاي</title>
+      <summary lang="ar">سيرفر FTP / SFTP / HTTP يوصّل الجهاز بالكمبيوتر، وبالروت يشوف كل المسارات.</summary>
+      <how lang="ar">مكتبة خارجية (NanoHTTPD أو Apache FtpServer) في خدمة foreground، مع كلمة مرور إجبارية وتشغيل يدوي فقط.</how>
+    </feature>
+    <feature id="68" root="optional" effort="hard">
+      <title lang="en">Network Shares Mounting</title>
+      <title lang="ar">تركيب مشاركات الشبكة</title>
+      <summary lang="ar">SMB وNFS وWebDAV كمجلدات داخل مدير الملفات.</summary>
+      <how lang="ar">يحتاج مكتبة عميل (jcifs-ng أو sardine) وتصميم مزوّد ملفات افتراضي، أو mount مباشر لو الكيرنل يدعم CIFS.</how>
+    </feature>
+  </group>
+
+</roadmap>

@@ -1,0 +1,16 @@
+# Baseline Profile مبدئي: بيحمّل كلاسات الشاشة الرئيسية والدروار والإعدادات من أول تشغيل (أسرع بدء).
+# (Profile كامل من Macrobenchmark أدق، ده نقطة بداية خفيفة ومضمونة.)
+Lcom/projectzest/launcher/MainActivity;
+Lcom/projectzest/launcher/MainActivityKt;
+Lcom/projectzest/launcher/LauncherViewModel;
+Lcom/projectzest/launcher/LauncherPrefs;
+Lcom/projectzest/launcher/HomeScreenKt;
+Lcom/projectzest/launcher/DrawerScreenKt;
+Lcom/projectzest/launcher/SettingsSheetKt;
+Lcom/projectzest/launcher/ComponentsKt;
+Lcom/projectzest/launcher/ThemeKt;
+Lcom/projectzest/launcher/LogicKt;
+Lcom/projectzest/launcher/AppsRepo;
+Lcom/projectzest/launcher/IconCache;
+Lcom/projectzest/launcher/IconRev;
+Lcom/projectzest/launcher/AppEntry;

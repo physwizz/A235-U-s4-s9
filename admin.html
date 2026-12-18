@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="color-scheme" content="dark light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="لوحة إدارة Project Zest (للمشرفين فقط).">
+<title>لوحة الإدارة — Project Zest</title>
+<link rel="preconnect" href="https://zestest.velytz.workers.dev" crossorigin>
+<link rel="preload" as="style" href="style.css?v=289">
+<link rel="stylesheet" href="critical.css?v=289">
+<noscript><link rel="stylesheet" href="style.css?v=289"></noscript>
+<script src="style-loader.js?v=289" defer></script>
+<link rel="stylesheet" href="admin.css?v=289">
+<link rel="stylesheet" href="admin-bundle.css?v=289">
+<link rel="icon" href="icon-192.png"><meta name="theme-color" content="#1a0a44">
+<script src="nav-blur.js?v=289"></script>
+</head>
+<body class="adm">
+<a class="skip" href="#main" data-i18n="skip">تخطَّ إلى المحتوى</a>
+<nav><div class="wrap"><a class="logo" href="index.html"><i>Z</i> Project <b>Zest</b></a><span class="muted adm-name" data-i18n="panel">لوحة الإدارة</span></div></nav>
+
+<main id="main" tabindex="-1">
+<h1 class="vh">لوحة الإدارة — Project Zest</h1>
+<div class="wrap adm-wrap">
+  <div id="msg" role="status" hidden></div>
+
+  <div class="card" id="login">
+    <h2 data-i18n="login_h">تسجيل الدخول</h2>
+    <label><span data-i18n="pw">كلمة المرور</span><input class="field" id="pw" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" dir="ltr"></label>
+    <label id="otp-w" hidden><span data-i18n="otp_label">رمز التحقق (2FA)</span><input class="field" id="otp" autocomplete="one-time-code" maxlength="12" dir="ltr"></label>
+    <button class="btn p" id="go" type="button" data-i18n="enter">دخول</button>
+  </div>
+
+  <div id="panel" hidden>
+    <div class="adm-layout">
+      <aside class="adm-side">
+        <div class="adm-tabs" id="tabs" role="tablist" aria-label="أقسام لوحة الإدارة" data-i18n-aria="tabs_aria">
+          <div class="adm-grp" role="group" aria-label="المحتوى" data-grp-en="Content">
+            <button type="button" class="adm-grp-h" aria-expanded="true"><b>المحتوى</b></button>
+            <div class="adm-grp-b">
+              <button type="button" role="tab" data-tab="home"><span>📊</span> <em data-i18n="tab_home">الرئيسية</em></button>
+              <button type="button" role="tab" data-tab="releases"><span>🚀</span> <em data-i18n="tab_releases">الإصدارات</em></button>
+              <button type="button" role="tab" data-tab="publish"><span>📣</span> <em data-i18n="tab_publish">النشر والإشعارات</em></button>
+              <button type="button" role="tab" data-tab="sugs"><span>💬</span> <em data-i18n="tab_sugs">الاقتراحات</em></button>
+              <button type="button" role="tab" data-tab="projects" data-admin><span>🧩</span> <em data-i18n="tab_projects">مشاريع المجتمع</em></button>
+            </div>
+          </div>
+          <div class="adm-grp" role="group" aria-label="الإدارة" data-grp-en="Management">
+            <button type="button" class="adm-grp-h" aria-expanded="true"><b>الإدارة</b></button>
+            <div class="adm-grp-b">
+              <button type="button" role="tab" data-tab="site" data-admin><span>⚙️</span> <em data-i18n="tab_site">إعدادات الموقع</em></button>
+              <button type="button" role="tab" data-tab="team" data-admin><span>👥</span> <em data-i18n="tab_team">الفريق</em></button>
+              <button type="button" role="tab" data-tab="theme"><span>🎨</span> <em data-i18n="tab_theme">المظهر</em></button>
+              <button type="button" role="tab" data-tab="tools" data-admin><span>🧰</span> <em data-i18n="tab_tools">النسخ والسجل</em></button>
+              <button type="button" role="tab" data-tab="automation" data-admin><span>⚡</span> <em>التشغيل الذكي</em></button>
+              <button type="button" role="tab" data-tab="gitpush" data-admin><span>📦</span> <em>GitPush</em></button>
+            </div>
+          </div>
+          <div class="adm-grp" role="group" aria-label="الأمان والنظام" data-grp-en="Security & System">
+            <button type="button" class="adm-grp-h" aria-expanded="true"><b>الأمان والنظام</b></button>
+            <div class="adm-grp-b">
+              <button type="button" role="tab" data-tab="security" data-admin><span>🛡️</span> <em>مركز الأمان</em></button>
+              <button type="button" role="tab" data-tab="system" data-admin><span>📡</span> <em>ذكاء النظام</em></button>
+              <button type="button" role="tab" data-tab="notifications" data-admin><span>🔔</span> <em>التنبيهات</em></button>
+              <button type="button" role="tab" data-tab="permissions" data-admin><span>🔐</span> <em>مصفوفة الصلاحيات</em></button>
+            </div>
+          </div>
+          <div class="adm-grp" role="group" aria-label="التقارير والجودة" data-grp-en="Reports & Quality">
+            <button type="button" class="adm-grp-h" aria-expanded="true"><b>التقارير والجودة</b></button>
+            <div class="adm-grp-b">
+              <button type="button" role="tab" data-tab="analytics" data-admin><span>📈</span> <em>التحليلات والتقارير</em></button>
+              <button type="button" role="tab" data-tab="performance" data-admin><span>📉</span> <em>الأداء والاعتمادية</em></button>
+              <button type="button" role="tab" data-tab="integrations" data-admin><span>🔌</span> <em>التكاملات وواجهات API</em></button>
+              <button type="button" role="tab" data-tab="accessibility" data-admin><span>♿</span> <em>سهولة الوصول</em></button>
+              <button type="button" role="tab" data-tab="release" data-admin><span>🚀</span> <em>جاهزية الإصدار</em></button>
+            </div>
+          </div>
+        </div>
+        <button class="btn sm adm-out" id="out" type="button">🚪 <span data-i18n="logout">خروج</span></button>
+        <button class="btn sm adm-out" id="outAll" type="button" data-admin>🔒 <span data-i18n="logout_all">خروج من كل الأجهزة</span></button>
+      </aside>
+
+      <div class="adm-content">
+        <div class="adm-sec" id="sec-home" role="tabpanel" hidden>
+          <div class="card">
+            <h2 data-i18n="overview">نظرة عامة</h2>
+            <p class="muted vh" id="stats">جارٍ التحميل…</p>
+            <div class="row2">
+              <button class="btn sm p" type="button" data-go="releases">➕ <span data-i18n="new_release_btn">إصدار جديد</span></button>
+              <button class="btn sm" type="button" data-go="publish">📣 <span data-i18n="publish_btn_short">نشر / إشعار</span></button>
+              <button class="btn sm" type="button" data-go="sugs">💬 <span data-i18n="tab_sugs">الاقتراحات</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="adm-sec" id="sec-releases" role="tabpanel" hidden>
+          <div class="card">
+            <h2 id="ftitle">إصدار جديد</h2>
+            <label><span data-i18n="f_name">اسم الإصدار</span><input class="field" id="f-name" maxlength="80" data-i18n-ph="f_name_ph" placeholder="مثال: ProjectZesT 5.6.5"></label>
+            <label><span data-i18n="f_info">وصف قصير</span><input class="field" id="f-info" maxlength="160" data-i18n-ph="f_info_ph" placeholder="مثال: Android 15 • Stable"></label>
+            <label><span data-i18n="f_url">رابط التحميل (https)</span><input class="field" id="f-url" type="url" dir="ltr" placeholder="https://..."></label>
+            <label><span data-i18n="f_size">حجم الملف بالـ MB (اختياري)</span><input class="field" id="f-size" type="number" min="0" max="20000" step="any" inputmode="decimal" dir="ltr" placeholder="1800"></label>
+            <label><span data-i18n="f_sha">SHA-256 للملف (اختياري)</span><input class="field" id="f-sha" maxlength="64" dir="ltr" spellcheck="false" autocapitalize="off" placeholder="e3b0c442..."></label>
+            <label><span data-i18n="f_log">الـ Changelog</span><textarea class="field" id="f-log" maxlength="4000" data-i18n-ph="f_log_ph" placeholder="- إصلاح البلوتوث&#10;- أنيميشن جديد"></textarea></label>
+            <label id="f-notify-w" class="rowc"><input type="checkbox" id="f-notify" checked> <span data-i18n="notify_chk">ابعت إشعار للمشتركين بعد النشر</span></label>
+            <div class="row2">
+              <button class="btn p" id="save" type="button">نشر</button>
+              <button class="btn" id="cancel" type="button" data-i18n="cancel_edit" hidden>إلغاء التعديل</button>
+            </div>
+          </div>
+          <div class="card">
+            <h2 data-i18n="tab_releases">الإصدارات</h2>
+            <div id="list"></div>
+          </div>
+        </div>
+
+        <div class="adm-sec" id="sec-publish" role="tabpanel" hidden>
+          <div class="card">
+            <h2 data-i18n="push_h">إشعار بآخر إصدار</h2>
+            <p class="muted" data-i18n="push_p">يبعت إشعار لكل مشتركي الموقع.</p>
+            <div class="row2"><button class="btn sm" id="push" type="button">🔔 <span data-i18n="push_btn">ابعت إشعار بآخر إصدار</span></button></div>
+          </div>
+        </div>
+
+        <div class="adm-sec" id="sec-sugs" role="tabpanel" hidden>
+          <div class="card">
+            <h2 data-i18n="tab_sugs">الاقتراحات</h2>
+            <div id="sugs"><p class="muted" data-i18n="loading">جارٍ التحميل…</p></div>
+          </div>
+        </div>
+
+        <div class="adm-sec" id="sec-site" role="tabpanel" hidden>
+          <div class="card" id="tg-card" data-keep>
+            <h2 data-i18n="tg_h">تيليجرام</h2>
+            <div class="row2"><button class="btn sm" id="tgset" type="button">🤖 <span data-i18n="tg_set">ربط تيليجرام</span></button><button class="btn sm" id="tgtest" type="button" data-i18n="tg_test">اختبار تيليجرام</button></div>
+          </div>
+        </div>
+
+        <div class="adm-sec" id="sec-theme" role="tabpanel" hidden>
+<div class="card zset adm-theme"><div class="set-card"><button type="button" class="set-row" role="switch" data-pref="amoled"><i aria-hidden="true">⬛</i><span data-i18n="amoled">أسود AMOLED</span><b class="set-sw" aria-hidden="true"></b></button><button type="button" class="set-row" role="switch" data-pref="blur"><i aria-hidden="true">🌫️</i><span data-i18n="blur">تأثير الضبابية</span><b class="set-sw" aria-hidden="true"></b></button><button type="button" class="set-row" role="switch" data-pref="anim"><i aria-hidden="true">✨</i><span data-i18n="anim">الأنيميشن</span><b class="set-sw" aria-hidden="true"></b></button><button type="button" class="set-row" role="switch" data-pref="trans"><i aria-hidden="true">🔀</i><span data-i18n="trans">انتقالات الصفحات</span><b class="set-sw" aria-hidden="true"></b></button><button type="button" class="set-row" role="switch" aria-checked="false" id="fsbtn" hidden><i aria-hidden="true">📺</i><span data-i18n="full">ملء الشاشة</span><b class="set-sw" aria-hidden="true"></b></button></div></div>
+</div>
+        <div class="adm-sec" id="sec-projects" role="tabpanel" hidden></div>
+        <div class="adm-sec" id="sec-team" role="tabpanel" hidden></div>
+        <div class="adm-sec" id="sec-security" role="tabpanel" hidden></div>
+        <div class="adm-sec" id="sec-system" role="tabpanel" hidden></div>
+        <div class="adm-sec" id="sec-notifications" role="tabpanel" hidden></div>
+        <div class="adm-sec" id="sec-analytics" role="tabpanel" hidden></div>
+        <div class="adm-sec" id="sec-tools" role="tabpanel" hidden></div>
+        <div class="adm-sec" id="sec-automation" role="tabpanel" hidden></div>
+        <div class="adm-sec" id="sec-gitpush" role="tabpanel" hidden></div>
+        <div class="adm-sec" id="sec-performance" role="tabpanel" hidden></div>
+        <div class="adm-sec" id="sec-integrations" role="tabpanel" hidden></div>
+        <div class="adm-sec" id="sec-permissions" role="tabpanel" hidden></div>
+        <div class="adm-sec" id="sec-accessibility" role="tabpanel" hidden></div>
+        <div class="adm-sec" id="sec-release" role="tabpanel" hidden></div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<script defer src="config.js?v=289"></script>
+<script defer src="perf-engine.js?v=289"></script>
+<script defer src="ui.js?v=289"></script>
+<script src="fx-loader.js?v=289" defer></script>
+<script defer src="admin-theme.js?v=289"></script>
+<script defer src="admin-lang.js?v=289"></script>
+<script defer src="admin.js?v=289-release1"></script>
+<script defer src="admin-ux.js?v=289-ux1"></script>
+<script defer src="admin-plus.js?v=289-backup1"></script>
+<script type="module" src="admin-backup-center.js?v=289-backup-center1"></script>
+<script type="module" src="admin-security-audit.js?v=289-security-audit1"></script>
+<script type="module" src="admin-automation.js?v=289-automation1"></script>
+<script type="module" src="admin-quality-center.js?v=289-quality1"></script>
+<script type="module" src="admin-gitpush.js?v=289-gitpush2"></script>
+<script defer src="admin-more.js?v=289-team1"></script>
+<script defer src="admin-projects.js?v=289"></script>
+<script defer src="admin-center.js?v=289"></script>
+<script defer src="admin-release-ops.js?v=289-release1"></script>
+<script defer src="admin-system.js?v=289-system1"></script>
+<script defer src="admin-notifications.js?v=289-notify1"></script>
+<script defer src="admin-analytics.js?v=289-analytics1"></script>
+<script defer src="admin-2fa.js?v=289"></script>
+</body>
+</html>

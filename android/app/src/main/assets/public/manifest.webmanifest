@@ -1,0 +1,127 @@
+{
+ "id": "./",
+ "name": "Project Zest",
+ "short_name": "Zest",
+ "description": "Flagship One UI experience custom ROM by Zest.",
+ "lang": "en",
+ "categories": [
+  "utilities",
+  "personalization"
+ ],
+ "start_url": "./index.html",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#020617",
+ "theme_color": "#1a0a44",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "shortcuts": [
+  {
+   "name": "Supported devices",
+   "short_name": "Devices",
+   "url": "./supported.html",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Download",
+   "short_name": "Download",
+   "url": "./download.html",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Changelog",
+   "short_name": "Changelog",
+   "url": "./changelog.html",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  },
+  {
+   "name": "Community chat",
+   "short_name": "Chat",
+   "url": "./chat.html",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192",
+     "type": "image/png"
+    }
+   ]
+  }
+ ],
+ "dir": "auto",
+ "prefer_related_applications": false,
+ "screenshots": [
+  {
+   "src": "assets/img/shot-home.webp",
+   "sizes": "574x1280",
+   "type": "image/webp",
+   "form_factor": "narrow",
+   "label": "Home screen"
+  },
+  {
+   "src": "assets/img/shot-apps.webp",
+   "sizes": "574x1280",
+   "type": "image/webp",
+   "form_factor": "narrow",
+   "label": "App drawer"
+  },
+  {
+   "src": "assets/img/shot-settings.webp",
+   "sizes": "574x1280",
+   "type": "image/webp",
+   "form_factor": "narrow",
+   "label": "Settings"
+  }
+ ],
+ "display_override": [
+  "window-controls-overlay",
+  "standalone"
+ ],
+ "launch_handler": {
+  "client_mode": [
+   "navigate-existing",
+   "auto"
+  ]
+ }
+}

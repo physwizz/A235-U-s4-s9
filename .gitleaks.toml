@@ -1,0 +1,7 @@
+# Extend the default rules; only whitelist the public RFC 6238 test vector file.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Public RFC 6238 test vectors (not real secrets)"
+paths = ['''tests/totp\.test\.mjs''']

@@ -1,0 +1,259 @@
+# Builds the Zest Downloader app (android-downloader/): tests + lint, debug APK, and (manually or on tags zestdownloader-v*)
+# a signed release APK. A tag also publishes a GitHub Release with the APK and its SHA-256.
+name: Build Zest Downloader APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      minify:
+        description: "Release APK with R8 (minify + shrink). Untested on a device: install the APK and try audio, video and mp3 before trusting it"
+        required: false
+        default: false
+        type: boolean
+  push:
+    branches: ["**"]
+    tags: ["zestdownloader-v*"]
+    paths:
+      - "android-downloader/**"
+      - ".github/workflows/downloader-apk.yml"
+      - ".github/actions/setup-android/**"
+  pull_request:
+    paths:
+      - "android-downloader/**"
+      - ".github/workflows/downloader-apk.yml"
+      - ".github/actions/setup-android/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zestdownloader-${{ github.ref }}
+  # لا نلغي إصدار شغّال لو اتعاد push لنفس الـ tag
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+env:
+  ZEST_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+  ZEST_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+  ZEST_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+
+jobs:
+  verify:
+    name: Unit tests and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: android-downloader
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-android
+      - name: Lint becomes strict once a baseline is committed
+        id: baseline
+        run: |
+          # لو app/lint-baseline.xml موجود أي مشكلة lint جديدة بتكسر الـ build. لو مش موجود الـ lint بيطلّع تقرير بس.
+          if [ -f app/lint-baseline.xml ]; then
+            echo "ZEST_LINT_STRICT=true" >> "$GITHUB_ENV"
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Unit tests, lint
+        run: |
+          set -o pipefail
+          gradle :app:testDebugUnitTest :app:lintDebug --no-daemon --console=plain 2>&1 | tee /tmp/build.log
+      - name: Show compile errors (only when the build fails)
+        if: failure()
+        run: |
+          echo "=== COMPILE ERRORS ==="
+          grep -E "^e: |error:" /tmp/build.log | head -60 || true
+          grep -E "^e: " /tmp/build.log | head -60 >> "$GITHUB_STEP_SUMMARY" || true
+          # كل أخطاء الـ compile في annotation واحدة عشان تظهر في صفحة الـ run على طول
+          msg=$(grep -E "^e: " /tmp/build.log | sed -e 's#file:///.*/android-downloader/app/src/main/java/com/projectzest/downloader/##' -e 's/%/%25/g' | head -60 | awk '{printf "%s%%0A", $0}')
+          if [ -n "$msg" ]; then echo "::error title=Compile errors::$msg"; fi
+      - name: Upload test and lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-downloader-reports
+          path: |
+            android-downloader/app/build/reports/tests/
+            android-downloader/app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore
+
+  instrumented:
+    name: Instrumented smoke test on an emulator (manual run only)
+    # المحاكي x86_64 ومكتبات yt-dlp arm بس، فاختبار "المحرّك جاهز" بيتخطّى هنا (assumeTrue) وباقي الاختبارات بتشتغل
+    if: github.event_name == 'workflow_dispatch'
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: android-downloader
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-android
+      - name: Enable KVM
+        working-directory: .
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          working-directory: android-downloader
+          script: gradle :app:connectedDebugAndroidTest --no-daemon --console=plain
+      - name: Upload instrumented test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-downloader-instrumented-reports
+          path: android-downloader/app/build/reports/androidTests/
+          if-no-files-found: ignore
+
+  apk:
+    name: Debug APK
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: android-downloader
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore signing key
+        working-directory: .
+        env:
+          KS: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/zest.jks"
+            echo "ZEST_KEYSTORE_FILE=$RUNNER_TEMP/zest.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::KEYSTORE_BASE64 secret missing: APK is signed with a random debug key and cannot update an installed copy"
+          fi
+      - uses: ./.github/actions/setup-android
+      - name: Build debug APK
+        run: gradle :app:assembleDebug --no-daemon
+      - name: Upload APK (arm64-v8a)
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-downloader-apk-arm64-v8a
+          path: android-downloader/app/build/outputs/apk/debug/app-arm64-v8a-debug.apk
+          if-no-files-found: error
+      - name: Upload APK (armeabi-v7a)
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-downloader-apk-armeabi-v7a
+          path: android-downloader/app/build/outputs/apk/debug/app-armeabi-v7a-debug.apk
+          if-no-files-found: error
+      - name: Upload APK (universal)
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-downloader-apk-universal
+          path: android-downloader/app/build/outputs/apk/debug/app-universal-debug.apk
+          if-no-files-found: error
+
+  release:
+    name: Release APK (signed)
+    # يشتغل يدوياً من Actions أو عند tag بالشكل zestdownloader-v1.8 (النسخة بتتاخد من اسم الـ tag)
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/zestdownloader-v')
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write   # عشان إنشاء GitHub Release عند الـ tag بس
+    defaults:
+      run:
+        working-directory: android-downloader
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require signing secrets and restore the key
+        working-directory: .
+        env:
+          KS: ${{ secrets.KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KS_KEY_PASS: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          missing=""
+          [ -z "$KS" ] && missing="$missing KEYSTORE_BASE64"
+          [ -z "$KS_PASS" ] && missing="$missing KEYSTORE_PASSWORD"
+          [ -z "$KS_ALIAS" ] && missing="$missing KEY_ALIAS"
+          [ -z "$KS_KEY_PASS" ] && missing="$missing KEY_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::Release needs these secrets:$missing. Refusing to build a release signed with the debug key."
+            exit 1
+          fi
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/zest.jks"
+          echo "ZEST_KEYSTORE_FILE=$RUNNER_TEMP/zest.jks" >> "$GITHUB_ENV"
+      - name: Version from the tag (zestdownloader-v1.8 -> 1.8)
+        working-directory: .
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/zestdownloader-v* ]]; then
+            echo "ZEST_VERSION_NAME=${GITHUB_REF_NAME#zestdownloader-v}" >> "$GITHUB_ENV"
+          fi
+      - uses: ./.github/actions/setup-android
+      - name: Build release APK
+        env:
+          ZEST_MINIFY: ${{ inputs.minify && 'true' || 'false' }}
+        run: gradle :app:assembleRelease --no-daemon
+      - name: Upload R8 mapping (needed to read crash traces of a minified APK)
+        if: inputs.minify
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-downloader-r8-mapping
+          path: android-downloader/app/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: warn
+      - name: Verify every APK (signature is not debug, version matches)
+        working-directory: .
+        run: |
+          bt="$ANDROID_HOME/build-tools/35.0.0"
+          for abi in arm64-v8a armeabi-v7a universal; do
+            apk="android-downloader/app/build/outputs/apk/release/app-$abi-release.apk"
+            certs=$("$bt/apksigner" verify --print-certs "$apk")
+            echo "$certs"
+            if grep -qi "CN=Android Debug" <<<"$certs"; then
+              echo "::error::$abi release APK is signed with the debug key"
+              exit 1
+            fi
+            badging=$("$bt/aapt2" dump badging "$apk")
+            grep -E "^(package|native-code):" <<<"$badging"
+            if [ -n "${ZEST_VERSION_NAME:-}" ] && ! grep -q "versionName='$ZEST_VERSION_NAME'" <<<"$badging"; then
+              echo "::error::versionName in the $abi APK does not match the tag ($ZEST_VERSION_NAME)"
+              exit 1
+            fi
+          done
+      - name: Name the APKs and write their SHA-256
+        id: pack
+        working-directory: .
+        run: |
+          v="${ZEST_VERSION_NAME:-dev-$GITHUB_RUN_NUMBER}"
+          mkdir -p dist
+          for abi in arm64-v8a armeabi-v7a universal; do
+            name="ZestDownloader-$v-$abi.apk"
+            cp "android-downloader/app/build/outputs/apk/release/app-$abi-release.apk" "dist/$name"
+            (cd dist && sha256sum "$name" > "$name.sha256")
+          done
+          ls -lh dist/*.apk | awk '{print $5, $9}' | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - name: Upload release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-downloader-release-apk
+          path: dist/
+          if-no-files-found: error
+      - name: Publish GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/zestdownloader-v')
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.pack.outputs.version }}
+        run: |
+          flags=""
+          # tag فيه "-" (مثلاً zestdownloader-v1.8-rc1) = إصدار تجريبي
+          if [[ "$VERSION" == *-* ]]; then flags="--prerelease"; fi
+          gh release create "$GITHUB_REF_NAME" dist/* --title "Zest Downloader $VERSION" --generate-notes $flags

@@ -1,0 +1,86 @@
+# Runs on every push and pull request: version/links check, ESLint, tests.
+# Production deployment is never automatic: it requires an explicit workflow_dispatch input and production environment approval.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      deploy_production:
+        description: "Deploy to production after checks (requires production environment approval)"
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+      # high advisories in the dev tools are only reported, so a transitive one never blocks a deploy
+      - name: "Dependency audit (high: report only)"
+        run: npm audit --audit-level=high
+        continue-on-error: true
+      # a critical advisory stops the pipeline (and therefore the deploy)
+      - name: "Dependency audit (critical: fails)"
+        run: npm audit --audit-level=critical
+      - name: Versions, syntax, links, headers
+        run: npm run check
+        env:
+          # The allowed share of untranslated texts drops by 2 points every month (tools/check.py; 65% in 2026-12). That limit stops a
+          # pull request, but never a deploy from main: on a push the limit is off here and the next step only reports it.
+          I18N_MAX_MISSING: ${{ github.event_name == 'push' && '100' || '' }}
+      - name: Translation limit (reports on main, stops pull requests)
+        run: npm run check
+        continue-on-error: ${{ github.event_name == 'push' }}
+      - name: Architecture fitness checks
+        run: npm run architecture:check
+      - name: Lint
+        run: npm run lint:strict
+      - name: Tests
+        run: npm test
+
+  deploy:
+    needs: check
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy_production == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # create an Environment named "production" (Settings -> Environments) and add a required reviewer for a manual approval before every deploy
+    environment: production
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Skip when there is no Cloudflare token
+        if: env.CLOUDFLARE_API_TOKEN == ''
+        run: echo "CLOUDFLARE_API_TOKEN is not set, so nothing is deployed."
+      - uses: actions/checkout@v4
+        if: env.CLOUDFLARE_API_TOKEN != ''
+      - uses: actions/setup-node@v4
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        with:
+          node-version: 22
+      - name: Install
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+      # the Worker first, then the site (same order as `npm run deploy`)
+      - name: Deploy the Worker (zestest)
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npm run deploy:api
+      - name: Deploy the site
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: npm run deploy:site

@@ -1,0 +1,60 @@
+# Zile (Android file manager): compile, unit tests, lint and a size report on every change under android-files/.
+name: Zile CI
+
+on:
+  push:
+    branches: [main]
+    paths: ["android-files/**", ".github/workflows/files-ci.yml"]
+  pull_request:
+    paths: ["android-files/**", ".github/workflows/files-ci.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: files-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: android-files
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+      - name: Unit tests
+        run: gradle :app:testDebugUnitTest --no-daemon
+      - name: Lint
+        run: gradle :app:lintDebug --no-daemon
+        continue-on-error: true   # report only until the first clean run
+      - name: Release APK (minified) + Compose reports
+        run: gradle :app:assembleRelease -PzileReports --no-daemon
+      - name: APK size report
+        run: |
+          apk=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          size=$(stat -c %s "$apk")
+          echo "APK: $apk = $size bytes" | tee -a "$GITHUB_STEP_SUMMARY"
+          # fail when the APK grows past the limit (raise it on purpose when a big feature lands)
+          limit=${ZILE_APK_LIMIT:-30000000}
+          if [ "$size" -gt "$limit" ]; then echo "APK is over $limit bytes"; exit 1; fi
+      - name: Skippability report (summary)
+        run: |
+          f=$(ls app/build/compose_reports/*-module.json 2>/dev/null | head -1)
+          [ -n "$f" ] && cat "$f" | tee -a "$GITHUB_STEP_SUMMARY" || echo "no compose report"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zile-reports
+          path: |
+            android-files/app/build/compose_reports
+            android-files/app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore

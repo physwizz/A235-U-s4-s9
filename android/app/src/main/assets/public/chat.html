@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta name="color-scheme" content="dark light">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZesT community</title><meta name="description" content="Live public chat for the Project Zest community. Ask questions and meet other users.">
+<link rel="preconnect" href="https://zestest.velytz.workers.dev" crossorigin><script src="boot.js?v=223"></script>
+<link rel="preload" as="style" href="style.css?v=223">
+<link rel="stylesheet" href="critical.css?v=223">
+<noscript><link rel="stylesheet" href="style.css?v=223"></noscript>
+<script src="style-loader.js?v=223" defer></script>
+<link rel="stylesheet" href="chat.css?v=223">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Project Zest">
+<meta property="og:description" content="Flagship Power. Engineered by Zest.">
+<meta property="og:image" content="https://projectzest.velytz.workers.dev/og.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630"><meta property="og:image:alt" content="Project Zest: flagship One UI experience by Zest"><meta name="twitter:image:alt" content="Project Zest: flagship One UI experience by Zest"><meta property="og:site_name" content="Project Zest"><meta property="og:locale" content="en_US"><meta property="og:locale:alternate" content="ar_EG">
+<meta name="twitter:image" content="https://projectzest.velytz.workers.dev/og.jpg"><meta name="twitter:title" content="ZesT community"><meta name="twitter:description" content="Live public chat for the Project Zest community. Ask questions and meet other users."><meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1a0a44">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="alternate" type="application/rss+xml" title="Project Zest" href="https://zestest.velytz.workers.dev/rss">
+<meta property="og:url" content="https://projectzest.velytz.workers.dev/chat.html"><link rel="canonical" href="https://projectzest.velytz.workers.dev/chat.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://projectzest.velytz.workers.dev/"},{"@type":"ListItem","position":2,"name":"ZesT community","item":"https://projectzest.velytz.workers.dev/chat.html"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav><div class="wrap">
+  <div class="ch-id"><a class="logo" href="index.html" aria-label="Home"><i>Z</i></a><button type="button" class="ch-ti" id="chatMenu" aria-haspopup="true" aria-expanded="false"><span class="ch-tr"><b>ZesT community</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span><small id="status">Connecting…</small></button></div>
+  <button class="menu" id="menu" aria-label="Menu" aria-expanded="false">☰</button>
+  <div class="links" id="links"><a href="index.html"><i aria-hidden="true">🏠</i>Home</a><a href="about.html"><i aria-hidden="true">👤</i>The Contributor</a><a href="features.html"><i aria-hidden="true">✨</i>Features</a><a href="hub.html"><i aria-hidden="true">🎛️</i>ProjectZesT Settings</a><a href="screenshots.html"><i aria-hidden="true">🖼️</i>Screenshots</a><a href="supported.html"><i aria-hidden="true">📱</i>Supported Phones</a><a href="settings.html"><i aria-hidden="true">⚙️</i>Settings</a><a href="install.html"><i aria-hidden="true">📘</i>Install &amp; FAQ</a><a href="chat.html" class="on" aria-current="page"><i aria-hidden="true">💬</i>ZesT community</a><a href="download.html"><i aria-hidden="true">⬇️</i>Get Project Zest</a></div>
+</div></nav>
+
+<main id="main" tabindex="-1">
+<h1 class="vh">ZesT community: live chat</h1>
+<section class="chatsec"><div class="wrap">
+<div class="chat" id="chat">
+  <div class="ch-pin" id="pin" hidden><button type="button" class="ch-pin-b" id="pinB"><span aria-hidden="true">📌</span><span id="pinT" dir="auto"></span></button><button type="button" class="ch-pin-x" id="pinX" aria-label="Hide">✕</button></div>
+  <div class="ch-lock" id="lockBar" role="status" hidden></div>
+  <div class="ch-list" id="list" role="log" aria-live="polite"></div>
+  <button class="ch-down" id="down" hidden aria-label="Jump to latest">⌄<i id="downN"></i></button>
+  <div class="ch-typing" id="typing"></div>
+  <div class="ch-reply" id="replyBar" hidden><div><b id="rN"></b><span id="rT"></span></div><button id="rX" aria-label="Cancel reply">✕</button></div>
+  <form class="ch-in" id="form" autocomplete="off">
+    <textarea id="inp" aria-label="Message" rows="1" maxlength="500" placeholder="Message" dir="auto" enterkeyhint="send"></textarea>
+    <button class="ch-send" id="send" aria-label="Send" disabled><svg viewBox="0 0 24 24" width="22" height="22" fill="#fff"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button>
+  </form>
+</div>
+</div></section>
+
+<dialog class="ch-dlg" id="rulesDlg"><form method="dialog" id="rulesForm">
+  <h3>Chat rules</h3>
+  <ul class="ch-rules">
+    <li>Be respectful. No insults, hate or harassment.</li>
+    <li>No spam, ads or repeated messages.</li>
+    <li>Do not share personal details (yours or anyone else’s).</li>
+    <li>No illegal or pirated files, and no links to scams.</li>
+    <li>Messages are public. The last 500 are kept, and the admins can delete messages, mute or ban people.</li>
+  </ul>
+  <div class="ch-row"><button class="btn p" id="rulesOk">I agree</button></div>
+</form></dialog>
+
+<dialog class="ch-dlg pf" id="searchDlg"><form id="searchForm" autocomplete="off">
+  <h3>Search messages</h3>
+  <input id="searchInp" type="search" aria-label="Search" maxlength="40" dir="auto" placeholder="Search">
+  <p class="muted ch-search-hint" id="searchHint" aria-live="polite">Type at least 2 characters to search.</p>
+  <div class="ch-found" id="found" role="list" aria-live="polite" aria-busy="false"></div>
+  <div class="ch-row"><button type="button" class="pf-btn" id="searchX">Close</button></div>
+</form></dialog>
+
+<dialog class="ch-dlg ch-mem" id="onDlg" aria-labelledby="onT">
+  <div class="mm-top"><button type="button" class="mm-back" id="onX" aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button></div>
+  <div class="mm-hero"><img class="mm-logo" src="icon-192.png" alt="" width="132" height="132"><h3 id="onT">ZesT community</h3><p id="onHead"></p></div>
+  <div class="mm-acts">
+    <button type="button" id="mmChat"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Chat</span></button>
+    <button type="button" id="mmSearch"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><span>Search</span></button>
+    <button type="button" id="mmShare"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span>Share</span></button>
+  </div>
+  <div class="mm-sw" id="mmSw" hidden><input id="onQ" type="search" aria-label="Search members" maxlength="20" dir="auto" placeholder="Search members"></div>
+  <div class="mm-card" id="onList" role="list"></div>
+  <div class="mm-more"><button type="button" id="onMore" hidden>Show more</button></div>
+</dialog>
+
+<dialog class="ch-dlg pf" id="repDlg">
+  <h3>Reported messages</h3>
+  <div class="ch-found" id="repList"></div>
+  <div class="ch-row"><button type="button" class="pf-btn" id="repX">Close</button></div>
+</dialog>
+
+<dialog class="ch-dlg" id="nameDlg"><form method="dialog" id="nameForm">
+  <h3>Pick a name</h3><p class="muted">This is how others will see you. No sign-up needed.</p>
+  <input id="nameInp" aria-label="Your name" maxlength="20" placeholder="Your name" dir="auto" required>
+  <div class="ch-row"><button class="btn p" id="nameOk">Join chat</button></div>
+</form></dialog>
+
+<dialog class="ch-dlg pf" id="editDlg"><form id="editForm">
+  <h3>My profile</h3>
+  <div class="pf-pick"><div class="pf-av big" id="eAv"></div>
+    <div><label class="pf-btn">Choose photo<input type="file" id="eFile" accept="image/*" hidden></label>
+    <button type="button" class="pf-btn" id="eDel">Remove</button></div></div>
+  <label class="pf-l" for="eName">Name</label><input id="eName" maxlength="20" dir="auto" required>
+  <label class="pf-l" for="eBio">Bio</label><input id="eBio" maxlength="120" dir="auto" placeholder="Something about you">
+  <span class="pf-l">Color</span><div class="pf-colors" id="eColors"></div>
+  <p class="pf-err" id="eErr" role="alert"></p>
+  <div class="ch-row"><button type="button" class="pf-btn" id="eCancel">Cancel</button><button class="btn p" id="eSave">Save</button></div>
+</form></dialog>
+
+<dialog class="ch-dlg pf" id="grpDlg"><form id="grpForm">
+  <h3>Edit group</h3>
+  <div class="pf-pick"><div class="pf-av big" id="gAv"></div>
+    <div><label class="pf-btn">Choose photo<input type="file" id="gFile" accept="image/*" hidden></label>
+    <button type="button" class="pf-btn" id="gDel">Remove</button></div></div>
+  <label class="pf-l" for="gName">Group name</label><input id="gName" maxlength="30" dir="auto" required>
+  <label class="pf-l" for="gDesc">Description</label><input id="gDesc" maxlength="200" dir="auto">
+  <p class="pf-err" id="gErr" role="alert"></p>
+  <div class="ch-row"><button type="button" class="pf-btn" id="gCancel">Cancel</button><button class="btn p" id="gSave">Save</button></div>
+</form></dialog>
+
+<dialog class="ch-dlg pf" id="cardDlg">
+  <div class="pf-card"><div class="pf-av big" id="cAv"></div><h3 id="cName" dir="auto"></h3><p id="cBio" dir="auto"></p><p class="muted" id="cMeta"></p></div>
+  <div class="pf-acts" id="cActs"></div>
+</dialog>
+</main>
+
+
+<script defer src="config.js?v=223"></script>
+<script defer src="feature-flags.js?v=223"></script>
+<script defer src="perf-engine.js?v=223"></script>
+<script defer src="rum.js?v=223"></script>
+<script data-lazy-src="prefetch.js?v=223"></script>
+<script defer src="app.js?v=223"></script>
+<script defer src="chat-cache.js?v=223"></script>
+<script defer src="chat.js?v=223"></script>
+<script defer src="ui.js?v=223"></script>
+<script src="fx-loader.js?v=223" defer></script>
+<script defer src="resilience.js?v=223"></script>
+<script defer src="lang.js?v=223"></script>
+<script defer src="sw-register.js?v=223"></script>
+<script defer src="lazy-modules.js?v=223"></script>
+</body>
+</html>

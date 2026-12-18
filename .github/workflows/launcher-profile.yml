@@ -1,0 +1,40 @@
+# يولّد Baseline Profile حقيقي للانشر على إيميوليتور ويرفعه كـ artifact. يدوي بس (workflow_dispatch).
+# بعد ما ينجح: نزّل الـ artifact وانسخ ملف *-baseline-prof.txt فوق android-launcher/app/src/main/baseline-prof.txt وعمل commit.
+name: Zest Launcher Baseline Profile
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: ./.github/actions/setup-android
+      - name: Generate baseline profile on emulator (API 34)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          working-directory: android-launcher
+          script: gradle -PzestProfile :macrobenchmark:connectedBenchmarkAndroidTest --no-daemon
+      - name: Upload generated profile
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-launcher-baseline-profile
+          path: |
+            android-launcher/macrobenchmark/build/outputs/**/*baseline-prof*.txt
+            android-launcher/macrobenchmark/build/outputs/**/*.txt
+          if-no-files-found: warn

@@ -1,0 +1,14 @@
+/* Additive styles only; admin.css remains the protected classic reference. */
+body.adm .release-ops{margin-top:16px}
+body.adm .release-ops-status{padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+body.adm .release-ops-status[data-ready="true"]{border-color:#16a34a}
+body.adm .release-ops-checks{display:grid;gap:7px;padding-inline-start:22px}
+body.adm .release-ops-checks li[data-ok="true"]{color:var(--text)}
+body.adm .release-ops-checks li[data-ok="false"]{color:var(--muted)}
+body.adm .release-ops-preview{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font:inherit;font-size:.9rem;max-height:260px;overflow:auto}
+body.adm .release-ops-compare{display:grid;gap:8px;margin-top:14px}
+body.adm .release-ops-diff{display:grid;gap:8px}
+body.adm .release-ops-diff-row{padding:10px 12px;border:1px solid var(--line);border-radius:10px;overflow-wrap:anywhere}
+body.adm .release-ops-diff-row p{margin:6px 0;color:var(--muted);white-space:pre-wrap}
+body.adm .release-ops-waive{display:flex;grid-template-columns:auto 1fr;align-items:center;gap:9px;margin:10px 0;color:var(--muted)}
+body.adm .release-ops-waive input{width:18px;height:18px;flex:none}

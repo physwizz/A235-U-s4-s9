@@ -1,0 +1,449 @@
+[
+ [
+  "dynamic",
+  "Dynamic Island",
+  [
+   [
+    "R",
+    "Enable Dynamic Island",
+    "Turn off to restore the standard status bar.",
+    ""
+   ],
+   [
+    "H",
+    "Settings"
+   ],
+   [
+    "R",
+    "Display and motion",
+    "Card header, waveform, haptics, timings",
+    ""
+   ],
+   [
+    "R",
+    "Animation",
+    "New smooth motion or the legacy one",
+    ""
+   ],
+   [
+    "R",
+    "Island position and size",
+    "Move and resize the island, set the camera hole",
+    ""
+   ],
+   [
+    "R",
+    "Notification cards",
+    "Banners, progress, codes, calls",
+    ""
+   ],
+   [
+    "R",
+    "System events",
+    "Charging, sound mode, Bluetooth, privacy",
+    ""
+   ],
+   [
+    "R",
+    "Apps",
+    "Blacklist · 0 apps",
+    ""
+   ],
+   [
+    "R",
+    "Rules",
+    "Delivery, ride and route cards, languages",
+    ""
+   ],
+   [
+    "H",
+    "About"
+   ],
+   [
+    "R",
+    "Version",
+    "Dynamic Island 0.1.11-dev11 · native ROM",
+    ""
+   ],
+   [
+    "R",
+    "Made by",
+    "sampple-korea (github.com/sampple-korea/dynamicisland)",
+    ""
+   ]
+  ]
+ ],
+ [
+  "control",
+  "Control Center",
+  [
+   [
+    "R",
+    "Control Center",
+    "",
+    ""
+   ],
+   [
+    "H",
+    ""
+   ],
+   [
+    "R",
+    "SF Pro Font",
+    "",
+    "Not Chosen"
+   ],
+   [
+    "R",
+    "Backdrop and Glass",
+    "",
+    "System Blur"
+   ],
+   [
+    "R",
+    "Control Apps",
+    "",
+    ""
+   ],
+   [
+    "R",
+    "iOS open animation",
+    "",
+    ""
+   ],
+   [
+    "R",
+    "About",
+    "",
+    "2.24"
+   ]
+  ]
+ ],
+ [
+  "anim",
+  "iOneUi Animations",
+  [
+   [
+    "R",
+    "Enable iOneUi Animations",
+    "Master switch for all iOneUi launcher and unlock animations",
+    ""
+   ],
+   [
+    "R",
+    "Genie App Transition",
+    "Fluid iOS-style Genie open and close deformation",
+    ""
+   ],
+   [
+    "R",
+    "Unlock Icon Fly-In",
+    "Staggered home screen icon fly-in on unlock",
+    ""
+   ],
+   [
+    "R",
+    "App Unlock Zoom",
+    "Smooth zoom-in transition when unlocking into an app",
+    ""
+   ],
+   [
+    "R",
+    "Home Icon Animation",
+    "Scale and motion curve for home screen icons during transitions",
+    ""
+   ],
+   [
+    "R",
+    "Wallpaper Zoom Sync",
+    "Synchronized wallpaper zoom during app open and close",
+    ""
+   ],
+   [
+    "R",
+    "No-Target Close Animation",
+    "Smooth fade and scale when closing apps without a home icon",
+    ""
+   ],
+   [
+    "R",
+    "Frame Pacing &amp; Smoothness",
+    "Adaptive frame pacing and spring coalescing",
+    ""
+   ],
+   [
+    "R",
+    "Ba31k Spring Physics",
+    "Alternative high-bounce spring physics preset",
+    ""
+   ]
+  ]
+ ],
+ [
+  "camera",
+  "Camera Feature",
+  [
+   [
+    "R",
+    "Import camera-feature.xml",
+    "Load a validated camera-feature.xml override for Samsung Camera.",
+    ""
+   ],
+   [
+    "R",
+    "Export camera-feature.xml",
+    "Save the active runtime camera-feature.xml to a file.",
+    ""
+   ],
+   [
+    "R",
+    "Reset runtime override",
+    "Return Samsung Camera to the ROM camera-feature.xml.",
+    ""
+   ]
+  ]
+ ],
+ [
+  "sysapps",
+  "System app manager",
+  []
+ ],
+ [
+  "hma",
+  "App privacy (HMA)",
+  [
+   [
+    "R",
+    "Enable HMA protection",
+    "",
+    "Off"
+   ],
+   [
+    "R",
+    "App to spoof",
+    "0 selected",
+    ""
+   ],
+   [
+    "R",
+    "App to hide",
+    "14 selected",
+    ""
+   ],
+   [
+    "R",
+    "Prevent Play Store update",
+    "0 selected",
+    ""
+   ],
+   [
+    "R",
+    "Unknown Installed",
+    "0 selected",
+    ""
+   ],
+   [
+    "H",
+    "Activity launch protection"
+   ],
+   [
+    "R",
+    "Block launches of hidden apps",
+    "",
+    "On"
+   ],
+   [
+    "R",
+    "Invert protection for selected apps",
+    "0 selected",
+    ""
+   ],
+   [
+    "H",
+    "Presets"
+   ],
+   [
+    "R",
+    "Application presets",
+    "0 selected",
+    ""
+   ],
+   [
+    "R",
+    "Settings presets",
+    "0 selected",
+    ""
+   ],
+   [
+    "H",
+    "Compatibility and permissions"
+   ],
+   [
+    "R",
+    "Risky package protection",
+    "",
+    "On"
+   ],
+   [
+    "R",
+    "Restrict Zygote permissions",
+    "0 selected",
+    ""
+   ],
+   [
+    "H",
+    "Backup and restore"
+   ],
+   [
+    "R",
+    "Back up HMA config",
+    "Export the current HMA configuration as an HMA-OSS style JSON file.",
+    ""
+   ],
+   [
+    "R",
+    "Restore HMA config",
+    "Import a UN1CA HMA backup or compatible HMA-OSS JSON file.",
+    ""
+   ],
+   [
+    "R",
+    "Enable live blur effect",
+    "",
+    ""
+   ],
+   [
+    "R",
+    "Force peak refresh rate",
+    "",
+    ""
+   ],
+   [
+    "R",
+    "Play boot sound effect",
+    "",
+    ""
+   ],
+   [
+    "R",
+    "Allow application downgrade",
+    "",
+    ""
+   ],
+   [
+    "R",
+    "Disable low target SDK block",
+    "",
+    ""
+   ],
+   [
+    "R",
+    "Disable ASKS",
+    "",
+    ""
+   ],
+   [
+    "R",
+    "Allow secure screenshot",
+    "",
+    ""
+   ],
+   [
+    "R",
+    "Disable screen capture detection",
+    "",
+    ""
+   ],
+   [
+    "R",
+    "Unlock higher FPS in games",
+    "",
+    ""
+   ],
+   [
+    "R",
+    "Spoof hardware attestation",
+    "",
+    "Valid keybox"
+   ],
+   [
+    "R",
+    "Import keybox XML file",
+    "",
+    ""
+   ],
+   [
+    "R",
+    "Delete keybox data",
+    "",
+    ""
+   ],
+   [
+    "R",
+    "Play Integrity Fix",
+    "",
+    "5 November 2026"
+   ],
+   [
+    "R",
+    "Update Play Integrity Fix",
+    "",
+    ""
+   ],
+   [
+    "R",
+    "Import custom PIF props from file",
+    "",
+    ""
+   ],
+   [
+    "R",
+    "App privacy (HMA)",
+    "App visibility, activity protection, settings presets and process permissions.",
+    ""
+   ],
+   [
+    "R",
+    "Dynamic Island",
+    "Appearance, animation, position, notifications, apps and rules.",
+    ""
+   ],
+   [
+    "R",
+    "Control Center",
+    "SF Pro font, backdrop &amp; liquid glass, motion, control apps and language.",
+    ""
+   ],
+   [
+    "R",
+    "iOS 27 Status Bar Icons",
+    "Customize iOS-style status bar, battery, Wi-Fi, and signal icons.",
+    ""
+   ],
+   [
+    "R",
+    "iOneUi Animations",
+    "Configure Genie, app transition, wallpaper, and unlock animations.",
+    ""
+   ],
+   [
+    "R",
+    "Camera Feature",
+    "Edit Samsung Camera feature flags and values.",
+    ""
+   ],
+   [
+    "R",
+    "Full Galaxy AI",
+    "Enable or disable full Galaxy AI features (requires reboot).",
+    ""
+   ],
+   [
+    "R",
+    "System app manager",
+    "Disable, enable, or uninstall system apps.",
+    ""
+   ]
+  ]
+ ]
+]

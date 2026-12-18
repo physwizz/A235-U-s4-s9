@@ -1,0 +1,12 @@
+#!/sbin/sh
+# Standard Magisk module installer stub: the real work is in customize.sh
+umask 022
+OUTFD=$2
+ZIPFILE=$3
+if [ -f /data/adb/magisk/util_functions.sh ]; then
+  . /data/adb/magisk/util_functions.sh
+  install_module
+  exit 0
+fi
+echo "Install this zip from the Magisk or KernelSU app (Modules > Install from storage)." >&2
+exit 1

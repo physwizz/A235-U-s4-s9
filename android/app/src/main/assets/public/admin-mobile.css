@@ -1,0 +1,8 @@
+/* Admin panel, phone layout: the two logout buttons stack under the tabs, and the strip behind them
+   uses the site background instead of a solid dark band. */
+@media(max-width:820px){
+  body.adm .adm-side{position:static;margin:0;padding:0;background:none;border-bottom:0;flex-direction:column;align-items:stretch;gap:10px}
+  body.adm .adm-tabs{flex:none;width:100%}
+  body.adm .adm-out{flex:none;width:100%}
+  body.adm #msg{top:68px}
+}

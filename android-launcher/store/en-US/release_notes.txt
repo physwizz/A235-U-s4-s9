@@ -1,0 +1,6 @@
+• One-tap presets
+• Material You colors for icons and folders
+• Smoother home and drawer transitions
+• Unlock hidden apps with your fingerprint
+• Real blur behind every glass surface (Android 12+)
+• The launcher no longer asks for internet permission

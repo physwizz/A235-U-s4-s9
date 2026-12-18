@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- الخلفية شفافة + windowShowWallpaper عشان خلفية الجهاز تظهر لما الإعداد يتفعّل (وإلا Compose بيرسم خلفية كحلي كاملة) -->
+    <style name="Theme.ZestLauncher" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="android:colorBackground">@color/zest_bg</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

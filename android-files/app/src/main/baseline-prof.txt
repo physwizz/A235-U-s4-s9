@@ -1,0 +1,12 @@
+# Starter baseline profile (hand written rules, not recorded on a device).
+# It tells ART to pre-compile the app's own code and the Compose runtime at install time, which shortens cold start.
+# A recorded profile from a Macrobenchmark run is better; when you have one, replace this file with it.
+HSPLcom/projectzest/files/**;->**(**)**
+HSPLandroidx/compose/runtime/**;->**(**)**
+HSPLandroidx/compose/ui/**;->**(**)**
+HSPLandroidx/compose/foundation/**;->**(**)**
+HSPLandroidx/compose/material3/**;->**(**)**
+HSPLandroidx/compose/animation/**;->**(**)**
+HSPLandroidx/activity/**;->**(**)**
+HSPLandroidx/lifecycle/**;->**(**)**
+Lcom/projectzest/files/**;

@@ -1,0 +1,45 @@
+# Weekly pull requests for newer versions of the dev tools and the GitHub Actions used by ci.yml.
+# CI runs on every PR, so a broken update is visible before you merge it.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    # one pull request a week with every npm update, instead of one per package
+    groups:
+      npm-weekly:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions-weekly:
+        patterns: ["*"]
+  # Zile (Android): Compose BOM, AndroidX, Kotlin, AGP, commons-compress ... one weekly pull request
+  - package-ecosystem: gradle
+    directory: /android-files
+    schedule:
+      interval: weekly
+    groups:
+      zile-gradle-weekly:
+        patterns: ["*"]
+  # Zest Downloader (Android): Compose BOM, Kotlin, AGP, yt-dlp library ... one weekly pull request
+  - package-ecosystem: gradle
+    directory: /android-downloader
+    schedule:
+      interval: weekly
+    groups:
+      zestdownloader-gradle-weekly:
+        patterns: ["*"]
+
+  # Zest Log (Android): Compose BOM, Kotlin, AGP ... one weekly pull request
+  - package-ecosystem: gradle
+    directory: /android-logcat
+    schedule:
+      interval: weekly
+    groups:
+      zestlog-gradle-weekly:
+        patterns: ["*"]

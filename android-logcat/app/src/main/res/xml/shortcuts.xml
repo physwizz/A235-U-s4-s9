@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- اختصارات الضغطة الطويلة على أيقونة التطبيق. بتتعالج في MainActivity.handle() عن طريق الـ action. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="read_logcat"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_read"
+        android:shortcutShortLabel="@string/sc_read_short"
+        android:shortcutLongLabel="@string/sc_read_long">
+        <intent
+            android:action="com.projectzest.log.action.READ_LOGCAT"
+            android:targetPackage="com.projectzest.log"
+            android:targetClass="com.projectzest.log.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="analyze_recording"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_analyze"
+        android:shortcutShortLabel="@string/sc_analyze_short"
+        android:shortcutLongLabel="@string/sc_analyze_long">
+        <intent
+            android:action="com.projectzest.log.action.ANALYZE_RECORDING"
+            android:targetPackage="com.projectzest.log"
+            android:targetClass="com.projectzest.log.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="live_log"
+        android:enabled="true"
+        android:icon="@drawable/ic_sc_live"
+        android:shortcutShortLabel="@string/sc_live_short"
+        android:shortcutLongLabel="@string/sc_live_long">
+        <intent
+            android:action="com.projectzest.log.action.LIVE_LOG"
+            android:targetPackage="com.projectzest.log"
+            android:targetClass="com.projectzest.log.MainActivity" />
+    </shortcut>
+</shortcuts>

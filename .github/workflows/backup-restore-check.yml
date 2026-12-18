@@ -1,0 +1,19 @@
+# Every Monday (and on demand): proves that a backup written by the Worker code can still be read back by tools/restore-backup.mjs.
+# Uses fake KV / R2 in memory, so it needs no secrets and touches no real data. A failure means the backup format and the restore tool drifted apart.
+name: Backup restore check
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 6 * * 1'
+permissions:
+  contents: read
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test tests/backup.test.mjs tests/v125.test.mjs

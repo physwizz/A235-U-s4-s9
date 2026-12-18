@@ -1,0 +1,47 @@
+{
+  // one Worker: zestest + worker2 + worker3 + zestchat
+  "name": "zestest",
+  "main": "index.js",
+  "compatibility_date": "2026-11-30",
+  "workers_dev": true,
+  "preview_urls": false,
+  // keep plain variables added in the dashboard (TG_OWNER, SITE_URL...)
+  "keep_vars": true,
+  // Strict mode: no admin login until SESSION_SECRET exists. ORDER MATTERS or you lock yourself out:
+  //   1) npx wrangler secret put SESSION_SECRET   (32+ random characters)
+  //   2) remove the two // below and deploy
+  // "vars": { "REQUIRE_SECRETS": "1" },
+  "kv_namespaces": [
+    { "binding": "ZEST", "id": "190ef1cb3ec34f56a1953f067d0bc148" }
+  ],
+  "ai": { "binding": "AI" },
+  // Workers Logs: see errors and requests in the Cloudflare dashboard
+  "observability": { "enabled": true },
+  "triggers": { "crons": ["0 * * * *"] },
+  "ratelimits": [
+    { "name": "ADMIN_LIMITER", "namespace_id": "2002", "simple": { "limit": 60, "period": 60 } },
+    // admin login only: 10 tries a minute per IP
+    { "name": "LOGIN_LIMITER", "namespace_id": "2004", "simple": { "limit": 10, "period": 60 } },
+    { "name": "WS_LIMITER", "namespace_id": "2001", "simple": { "limit": 20, "period": 60 } },
+    // public endpoints (suggestions, push subscribe, download redirect): per-IP, before any KV write
+    { "name": "PUB_LIMITER", "namespace_id": "2003", "simple": { "limit": 12, "period": 60 } }
+  ],
+  // Daily KV backup to R2 (optional). Create the bucket first:  npx wrangler r2 bucket create zest-backups
+  // then remove the two // below. Without it the backup code simply does nothing.
+  // "r2_buckets": [{ "binding": "BACKUP", "bucket_name": "zest-backups" }],
+  "durable_objects": {
+    "bindings": [
+      { "name": "CHAT", "class_name": "ChatRoom" },
+      // atomic rate-limit counters (limiter.js). Without this binding the Worker falls back to KV counters.
+      { "name": "RL", "class_name": "RateLimiter" }
+    ]
+  },
+  // moves the chat room (messages + bans) from the old "zestchat" Worker into this one.
+  // zestchat must still exist at the first deploy. Keep this block afterwards.
+  "migrations": [
+    { "tag": "v1", "transferred_classes": [{ "from": "ChatRoom", "from_script": "zestchat", "to": "ChatRoom" }] },
+    { "tag": "v2", "new_sqlite_classes": ["RateLimiter"] }
+  ]
+  // Optional chat <-> Telegram group bridge: add the group chat id (a negative number) as a variable CHAT_BRIDGE, then the owner types /bridge on in the chat.
+  // secrets stay in Cloudflare: OPENROUTER_API_KEY (bot AI, same key as the site assistant), ADMIN_PASSWORD, VAPID_SUBJECT, TG_TOKEN (+ optional TG_OWNER, SESSION_SECRET, SITE_URL)
+}
