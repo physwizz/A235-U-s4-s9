@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
+<title>Performance Center — Project Zest</title><meta name="description" content="Local performance diagnostics and adaptive experience controls for Project Zest."><link rel="canonical" href="https://projectzest.velytz.workers.dev/performance.html">
+<link rel="preload" as="style" href="style.css?v=289"><link rel="stylesheet" href="critical.css?v=289"><noscript><link rel="stylesheet" href="style.css?v=289"></noscript><script src="style-loader.js?v=289" defer></script>
+<link rel="stylesheet" href="performance.css?v=289"><link rel="icon" href="icon-192.png"><meta name="theme-color" content="#1a0a44">
+<script src="nav-blur.js?v=289"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap"><a class="logo" href="index.html"><i>Z</i> Project <b>Zest</b></a><button class="menu" id="menu" aria-label="Menu" aria-expanded="false">☰</button><div class="links" id="links"><a href="index.html">🏠 Home</a><a href="features.html">✨ Features</a><a href="hub.html">🎛️ Settings hub</a><a href="settings.html">⚙️ Settings</a><a href="performance.html" class="on" aria-current="page">📈 Performance</a><a href="resilience.html">🛡️ Resilience</a><a href="chat.html">💬 Community</a></div></div></nav>
+<main id="main"><section><div class="wrap pc-wrap">
+<header class="pc-head"><p class="pc-kicker">PROJECT ZEST / SYSTEM TOOLS</p><h1>Performance Center</h1><p class="pc-sub">Live diagnostics and adaptive controls. Metrics stay in this browser; nothing is uploaded.</p></header>
+<div class="pc-status"><div><span class="pc-label">Current experience</span><strong id="mode">—</strong><small id="modeReason">Checking device and connection…</small></div><span class="pc-pill" id="health">Collecting metrics</span></div>
+<div class="pc-grid" aria-live="polite">
+<article class="pc-card"><span>Largest Contentful Paint</span><strong id="lcp">—</strong><small>Target: ≤ 2.5 s</small><div class="pc-track"><i id="lcpBar"></i></div></article>
+<article class="pc-card"><span>Interaction latency</span><strong id="inp">—</strong><small>Approximate event timing</small><div class="pc-track"><i id="inpBar"></i></div></article>
+<article class="pc-card"><span>Layout shift</span><strong id="cls">—</strong><small>Target: ≤ 0.1</small><div class="pc-track"><i id="clsBar"></i></div></article>
+<article class="pc-card"><span>First Contentful Paint</span><strong id="fcp">—</strong><small>Time to first visible content</small><div class="pc-track"><i id="fcpBar"></i></div></article>
+</div>
+<div class="pc-columns">
+<article class="pc-panel"><div class="pc-panel-head"><div><h2>Adaptive experience</h2><p>Automatically reduces expensive effects on constrained devices or slow connections.</p></div><span class="pc-icon">⚡</span></div>
+<label class="pc-switch"><span><b>Adaptive Lite</b><small>Use device memory, CPU, data saver and connection hints</small></span><input id="adaptive" type="checkbox"><i aria-hidden="true"></i></label>
+<div class="pc-facts"><div><span>Connection</span><b id="connection">—</b></div><div><span>Device memory</span><b id="memory">—</b></div><div><span>Logical CPU cores</span><b id="cores">—</b></div><div><span>Long tasks</span><b id="longtasks">—</b></div></div>
+<p class="pc-note" id="adaptiveNote">Adaptive mode uses browser-provided capability hints when available. Some browsers hide these values.</p></article>
+<article class="pc-panel"><div class="pc-panel-head"><div><h2>Local diagnostics</h2><p>Optional daily aggregates stored on this device for up to 14 days.</p></div><span class="pc-icon">🔒</span></div>
+<label class="pc-switch"><span><b>Enable local history</b><small>Opt in to save daily performance summaries in this browser</small></span><input id="rumConsent" type="checkbox"><i aria-hidden="true"></i></label>
+<div class="pc-actions"><button class="pc-btn" id="refresh" type="button">Refresh metrics</button><button class="pc-btn" id="export" type="button">Export data</button><button class="pc-btn pc-danger" id="clear" type="button">Clear local history</button></div>
+<p class="pc-note" id="rumStatus" role="status">Live metrics are temporary and are not saved unless you opt in.</p></article>
+</div>
+<div class="pc-foot"><span>Metrics are browser estimates and may be unavailable on some devices.</span><a href="privacy.html">Privacy details →</a></div>
+</div></section></main>
+<footer><div class="wrap"><div class="logo flogo"><i>Z</i> Project <b>Zest</b></div>Made with ❤️ by <b>Zest</b> • Independent community project.</div></footer>
+<script defer src="config.js?v=289"></script><script defer src="feature-flags.js?v=289"></script><script defer src="perf-engine.js?v=289"></script><script defer src="rum.js?v=289"></script><script defer src="performance.js?v=289"></script><script defer src="app.js?v=289"></script><script defer src="ui.js?v=289"></script><script defer src="resilience.js?v=289"></script><script defer src="lang.js?v=289"></script><script defer src="sw-register.js?v=289"></script>
+</body></html>

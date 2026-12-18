@@ -1,0 +1,24 @@
+# Manual, GET-only validation of an already provisioned isolated staging environment.
+# It never deploys, migrates, writes data, or uses production credentials.
+name: Staging smoke test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      STAGING_SITE_URL: ${{ vars.STAGING_SITE_URL }}
+      STAGING_API_URL: ${{ vars.STAGING_API_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Validate staging isolation and run read-only smoke checks
+        run: python3 tools/staging-smoke.py

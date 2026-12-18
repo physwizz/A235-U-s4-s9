@@ -1,0 +1,259 @@
+# Builds the Zest Player app (android-player/): tests + lint, debug APK, and (manually or on tags zestplayer-v*)
+# a signed, minified release APK + R8 mapping. A tag also publishes a GitHub Release with the APK and its SHA-256.
+name: Build Zest Player APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["**"]
+    tags: ["zestplayer-v*"]
+    paths:
+      - "android-player/**"
+      - ".github/workflows/player-apk.yml"
+      - ".github/actions/setup-android/**"
+  pull_request:
+    paths:
+      - "android-player/**"
+      - ".github/workflows/player-apk.yml"
+      - ".github/actions/setup-android/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zestplayer-${{ github.ref }}
+  # لا نلغي إصدار شغّال لو اتعاد push لنفس الـ tag
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+env:
+  ZEST_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+  ZEST_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+  ZEST_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+
+jobs:
+  verify:
+    name: Unit tests and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: android-player
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-android
+      - name: Lint becomes strict once a baseline is committed
+        id: baseline
+        run: |
+          # لو app/lint-baseline.xml موجود أي مشكلة lint جديدة بتكسر الـ build. لو مش موجود الـ CI بيولّده (الخطوة بعد الاختبارات).
+          if [ -f app/lint-baseline.xml ]; then
+            echo "ZEST_LINT_STRICT=true" >> "$GITHUB_ENV"
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Unit tests, lint
+        run: |
+          set -o pipefail
+          gradle :app:testDebugUnitTest :app:lintDebug --no-daemon --console=plain 2>&1 | tee /tmp/build.log
+      - name: Generate the lint baseline (none is committed yet)
+        if: steps.baseline.outputs.present == 'false'
+        continue-on-error: true
+        run: gradle :app:updateLintBaseline --no-daemon --console=plain
+      - name: Upload the generated lint baseline (download it, commit it as android-player/app/lint-baseline.xml)
+        if: steps.baseline.outputs.present == 'false'
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-player-lint-baseline
+          path: android-player/app/lint-baseline.xml
+          if-no-files-found: warn
+      - name: Show compile errors (only when the build fails)
+        if: failure()
+        run: |
+          echo "=== COMPILE ERRORS ==="
+          grep -E "^e: |error:" /tmp/build.log | head -60 || true
+          grep -E "^e: " /tmp/build.log | head -60 >> "$GITHUB_STEP_SUMMARY" || true
+          # كل أخطاء الـ compile في annotation واحدة عشان تظهر في صفحة الـ run على طول
+          msg=$(grep -E "^e: " /tmp/build.log | sed -e 's#file:///.*/android-player/app/src/main/java/com/projectzest/player/##' -e 's/%/%25/g' | head -60 | awk '{printf "%s%%0A", $0}')
+          if [ -n "$msg" ]; then echo "::error title=Compile errors::$msg"; fi
+      - name: Upload test and lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-player-reports
+          path: |
+            android-player/app/build/reports/tests/
+            android-player/app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore
+
+  instrumented:
+    name: Instrumented tests on an emulator (manual run only, not verified in CI yet)
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: android-player
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-android
+      - name: Enable KVM
+        working-directory: .
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          working-directory: android-player
+          script: gradle :app:connectedDebugAndroidTest --no-daemon --console=plain
+      - name: Show which instrumented tests failed
+        if: failure()
+        working-directory: .
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import glob, xml.etree.ElementTree as ET
+          print("### Failed instrumented tests")
+          files = glob.glob("android-player/app/build/outputs/androidTest-results/**/*.xml", recursive=True)
+          if not files: print("No result XML found (the emulator or the build failed before tests ran).")
+          for f in files:
+              for tc in ET.parse(f).getroot().iter("testcase"):
+                  for bad in list(tc.findall("failure")) + list(tc.findall("error")):
+                      print(f"**{tc.get('classname')}.{tc.get('name')}**\n```\n{(bad.text or bad.get('message') or '')[:1500]}\n```")
+          PY
+      - name: Upload instrumented test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-player-instrumented-reports
+          path: android-player/app/build/reports/androidTests/
+          if-no-files-found: ignore
+
+  apk:
+    name: Debug APK
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: android-player
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore signing key
+        working-directory: .
+        env:
+          KS: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/zest.jks"
+            echo "ZEST_KEYSTORE_FILE=$RUNNER_TEMP/zest.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::KEYSTORE_BASE64 secret missing: APK is signed with a random debug key and cannot update an installed copy"
+          fi
+      - uses: ./.github/actions/setup-android
+      - name: Build debug APK
+        run: gradle :app:assembleDebug --no-daemon
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-player-apk
+          path: android-player/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+  release:
+    name: Release APK (signed, minified) + R8 mapping
+    # يشتغل يدوياً من Actions أو عند tag بالشكل zestplayer-v1.8 (النسخة بتتاخد من اسم الـ tag)
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/zestplayer-v')
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write   # عشان إنشاء GitHub Release عند الـ tag بس
+    defaults:
+      run:
+        working-directory: android-player
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require signing secrets and restore the key
+        working-directory: .
+        env:
+          KS: ${{ secrets.KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KS_KEY_PASS: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          missing=""
+          [ -z "$KS" ] && missing="$missing KEYSTORE_BASE64"
+          [ -z "$KS_PASS" ] && missing="$missing KEYSTORE_PASSWORD"
+          [ -z "$KS_ALIAS" ] && missing="$missing KEY_ALIAS"
+          [ -z "$KS_KEY_PASS" ] && missing="$missing KEY_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::Release needs these secrets:$missing. Refusing to build a release signed with the debug key."
+            exit 1
+          fi
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/zest.jks"
+          echo "ZEST_KEYSTORE_FILE=$RUNNER_TEMP/zest.jks" >> "$GITHUB_ENV"
+      - name: Version from the tag (zestplayer-v1.8 -> 1.8)
+        working-directory: .
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/zestplayer-v* ]]; then
+            echo "ZEST_VERSION_NAME=${GITHUB_REF_NAME#zestplayer-v}" >> "$GITHUB_ENV"
+          fi
+      - uses: ./.github/actions/setup-android
+      - name: Build release APK
+        run: gradle :app:assembleRelease --no-daemon
+      - name: Verify the APK (signature is not debug, version matches, mapping exists)
+        working-directory: .
+        run: |
+          apk=$(ls android-player/app/build/outputs/apk/release/*.apk | head -1)
+          bt="$ANDROID_HOME/build-tools/35.0.0"
+          certs=$("$bt/apksigner" verify --print-certs "$apk")
+          echo "$certs"
+          if grep -qi "CN=Android Debug" <<<"$certs"; then
+            echo "::error::The release APK is signed with the debug key"
+            exit 1
+          fi
+          badging=$("$bt/aapt2" dump badging "$apk")
+          grep -E "^package:" <<<"$badging"
+          if [ -n "${ZEST_VERSION_NAME:-}" ] && ! grep -q "versionName='$ZEST_VERSION_NAME'" <<<"$badging"; then
+            echo "::error::versionName in the APK does not match the tag ($ZEST_VERSION_NAME)"
+            exit 1
+          fi
+          test -s android-player/app/build/outputs/mapping/release/mapping.txt
+      - name: Name the APK and write its SHA-256
+        id: pack
+        working-directory: .
+        run: |
+          v="${ZEST_VERSION_NAME:-dev-$GITHUB_RUN_NUMBER}"
+          mkdir -p dist
+          cp android-player/app/build/outputs/apk/release/*.apk "dist/ZestPlayer-$v.apk"
+          (cd dist && sha256sum "ZestPlayer-$v.apk" > "ZestPlayer-$v.apk.sha256")
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - name: Upload release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-player-release-apk
+          path: dist/
+          if-no-files-found: error
+      # التطبيق نفسه بيفك mapping.txt: احفظه مع كل إصدار عشان تحلل كراشات النسخة دي بـ Zest Player.
+      # مش بنحطه في الـ GitHub Release العام، وبنسيبه سنة.
+      - name: Upload R8 mapping
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-player-r8-mapping-${{ steps.pack.outputs.version }}
+          path: android-player/app/build/outputs/mapping/release/mapping.txt
+          retention-days: 365
+          if-no-files-found: error
+      - name: Publish GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/zestplayer-v')
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.pack.outputs.version }}
+        run: |
+          flags=""
+          # tag فيه "-" (مثلاً zestplayer-v1.8-rc1) = إصدار تجريبي
+          if [[ "$VERSION" == *-* ]]; then flags="--prerelease"; fi
+          gh release create "$GITHUB_REF_NAME" dist/* --title "Zest Player $VERSION" --generate-notes $flags

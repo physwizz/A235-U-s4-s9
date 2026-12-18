@@ -1,0 +1,1 @@
+File manager with tabs, archives, an editor and an optional root mode

@@ -1,0 +1,23 @@
+/* Analytics styles intentionally scoped; classic admin.css remains untouched. */
+body.adm .ax-card{display:grid;gap:16px}
+body.adm .ax-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.adm .ax-head h2{margin:0}
+body.adm .ax-period{min-width:145px;max-width:190px}
+body.adm .ax-status{margin:0}
+body.adm .ax-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+body.adm .ax-metric,body.adm .ax-panel{min-width:0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+body.adm .ax-metric{display:grid;gap:5px}
+body.adm .ax-metric small,body.adm .ax-metric span{color:var(--muted)}
+body.adm .ax-metric strong{font-size:1.55rem;font-variant-numeric:tabular-nums}
+body.adm .ax-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(220px,1fr);gap:12px}
+body.adm .ax-panel h3{margin:0 0 14px;font-size:1rem}
+body.adm .ax-chart{height:210px;display:flex;align-items:stretch;gap:8px;padding:8px 4px 0;overflow-x:auto;border-bottom:1px solid var(--line)}
+body.adm .ax-bar-col{flex:1;min-width:34px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+body.adm .ax-bar-col small,body.adm .ax-bar-col span{font-size:.72rem;color:var(--muted);white-space:nowrap}
+body.adm .ax-bar{width:min(30px,75%);min-height:3px;border-radius:7px 7px 2px 2px;background:var(--a);transition:height .2s ease}
+body.adm .ax-source,body.adm .ax-release{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+body.adm .ax-source:last-child,body.adm .ax-release:last-child{border-bottom:0}
+body.adm .ax-source b,body.adm .ax-release b{font-variant-numeric:tabular-nums}
+body.adm .ax-release-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+@media(max-width:700px){body.adm .ax-metrics{grid-template-columns:1fr}body.adm .ax-grid{grid-template-columns:1fr}body.adm .ax-release-list{grid-template-columns:1fr}body.adm .ax-head{align-items:flex-start}body.adm .ax-head .row2{width:100%}body.adm .ax-period{flex:1}}
+@media(prefers-reduced-motion:reduce){body.adm .ax-bar{transition:none}}

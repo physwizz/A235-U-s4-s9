@@ -1,0 +1,23 @@
+/* Changelog page: one card per build, with a link you can share (changelog.html#r-ID). */
+#changelog{padding-block:clamp(28px,6vw,64px)}
+#changelog .wrap{max-width:820px}
+#changelog .t2,#changelog .kicker,#changelog .leadc{text-align:center}
+#changelog .btnrow{margin-top:18px}
+#changelog .rels{display:grid;gap:16px;margin-top:28px}
+#changelog .rels>.field{margin:0}
+#changelog .rel{padding:18px 20px;scroll-margin-top:84px}
+#changelog .rel:target{box-shadow:0 0 0 2px var(--b)}
+#changelog .rel h2{margin:0 0 4px;font-size:1.25rem;letter-spacing:-.01em}
+#changelog .rel h2 a{color:inherit;text-decoration:none}
+#changelog .rel h2 a:hover{text-decoration:underline}
+#changelog .rel .meta{margin:0 0 12px;font-size:.9rem}
+#changelog .rel .btnrow{justify-content:flex-start;margin:0 0 12px}
+#changelog .sha{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
+#changelog .sha code{flex:1 1 260px;min-width:0;overflow-wrap:anywhere;font-size:.8rem;color:var(--muted)}
+#changelog .notes{line-height:1.6}
+#changelog .notes h3{margin:12px 0 4px;font-size:.95rem;opacity:.8}
+#changelog .notes ul{margin:0;padding-inline-start:1.2em}
+#changelog .notes p{margin:6px 0}
+#changelog .rel .rep{margin-top:12px;display:inline-flex;font-size:.85rem}
+.totop{position:fixed;inset-block-end:18px;inset-inline-end:18px;z-index:20;width:46px;height:46px;padding:0;border-radius:50%;font-size:1.2rem;line-height:1}
+.totop[hidden]{display:none}

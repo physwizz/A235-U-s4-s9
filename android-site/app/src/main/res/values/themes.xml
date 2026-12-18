@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark window from the first frame, so there is no white flash before the page appears. -->
+    <style name="Theme.Zest" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/zest_bg</item>
+        <item name="android:colorBackground">@color/zest_bg</item>
+        <item name="android:statusBarColor">@color/zest_bg</item>
+        <item name="android:navigationBarColor">@color/zest_bg</item>
+    </style>
+</resources>

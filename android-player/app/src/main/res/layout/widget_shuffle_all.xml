@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/w_root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/widget_bg" android:clipToOutline="true" android:padding="4dp" android:orientation="vertical" android:gravity="center">
+<ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/ic_w_shuffle" android:tint="@color/w_fg" android:contentDescription="@null" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:ellipsize="end" android:maxLines="1" android:text="@string/shuffle_all" android:textColor="@color/w_fg" android:textSize="11sp" />
+</LinearLayout>

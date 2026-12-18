@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- أندرويد 12+: لون الزرار من لون التمييز بتاع النظام (النص غامق فالتباين محفوظ) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@android:color/system_accent1_200" />
+    <corners android:radius="16dp" />
+</shape>

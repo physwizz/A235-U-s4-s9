@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="latest"
+        android:enabled="true"
+        android:shortcutShortLabel="@string/sc_latest"
+        android:shortcutLongLabel="@string/sc_latest">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.projectzest.site.MainActivity"
+            android:targetPackage="com.projectzest.site">
+            <extra android:name="dest" android:value="Download" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="chat"
+        android:enabled="true"
+        android:shortcutShortLabel="@string/sc_chat"
+        android:shortcutLongLabel="@string/sc_chat">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.projectzest.site.MainActivity"
+            android:targetPackage="com.projectzest.site">
+            <extra android:name="dest" android:value="Chat" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="suggest"
+        android:enabled="true"
+        android:shortcutShortLabel="@string/sc_suggest"
+        android:shortcutLongLabel="@string/sc_suggest">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="com.projectzest.site.MainActivity"
+            android:targetPackage="com.projectzest.site">
+            <extra android:name="dest" android:value="Suggest" />
+        </intent>
+    </shortcut>
+</shortcuts>

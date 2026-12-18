@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zest Launcher</string>
+    <string name="lock_service_label">Lock screen (Zest)</string>
+    <string name="lock_service_desc">Used only to lock the screen when you double-tap empty space on the home screen. It does not read or record anything on screen.</string>
+</resources>

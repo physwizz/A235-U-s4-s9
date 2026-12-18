@@ -1,0 +1,49 @@
+# Generates two files that need a network and an Android SDK, so they cannot be made inside the source archive:
+#   1) package-lock.json            (npm install --package-lock-only)  -> makes `npm ci` in ci.yml reproducible
+#   2) android-downloader/app/lint-baseline.xml                        -> after it is committed, new lint problems break the build
+# Run by hand (Actions -> Generate baselines -> Run workflow), download the artifact, review it, commit it, and delete nothing else.
+name: Generate baselines
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  npm-lockfile:
+    name: package-lock.json
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Resolve dependencies without installing them
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Check the lockfile installs cleanly
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - uses: actions/upload-artifact@v4
+        with:
+          name: package-lock
+          path: package-lock.json
+          if-no-files-found: error
+
+  downloader-lint-baseline:
+    name: Zest Downloader lint-baseline.xml
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: android-downloader
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-android
+      - name: Write the baseline from the current lint results
+        run: gradle :app:updateLintBaseline --no-daemon --console=plain
+      - uses: actions/upload-artifact@v4
+        with:
+          name: downloader-lint-baseline
+          path: android-downloader/app/lint-baseline.xml
+          if-no-files-found: error

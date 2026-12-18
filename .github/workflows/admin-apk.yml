@@ -1,0 +1,71 @@
+# Builds the Zest Admin Android app (android-admin/) and uploads the APK as a workflow artifact.
+name: Build Admin APK
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "android-admin/**"
+      - ".github/workflows/admin-apk.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      ZEST_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      ZEST_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      ZEST_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+    defaults:
+      run:
+        working-directory: android-admin
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore signing key
+        working-directory: .
+        env:
+          KS: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/zest.jks"
+            echo "ZEST_KEYSTORE_FILE=$RUNNER_TEMP/zest.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::KEYSTORE_BASE64 secret missing: APK is signed with a random debug key and cannot update an installed copy"
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Accept Android SDK licenses and install platform 35
+        working-directory: .
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+      - name: Unit tests (GitPush zip / git logic)
+        continue-on-error: true
+        run: gradle :app:testDebugUnitTest --no-daemon
+      - name: Build debug APK
+        run: gradle :app:assembleDebug --no-daemon
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-admin-apk
+          path: android-admin/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+      # release needs the signing key: an unsigned APK cannot be installed
+      - name: Build release APK
+        if: env.ZEST_KEYSTORE_FILE != ''
+        run: gradle :app:assembleRelease --no-daemon
+      - name: Upload release APK
+        if: env.ZEST_KEYSTORE_FILE != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-admin-release-apk
+          path: android-admin/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error

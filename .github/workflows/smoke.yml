@@ -1,0 +1,17 @@
+# Looks at the LIVE site and Worker every day (GET requests only) and fails when something is wrong, so GitHub e-mails you.
+# Run it by hand: Actions > Smoke test > Run workflow. It is separate from CI: it never blocks a deploy.
+name: Smoke test
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '30 5 * * *'
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the live site and Worker
+        run: python3 tools/smoke.py

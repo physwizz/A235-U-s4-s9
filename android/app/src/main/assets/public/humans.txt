@@ -1,0 +1,8 @@
+/* TEAM */
+Project: Project Zest
+Contact: https://t.me/solstice081
+Community: https://t.me/solsticedscusn
+
+/* SITE */
+Stack: static HTML/CSS/JS, Cloudflare Workers + Durable Objects + KV
+Source: this repository

@@ -1,0 +1,564 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Project Zest</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_download">تحميل</string>
+    <string name="nav_features">المميزات</string>
+    <string name="nav_screens">لقطات الشاشة</string>
+    <string name="nav_supported">الهواتف المدعومة</string>
+    <string name="nav_install">التثبيت والأسئلة</string>
+    <string name="nav_about">المطوّر</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="nav_chat">شات مباشر</string>
+    <string name="nav_rom_settings">إعدادات ProjectZesT</string>
+    <string name="nav_addons">الإضافات</string>
+    <string name="nav_community">مشاريع المجتمع</string>
+    <string name="community_title">مشاريع المجتمع</string>
+    <string name="community_intro">مشاريع عملها مجتمع Project Zest.</string>
+    <string name="community_empty">لسه مفيش مشاريع. ارجع تاني قريب.</string>
+    <string name="community_error">مقدرناش نحمّل المشاريع. اتأكد من النت وجرّب تاني.</string>
+    <string name="community_offline">مفيش اتصال — بنعرض القايمة المحفوظة.</string>
+    <string name="community_retry">جرّب تاني</string>
+    <string name="community_open">فتح</string>
+    <string name="community_share">مشاركة</string>
+    <string name="community_by">بواسطة %1$s</string>
+    <string name="nav_credits">الشكر والتقدير</string>
+    <string name="credits_kicker">شكر خاص</string>
+    <string name="nav_privacy">الخصوصية</string>
+    <string name="nav_suggest">عندك اقتراح؟</string>
+    <string name="nav_changelog">سجل التغييرات</string>
+    <string name="menu">القائمة</string>
+    <string name="back">رجوع</string>
+    <string name="close">إغلاق</string>
+    <string name="try_again">جرّب تاني</string>
+    <string name="loading">جارٍ التحميل…</string>
+    <string name="copied">تم النسخ</string>
+    <string name="copy_link">نسخ الرابط</string>
+    <string name="cancel">إلغاء</string>
+    <string name="save">حفظ</string>
+    <string name="send">إرسال</string>
+    <string name="home_badge">ZestUI Core • نقل مميزات الفلاجشيب وتطوير مخصص</string>
+    <string name="home_h1a">قوة الفلاجشيب.</string>
+    <string name="home_h1b">بهندسة Zest.</string>
+    <string name="home_sub">وُلد من الشغف والدقة وساعات لا تُحصى من العمل في أعماق أندرويد.</string>
+    <string name="home_desc">ProjectZesT يجلب ذكاء هواتف سامسونج الرائدة الأصيل، وحركات فائقة النعومة، وابتكارات حصرية مصنوعة خصيصًا إلى الأجهزة المنسية.</string>
+    <string name="home_explore">استكشف الإصدارات</string>
+    <string name="home_join_tg">انضم على تيليجرام</string>
+    <string name="home_chip1">سلاسة في عرض الإطارات</string>
+    <string name="home_chip2">تعديلات رائدة ومخصصة</string>
+    <string name="home_chip3">بدعم المجتمع</string>
+    <string name="home_explore_kicker">استكشف PROJECT ZEST</string>
+    <string name="home_explore_title">كل شيء في مكانه</string>
+    <string name="home_explore_sub">اختر صفحة لتبدأ.</string>
+    <string name="home_card_about">تعرّف على Zest والفريق وراء الروم.</string>
+    <string name="home_card_features">شاهد مميزات سامسونج المنقولة ومميزات ZesT الحصرية.</string>
+    <string name="home_card_settings">كل صفحات الإعدادات من Dynamic Island إلى HMA.</string>
+    <string name="home_card_shots">شاهد شكل الروم.</string>
+    <string name="home_card_supported">اعرف الهاتف الذي يشغّل Project Zest.</string>
+    <string name="home_card_download">معلومات آخر إصدار ومكان تحميله.</string>
+    <string name="home_cta_kicker">انضم لحركة PROJECT ZEST</string>
+    <string name="home_cta_title">جاهز تجرّب Project Zest؟</string>
+    <string name="home_cta_desc">تابع آخر إصدارات Zest، واقرأ سجل التغييرات، وادّي جهازك تجربة الفلاجشيب اللي يستاهلها.</string>
+    <string name="home_cta_tg">جرّب الرومات على تيليجرام</string>
+    <string name="home_new_version">إصدار جديد متاح</string>
+    <string name="maint_title">الموقع تحت الصيانة</string>
+    <string name="dl_title">إصدارات الروم</string>
+    <string name="dl_none">لا توجد إصدارات بعد.</string>
+    <string name="dl_fail">تعذر تحميل القائمة.</string>
+    <string name="dl_whats_new">الجديد في الإصدار</string>
+    <string name="dl_downloads">تحميل</string>
+    <string name="dl_new">جديد</string>
+    <string name="dl_all_devices">كل الأجهزة</string>
+    <string name="dl_device">الجهاز</string>
+    <string name="dl_download">تحميل</string>
+    <string name="dl_changelog_sub">كل إصدار مع ملاحظاته وحجمه وكود SHA256 عشان تتأكد إن تحميلك سليم.</string>
+    <string name="dl_report">بلّغ عن مشكلة في الإصدار ده</string>
+    <string name="dl_how">طريقة التثبيت</string>
+    <string name="dl_tap">اضغط للتحميل</string>
+    <string name="dl_sha_copied">تم نسخ SHA256</string>
+    <string name="dl_hint_verify">قارن كود SHA256 للملف اللي نزلته بالكود المكتوب هنا.</string>
+    <string name="feat_kicker">أفضل ما في العالمين</string>
+    <string name="feat_title">روح فلاجشيب سامسونج + أصول Zest</string>
+    <string name="feat_desc">كل إصدار يجمع برنامج سامسونج الفلاجشيب الأصلي مع مميزات حصرية مبنية من الصفر بواسطة Zest.</string>
+    <string name="feat_all">كل المميزات</string>
+    <string name="feat_flagship">نقل من فلاجشيب سامسونج</string>
+    <string name="feat_exclusive">مميزات ProjectZesT الحصرية</string>
+    <string name="feat_tag_flagship">نقل الفلاجشيب</string>
+    <string name="feat_tag_exclusive">حصري من ZEST</string>
+    <string name="shots_kicker">شوفه شغّال</string>
+    <string name="shots_title">لقطات الشاشة</string>
+    <string name="shots_sub">نظرة على ProjectZesT على جهاز حقيقي. دوس على أي صورة لتكبيرها.</string>
+    <string name="shot_home">الشاشة الرئيسية</string>
+    <string name="shot_lock">محرر شاشة القفل</string>
+    <string name="shot_apps">درج التطبيقات</string>
+    <string name="shot_settings">الإعدادات</string>
+    <string name="shot_intel">المميزات الذكية</string>
+    <string name="shot_about">عن الهاتف</string>
+    <string name="shot_software">معلومات البرنامج</string>
+    <string name="sup_kicker">الأجهزة المدعومة</string>
+    <string name="sup_title">الهواتف المدعومة</string>
+    <string name="sup_model">الموديل SM-A235F</string>
+    <string name="sup_name">سامسونج Galaxy A23</string>
+    <string name="about_kicker">الناس ورا الروم</string>
+    <string name="about_title">عن ProjectZesT</string>
+    <string name="role_dev">مطوّر / مسؤول الصيانة</string>
+    <string name="role_owner">صاحب الموقع / مختبر / أدمن رئيسي</string>
+    <string name="role_core">مساهم أساسي</string>
+    <string name="about_rom_kicker">عن الروم</string>
+    <string name="tag_oneui">تجربة One UI</string>
+    <string name="tag_unica">نظام بناء UN1CA</string>
+    <string name="tag_snap">معالج Snapdragon</string>
+    <string name="about_p1">ProjectZesT نظام مخصص متقن لأجهزة Samsung Galaxy بمعالجات Snapdragon. مبني على أحدث إصدار من One UI، ويجمع بين مظهر نظيف مصقول وتعديلات مدروسة ومميزات فلاجشيب لتجربة سلسة من أول تشغيل.</string>
+    <string name="about_p2">يعمل بنظام بناء UN1CA لاستخراج الفيرموير تلقائيًا والتعديل بدقة وإخراج نسخ نظيفة قابلة للفلاش — وProjectZesT بيتطور باستمرار بفضل ملاحظات وتحديثات المجتمع.</string>
+    <string name="not_affiliated">غير تابع لسامسونج ولا معتمد منها.</string>
+    <string name="made_by">صُنع بـ ❤️ بواسطة</string>
+    <string name="copyright">© Project Zest. مشروع مجتمعي مستقل.</string>
+    <string name="inst_kicker">البداية</string>
+    <string name="inst_title">دليل التثبيت</string>
+    <string name="inst_before">قبل ما تبدأ</string>
+    <string name="inst_warn1">تركيب روم مخصص على مسؤوليتك. فتح البوتلودر بيفعّل Knox بشكل دائم في موبايلات سامسونج، وده ممكن يلغي الضمان ويوقف Samsung Pay وSecure Folder.</string>
+    <string name="inst_warn2">Project Zest مشروع مجتمعي مستقل، ومش تابع لسامسونج ولا معتمد منها.</string>
+    <string name="inst_s1">المتطلبات</string>
+    <string name="inst_s1p">جهّز كل حاجة قبل ما تبدأ.</string>
+    <string name="inst_s2">خذ نسخة احتياطية من بياناتك</string>
+    <string name="inst_s2p">اعمل نسخة احتياطية لكل بياناتك الأول. فتح البوتلودر بيعمل فورمات للهاتف، فكل اللي عليه هيتمسح. اتبع الخطوات بالترتيب واقرأ كل خطوة كويس قبل ما تنفذها.</string>
+    <string name="inst_s3">فتح البوتلودر</string>
+    <string name="inst_s4">تثبيت الريكفري</string>
+    <string name="inst_s5">مسح البارتيشنات</string>
+    <string name="inst_s6">تفليش الروم</string>
+    <string name="inst_s7">بعد التثبيت</string>
+    <string name="inst_s8">حل المشاكل</string>
+    <string name="faq_title">الأسئلة الشائعة</string>
+    <string name="faq_kicker">الأسئلة الشائعة</string>
+    <string name="chat_rules">قواعد الشات</string>
+    <string name="chat_r1">احترم الناس. ممنوع الشتيمة والكراهية والمضايقة.</string>
+    <string name="chat_r2">ممنوع السبام والإعلانات وتكرار الرسائل.</string>
+    <string name="chat_r3">ماتشاركش بيانات شخصية (بتاعتك أو بتاعة أي حد).</string>
+    <string name="chat_r4">ممنوع الملفات غير القانونية أو المقرصنة وروابط النصب.</string>
+    <string name="chat_r5">الرسايل عامة. آخر 500 بس بتتحفظ، والأدمن يقدر يمسح الرسايل أو يكتم أو يحظر.</string>
+    <string name="chat_agree">موافق</string>
+    <string name="chat_pick">اختار اسمك</string>
+    <string name="chat_pick_sub">ده الاسم اللي الناس هتشوفك بيه. من غير تسجيل.</string>
+    <string name="chat_name">الاسم</string>
+    <string name="chat_join">ادخل الشات</string>
+    <string name="chat_message">رسالة</string>
+    <string name="chat_your_name">اسمك</string>
+    <string name="chat_jump">الانتقال إلى أحدث رسالة</string>
+    <string name="chat_cancel_reply">إلغاء الرد</string>
+    <string name="chat_connecting">بيتصل…</string>
+    <string name="chat_reconnecting">بيعيد الاتصال…</string>
+    <string name="chat_offline">مفيش نت</string>
+    <string name="chat_not_connected">مفيش اتصال، حاول تاني</string>
+    <string name="chat_online">أونلاين</string>
+    <string name="chat_members">الأعضاء</string>
+    <string name="chat_whos_online">مين أونلاين</string>
+    <string name="chat_search">بحث في الرسائل</string>
+    <string name="chat_search_btn">بحث</string>
+    <string name="chat_no_results">مفيش رسائل.</string>
+    <string name="chat_edited">معدّلة</string>
+    <string name="chat_edit">تعديل</string>
+    <string name="chat_delete_own">احذف رسالتي</string>
+    <string name="chat_delete_confirm">تحذف رسالتك؟</string>
+    <string name="chat_editing">تعديل الرسالة</string>
+    <string name="chat_too_late">فات الوقت لتعديل الرسالة دي.</string>
+    <string name="chat_reply">↩ رد</string>
+    <string name="chat_copy">⧉ نسخ</string>
+    <string name="chat_report">🚩 بلّغ</string>
+    <string name="chat_report_confirm">تبلّغ الأدمن عن الرسالة دي؟</string>
+    <string name="chat_reported">شكرًا، الأدمن هيراجعها.</string>
+    <string name="chat_locked">الشات مقفول دلوقتي.</string>
+    <string name="chat_muted_until">انت مكتوم لحد</string>
+    <string name="chat_banned">أنت محظور</string>
+    <string name="chat_kicked">اتشلت من الشات مؤقتًا</string>
+    <string name="chat_slow">على مهلك شوية…</string>
+    <string name="chat_filtered">رسالتك فيها كلمة غير مسموحة هنا.</string>
+    <string name="chat_nolinks">الروابط ممنوعة في الشات دلوقتي.</string>
+    <string name="chat_reserved">الاسم ده محجوز، اختار غيره</string>
+    <string name="chat_bad_name">الاسم ده مينفعش يتستخدم</string>
+    <string name="chat_too_many">محاولات كتير، جرب بعدين</string>
+    <string name="today">النهارده</string>
+    <string name="yesterday">امبارح</string>
+    <string name="show_more">عرض المزيد</string>
+    <string name="chat_bio">نبذة</string>
+    <string name="chat_color">اللون</string>
+    <string name="chat_my_profile">ملفي الشخصي</string>
+    <string name="chat_new_messages">رسائل جديدة</string>
+    <string name="chat_mention">حد ذكرك أو رد عليك.</string>
+    <string name="chat_you">أنت</string>
+    <string name="chat_unpin">إلغاء التثبيت</string>
+    <string name="chat_choose_photo">اختار صورة</string>
+    <string name="chat_sound">صوت الرسائل</string>
+    <string name="on">شغال</string>
+    <string name="off">مقفول</string>
+    <string name="chat_alert_mentions">نبّهني لما حد يذكرني</string>
+    <string name="chat_photo">صورة</string>
+    <string name="chat_pinned">رسالة مثبتة</string>
+    <string name="chat_typing">بيكتب…</string>
+    <string name="chat_online_n">%1$d أونلاين</string>
+    <string name="chat_react">تفاعل</string>
+    <string name="chat_post_slow">استنى كام ثانية قبل ما تبعت صورة تانية</string>
+    <string name="chat_bad_photo">الصورة دي مينفعش تتستخدم</string>
+    <string name="chat_profile_saved">اتحفظ الملف الشخصي</string>
+    <string name="sug_title">عندك اقتراح؟</string>
+    <string name="sug_name">اسمك (اختياري)</string>
+    <string name="sug_text">اقتراحك</string>
+    <string name="sug_sent">تم الإرسال. شكراً!</string>
+    <string name="sug_fail">تعذر الإرسال. حاول لاحقاً.</string>
+    <string name="sug_many">اقتراحات كتير دلوقتي. جرّب تاني بعد شوية.</string>
+    <string name="set_appearance">المظهر</string>
+    <string name="set_theme">الثيم</string>
+    <string name="set_light">فاتح</string>
+    <string name="set_dark">داكن</string>
+    <string name="set_auto">تلقائي</string>
+    <string name="set_amoled">أسود AMOLED</string>
+    <string name="set_color">لون الموقع</string>
+    <string name="set_blue">أزرق</string>
+    <string name="set_purple">بنفسجي</string>
+    <string name="set_green">أخضر</string>
+    <string name="set_gray">رمادي</string>
+    <string name="set_red">أحمر</string>
+    <string name="set_orange">برتقالي</string>
+    <string name="set_teal">تركواز</string>
+    <string name="set_alerts">تنبيهات الإصدارات الجديدة</string>
+    <string name="set_alerts_sub">نبّهني لما يتنشر إصدار جديد.</string>
+    <string name="set_device">موديل موبايلي</string>
+    <string name="set_device_sub">تقدر تحدّد موديلك (مثلًا A235F) عشان التنبيهات وقايمة الإصدارات تبقى ليه بس.</string>
+    <string name="set_language">اللغة</string>
+    <string name="set_lang_system">لغة النظام</string>
+    <string name="set_version">إصدار التطبيق</string>
+    <string name="set_notif_denied">الإشعارات مقفولة من إعدادات أندرويد</string>
+    <string name="addons_title">مركز الإضافات</string>
+    <string name="addons_warn">الأدوات دي من مطورين تانيين، واستخدامها على مسؤوليتك. خد نسخة احتياطية الأول.</string>
+    <string name="addon_magisk_d">Root و modules</string>
+    <string name="addon_ksu_d">Root على مستوى الكيرنل</string>
+    <string name="addon_twrp_d">Recovery مخصص. اتأكد إنه يدعم موديلك</string>
+    <string name="addons_source">المصدر الرسمي</string>
+    <string name="romset_title">إعدادات ProjectZesT</string>
+    <string name="romset_sub">اللي الروم بيضيفه لتطبيق الإعدادات.</string>
+    <string name="romset_note">معاينة للقراءة فقط لصفحات إعدادات الروم.</string>
+    <string name="open_in_browser">افتح في المتصفح</string>
+    <string name="telegram">تيليجرام</string>
+    <string name="github">GitHub</string>
+    <string name="share">مشاركة</string>
+    <string name="share_app">شارك Project Zest</string>
+    <string name="notif_channel">الإصدارات الجديدة</string>
+    <string name="notif_title">إصدار جديد من Project Zest</string>
+    <string name="priv_h0">البيانات اللي بنحفظها</string>
+    <string name="priv_h1">الشات المباشر</string>
+    <string name="priv_h2">على جهازك</string>
+    <string name="priv_h3">خدمات خارجية</string>
+    <string-array name="feat_flagship_items">
+        <item>مبني على أحدث فيرموير مستقر لـ Galaxy A36</item>
+        <item>حركات بمستوى الفلاجشيب</item>
+        <item>يعمل بنظام EROFS</item>
+        <item>خلفيات وأصوات Galaxy S26 مضافة</item>
+        <item>دعم الضبابية الأصلية/الحية</item>
+        <item>دعم انتقال ساعة AOD</item>
+        <item>دعم السطوع الإضافي</item>
+        <item>دعم تحسين الصور (Picture remaster)</item>
+        <item>دعم ممحاة الأجسام والظلال والانعكاسات</item>
+        <item>دعم قص الصور (Image clipper)</item>
+        <item>دعم تعدد المستخدمين</item>
+        <item>إزالة خدمات وتطبيقات النظام غير المفيدة</item>
+        <item>Dual Messenger متاح لكل التطبيقات</item>
+        <item>دعم خطوط FlipFont مخصصة</item>
+        <item>دعم وضع الخارج (Outdoor mode)</item>
+        <item>تأكيد PIN تلقائي من 4 أرقام</item>
+        <item>BluetoothLibraryPatcher مدمج</item>
+        <item>KnoxPatch مدمج</item>
+        <item>تفعيل مميزات CSC إضافية (تسجيل المكالمات، Hiya، سرعة الشبكة في شريط الحالة، AltZLife)</item>
+    </string-array>
+    <string-array name="feat_exclusive_items">
+        <item>خيار حركات One UI Home</item>
+        <item>مفتاح تشغيل Vulkan renderer</item>
+        <item>خيارات انتحال Key attestation (TrickyStore)*</item>
+        <item>Play Integrity Fix مدمج</item>
+        <item>إمكانية إخفاء التطبيقات المثبتة (Hide My Applist)</item>
+        <item>إمكانية إخفاء خيارات المطوّر</item>
+        <item>مفتاح السماح بتخفيض إصدار التطبيقات</item>
+        <item>مفتاح السماح بتثبيت تطبيقات بـ targetSdk قديم</item>
+        <item>مفتاح السماح بلقطات الشاشة الآمنة</item>
+        <item>مفتاح كشف لقطات/تسجيل الشاشة</item>
+        <item>مساحة نسخ احتياطي غير محدودة على صور Google</item>
+        <item>مفتاح فتح FPS الألعاب</item>
+        <item>تعطيل أو إزالة تطبيقات النظام</item>
+        <item>Dynamic Island مدمج</item>
+        <item>Control Center بتصميم iOS مدمج</item>
+        <item>شريط الحالة بتصميم iOS مدمج</item>
+        <item>إزالة تطبيقات النظام الزائدة مدمجة</item>
+        <item>Control Center بتصميم ColorOS مدمج</item>
+        <item>إخفاء معلومات IMEI</item>
+    </string-array>
+    <string-array name="inst_req_items">
+        <item>كمبيوتر بكابل USB، وبرنامج Odin، ومجلد platform-tools (ADB وFastboot)</item>
+        <item>TWRP أو OrangeFox</item>
+        <item>VBMeta Disabler</item>
+        <item>ملف ZIP الخاص بالروم</item>
+        <item>اختياري: كارت SD أو فلاشة OTG لحفظ الملفات عليها</item>
+    </string-array>
+    <string-array name="inst_unlock_items">
+        <item>فعّل خيارات المطوّر: من الإعدادات &gt; عن الهاتف &gt; معلومات البرنامج، ودوس على رقم الإصدار 7 مرات لحد ما تظهر رسالة “أنت الآن مطوّر”.</item>
+        <item>ادخل الإعدادات &gt; خيارات المطوّر وفعّل OEM unlock.</item>
+        <item>ادخل وضع Download: اضغط Volume Up + Volume Down مع بعض، وبعدين وصّل الهاتف بالكمبيوتر بكابل USB.</item>
+        <item>أكّد الفتح على شاشة الهاتف. هيعمل ريسيت ويعيد التشغيل والبوتلودر مفتوح.</item>
+    </string-array>
+    <string-array name="inst_recovery_items">
+        <item>فلاش TWRP أو OrangeFox باستخدام Odin.</item>
+        <item>بعد الفلاش، اضغط Volume Up + Power للدخول على الريكفري.</item>
+    </string-array>
+    <string-array name="inst_wipe_items">
+        <item>في TWRP، ادخل Wipe &gt; Advanced Wipe.</item>
+        <item>اختار كل البارتيشنات ما عدا SD Card وUSB OTG، وبعدين اسحب للمسح.</item>
+    </string-array>
+    <string-array name="inst_flash_items">
+        <item>ادخل على TWRP.</item>
+        <item>دوس Install.</item>
+        <item>اختار ملف ZIP الخاص بالروم.</item>
+        <item>اسحب للفلاش.</item>
+        <item>فورمات للداتا (اختياري).</item>
+    </string-array>
+    <string-array name="inst_after_items">
+        <item>ادخل على النظام وكمّل الإعداد الأولي.</item>
+    </string-array>
+    <string-array name="inst_trouble_items">
+        <item>Odin مش شايف الموبايل: نزّل تعريفات Samsung USB، وجرّب كابل أو بورت تاني، وبعدين ادخل Download mode تاني.</item>
+        <item>الموبايل بيكتب «Only official released binaries are allowed to be flashed»: يعني OEM unlock لسه مقفول. فعّله من خيارات المطور وافتح البوتلودر تاني.</item>
+        <item>الريكفري مش بيفتح والموبايل بيدخل على السيستم الأصلي: شيل علامة Auto Reboot في Odin، وبعد الفلاش أول ما الشاشة تطفي اضغط Volume Up + Power.</item>
+        <item>ملف الروم بيفشل يتثبّت: نزّله تاني وقارن الـ SHA256 بتاعه بالمكتوب في قايمة الإصدارات.</item>
+        <item>واقف على لوجو سامسونج أو bootloop: ادخل الريكفري، اعمل Format Data، ثبّت VBMeta Disabler، وبعدين ثبّت الروم تاني.</item>
+        <item>لسه المشكلة موجودة: اسأل على تيليجرام واكتب موديل الموبايل ونسخة الروم والخطوة اللي وقفت عندها ولوج الريكفري (TWRP: Advanced &gt; Copy Log).</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>ما الهواتف المدعومة؟</item>
+        <item>هل ستُمسح بياناتي؟</item>
+        <item>أي ريكفري أستخدم؟</item>
+        <item>كيف أحدّث الروم؟</item>
+        <item>أتأكد إزاي إن الملف اللي نزلته سليم؟</item>
+        <item>هل الضمان هيضيع؟</item>
+        <item>أقدر أرجع للفيرموير الأصلي؟</item>
+        <item>أين أبلّغ عن مشكلة؟</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>Samsung Galaxy A23 (SM-A235F)</item>
+        <item>أيوه. فتح البوتلودر بيعمل فورمات للهاتف، ومسح البارتيشنات في TWRP بيمسح كل حاجة تاني. اعمل نسخة احتياطية لكل بياناتك قبل ما تبدأ.</item>
+        <item>تقدر تستخدم TWRP أو OrangeFox. خطوات الدليل ده مكتوبة لـ TWRP.</item>
+        <item>Read the release notes of the new build first. If they say a clean install is needed, repeat the wipe and flash steps above.\n\nOtherwise, back up your data, boot into recovery and flash the new zip over the current system without wiping Data. If something misbehaves afterwards, do a clean install.</item>
+        <item>Every build in the ROM list shows a SHA256 code. After downloading, calculate the SHA256 of the zip and compare. On Windows use certutil -hashfile file.zip SHA256. On Linux or Mac use sha256sum file.zip.\n\nIf the codes are different, download the file again.</item>
+        <item>غالبًا أيوه. فتح البوتلودر بيفعّل Knox بشكل دائم، وسامسونج ممكن ترفض الضمان بعدها. وكمان Samsung Pay وSecure Folder بيقفوا.</item>
+        <item>أيوه. نزّل الفيرموير الرسمي لموديلك بالظبط، وادخل Download mode وثبّته بـ Odin. خد نسخة احتياطية الأول لأن الفلاش النضيف بيمسح بياناتك. وعلامة Knox بتفضل متفعلة.</item>
+        <item>انضم لينا على تيليجرام (الرابط في آخر الصفحة) وقولنا موديل هاتفك، والخطوة اللي كنت فيها، وإيه اللي حصل.</item>
+    </string-array>
+    <string-array name="priv_items0">
+        <item>الاقتراحات: الاسم (اختياري) والنص والتاريخ، وممكن تتبعت لمدير المشروع على تيليجرام.</item>
+        <item>عنوان IP: بيتحفظ مؤقتًا للحد من الإزعاج ومحاولات الدخول الغلط (من دقيقة لـ15 دقيقة).</item>
+        <item>الإشعارات: لو فعّلتها بنحفظ بيانات الاشتراك وموديل موبايلك لو اخترته، عشان نبعتلك التنبيه المناسب.</item>
+        <item>التحميلات: عدّاد لكل إصدار، وعدّاد شهري لكل مصدر لينك من غير أي بيانات عنك.</item>
+    </string-array>
+    <string-array name="priv_items1">
+        <item>بنحفظ الاسم المستعار والرسايل والتفاعلات (آخر 500 رسالة بس)، وبتظهر لأي حد داخل الشات.</item>
+        <item>بنحفظ معرّف مشفّر لمتصفحك أو جهازك (مش بيظهر لحد) عشان نقدر نمنع التخريب ونحظر المخالفين.</item>
+        <item>لو اتحظرت: بنحفظ بصمة مشفّرة (hash) لعنوان IP لمدة 24 ساعة بس، ومش بنحفظ الـ IP نفسه.</item>
+        <item>صاحب المشروع يقدر يمسح أي رسالة أو يحظر أي مستخدم. لو عايز رسالتك تتمسح كلمنا.</item>
+    </string-array>
+    <string-array name="priv_items2">
+        <item>تفضيلات زي اللغة والثيم والألوان، واسمك المستعار ومعرّف الشات، وآخر قايمة إصدارات اتحمّلت.</item>
+    </string-array>
+    <string-array name="priv_items3">
+        <item>الموقع والشات والبوت بيشتغلوا على Cloudflare، وفيه روابط لتيليجرام.</item>
+    </string-array>
+    <string name="mock_live">PROJECT ZEST شغّال</string>
+    <string name="mock_title">ZestUI Flagship Engine</string>
+    <string name="mock_sub">Galaxy AI • Live Blur • Zest Tweaks</string>
+    <string name="mock_chip1">Live Blur Ultra</string>
+    <string name="mock_chip2">ذكاء اصطناعي فلاجشيب مفعّل</string>
+    <string name="mock_chip3">كيرنل Zest متوازن</string>
+    <string name="mock_smooth">نعومة الحركة</string>
+    <string name="mock_ok1">بدون تطبيقات زائدة</string>
+    <string name="mock_ok2">تعديل المكتبات الأصلية</string>
+    <string name="mock_ok3">كاميرا وذكاء اصطناعي رائد</string>
+    <string name="chat_change_photo">غيّر الصورة</string>
+    <string name="chat_remove_photo">شيل الصورة</string>
+    <string name="chat_login_title">تسجيل الدخول</string>
+    <string name="chat_login_sub">استخدم الاسم والباسورد اللي حطيتهم قبل كده علشان ترجع هويتك ورسايلك وبروفايلك القديم.</string>
+    <string name="chat_new_here">أنا جديد</string>
+    <string name="chat_have_account">عندي حساب</string>
+    <string name="chat_password">الباسورد</string>
+    <string name="chat_old_password">الباسورد الحالي</string>
+    <string name="chat_new_password">باسورد جديد</string>
+    <string name="chat_login">دخول</string>
+    <string name="chat_login_bad">الاسم أو الباسورد غلط</string>
+    <string name="chat_login_locked">محاولات كتير، جرب تاني بعد 15 دقيقة</string>
+    <string name="chat_account">الحساب</string>
+    <string name="chat_account_none">حط باسورد (6 حروف أو أكتر) علشان ترجع هويتك دي لو مسحت التطبيق وسطّبته تاني. اسمك هو اسم الدخول.</string>
+    <string name="chat_account_has">الهوية دي محمية بباسورد. تقدر تغيره من هنا.</string>
+    <string name="chat_set_password">احفظ الباسورد</string>
+    <string name="chat_pass_saved">الباسورد اتحفظ</string>
+    <string name="chat_pass_weak">الباسورد لازم يكون 6 حروف أو أكتر</string>
+    <string name="chat_pass_old_bad">الباسورد الحالي غلط</string>
+    <string name="chat_nick_taken">فيه حساب تاني بيستخدم الاسم ده</string>
+    <string name="chat_logout">تسجيل الخروج</string>
+    <string name="chat_logout_confirm">تسجل خروج من الجهاز ده؟ تقدر ترجع تدخل بالاسم والباسورد.</string>
+    <string name="chat_logout_warn">لسه معندكش باسورد، فلو سجلت خروج هتضيع الهوية دي نهائي. حط باسورد الأول، أو سجل خروج برضه؟</string>
+    <string name="chat_nudge">حط باسورد علشان تحافظ على هويتك لو مسحت التطبيق</string>
+    <string name="chat_translate">🌐 ترجمة</string>
+    <string name="chat_tr_fail">الترجمة مش متاحة دلوقتي</string>
+    <string name="chat_search_members">دور على عضو</string>
+    <string name="chat_no_bio">مفيش نبذة</string>
+    <string name="chat_msgs_n">%1$d رسالة</string>
+    <string name="rank_owner">المالك</string>
+    <string name="rank_admin">أدمن</string>
+    <string name="rank_mod">مشرف</string>
+    <string name="rank_member">عضو</string>
+    <string name="perm_del">مسح الرسايل</string>
+    <string name="perm_mute">كتم الأعضاء</string>
+    <string name="perm_kick">طرد الأعضاء</string>
+    <string name="perm_ban">حظر الأعضاء</string>
+    <string name="perm_pin">تثبيت الرسايل</string>
+    <string name="perm_lock">قفل الشات</string>
+    <string name="perm_slow">الوضع البطيء</string>
+    <string name="perm_reports">شوف البلاغات</string>
+    <string name="perm_send">إرسال رسايل</string>
+    <string name="perm_img">إرسال صور</string>
+    <string name="perm_links">نشر روابط</string>
+    <string name="perm_react">التفاعل</string>
+    <string name="chat_tools">أدوات الشات</string>
+    <string name="chat_unlock">فتح</string>
+    <string name="chat_off">إيقاف</string>
+    <string name="chat_ranked">الأدمنز والمشرفين</string>
+    <string name="chat_none_yet">لسه مفيش حد</string>
+    <string name="chat_demote">شيل الرتبة</string>
+    <string name="chat_promote_hint">علشان ترقّي حد: اضغط ضغطة طويلة على أي رسالة بتاعته وبعدين تغيير الرتبة.</string>
+    <string name="chat_mod_pin">📌 تثبيت</string>
+    <string name="chat_mod_delete">🗑 مسح الرسالة</string>
+    <string name="chat_mod_mute">🔇 كتم</string>
+    <string name="chat_mod_kick">👢 طرد</string>
+    <string name="chat_mod_ban">⛔ حظر</string>
+    <string name="chat_mod_rank">👑 تغيير الرتبة</string>
+    <string name="chat_mod_purge">ومسح كل رسايله كمان</string>
+    <string name="chat_mod_duration">اختار المدة:</string>
+    <string name="chat_mod_ban_confirm">تحظر %1$s وتمسح كل رسايله؟</string>
+    <string name="chat_owner_code">كود المالك</string>
+    <string name="chat_become_owner">أنا المالك</string>
+    <string name="chat_owner_ok">بقيت المالك دلوقتي</string>
+    <string name="chat_claim_need_pass">حط باسورد لحسابك الأول</string>
+    <string name="chat_claim_bad">كود المالك غلط</string>
+    <string name="chat_claim_disabled">كود المالك مش متظبط على السيرفر</string>
+    <string name="chat_noperm">معندكش صلاحية للحاجة دي</string>
+    <string name="dl_share">مشاركة</string>
+    <string name="dl_offline">مفيش اتصال — بنعرض القايمة المحفوظة (آخر تحديث %1$s).</string>
+    <string name="dl_unsupported">مفيش إصدار مذكور فيه SM-%1$s لحد دلوقتي، فممكن جهازك مش مدعوم. تقدر تتصفح كل الإصدارات.</string>
+    <string name="sc_latest">آخر إصدار</string>
+    <string name="sc_chat">الشات المباشر</string>
+    <string name="sc_suggest">ابعت اقتراح</string>
+    <string name="widget_title">Project Zest</string>
+    <string name="widget_empty">افتح التطبيق عشان يحمّل آخر إصدار</string>
+    <string name="widget_desc">بيعرض أحدث إصدار من Project Zest لجهازك</string>
+    <string name="a11y_pass">إظهار أو إخفاء كلمة السر</string>
+    <string name="cl_search">ابحث في الإصدارات والتغييرات</string>
+    <string name="cl_my_device">جهازي</string>
+    <string name="cl_favs">المفضلة</string>
+    <string name="cl_empty">مفيش نتائج للبحث</string>
+    <string name="fav_add">أضف للمفضلة</string>
+    <string name="fav_remove">شيل من المفضلة</string>
+    <string name="qr_show">رمز QR</string>
+    <string name="set_dynamic">ألوان ديناميكية</string>
+    <string name="set_dynamic_sub">استخدم ألوان الخلفية (أندرويد 12+) بدل لون التمييز</string>
+    <string name="crash_send">ابعت آخر تقرير تعطّل</string>
+    <string name="crash_clear">امسح تقرير التعطّل</string>
+    <string name="crash_note">التطبيق قفل فجأة آخر مرة.</string>
+    <string name="set_fullscreen">ملء الشاشة</string>
+    <string name="set_fullscreen_sub">إخفاء شريط الحالة وأزرار التنقل. اسحب من حافة الشاشة لإظهارهم.</string>
+    <string name="chat_save_photo">احفظ في المعرض</string>
+    <string name="chat_saved">اتحفظت في Pictures/ProjectZest</string>
+    <string name="chat_save_fail">معرفتش أحفظ الصورة</string>
+    <string name="chat_swipe_reply">رد</string>
+    <string name="flt_sender">من (الاسم)</string>
+    <string name="flt_type">النوع</string>
+    <string name="flt_all">الكل</string>
+    <string name="flt_photos">صور</string>
+    <string name="flt_links">روابط</string>
+    <string name="flt_when">الوقت</string>
+    <string name="flt_any_time">أي وقت</string>
+    <string name="flt_24h">٢٤ ساعة</string>
+    <string name="flt_7d">٧ أيام</string>
+    <string name="flt_30d">٣٠ يوم</string>
+    <string name="flt_local_hint">فلاتر بس: بنبحث في الرسائل المحمّلة في الشات.</string>
+    <string name="chat_mic">رسالة صوتية</string>
+    <string name="chat_rec_send">إرسال</string>
+    <string name="chat_rec_cancel">إلغاء التسجيل</string>
+    <string name="chat_recording">بيسجّل…</string>
+    <string name="chat_voice_fail">معرفتش أسجّل أو أشغّل الرسالة الصوتية</string>
+    <string name="chat_voice_big">الرسالة الصوتية طويلة، خليها أقل من ٢٥ ثانية تقريباً</string>
+    <string name="chat_mic_denied">لازم إذن الميكروفون عشان تسجّل</string>
+    <string name="chat_play">تشغيل</string>
+    <string name="chat_pause">إيقاف</string>
+    <string name="chat_gif_big">الـ GIF ده كبير (الحد حوالي ٥٨ كيلوبايت)</string>
+    <string name="chat_thread_title">المحادثة</string>
+    <string name="chat_thread_open">افتح المحادثة</string>
+    <string name="chat_replies_n">%1$d ردود</string>
+    <string name="chat_share">مشاركة</string>
+    <string name="chat_seen_by">شافها %1$d</string>
+    <string name="chat_thread_hint">الردود المحمّلة في الشات بس هي اللي بتظهر.</string>
+    <string name="chat_page_title">صفحة البروفايل</string>
+    <string name="chat_page_open">افتح الصفحة</string>
+    <string name="chat_page_my">صفحتي</string>
+    <string name="chat_page_edit">عدّل البروفايل</string>
+    <string name="chat_page_na">البروفايل ده مش متاح</string>
+    <string name="chat_page_online">أونلاين دلوقتي</string>
+    <string name="chat_page_seen">آخر ظهور %1$s</string>
+    <string name="chat_page_joined">انضم %1$s</string>
+    <string name="chat_page_phone">التليفون: %1$s</string>
+    <string name="chat_page_bday">عيد الميلاد: %1$s</string>
+    <string name="chat_post_add">ضيف بوست بصورة</string>
+    <string name="chat_post_caption">تعليق (اختياري)</string>
+    <string name="chat_post_publish">انشر</string>
+    <string name="chat_posts_none">مفيش بوستات لسه</string>
+    <string name="chat_post_archive">أرشفة</string>
+    <string name="chat_post_unarchive">إلغاء الأرشفة</string>
+    <string name="chat_post_delete">امسح البوست</string>
+    <string name="chat_post_delete_confirm">تمسح البوست ده؟</string>
+    <string name="chat_post_full">وصلت للحد الأقصى من البوستات</string>
+    <string name="chat_held">اتبعت للمراجعة وهيظهر بعد موافقة المشرف.</string>
+    <string name="chat_block">حظر</string>
+    <string name="chat_unblock">إلغاء الحظر</string>
+    <string name="chat_block_hint">الشخص المحظور مش هيشوف صفحة البروفايل بتاعتك.</string>
+    <string name="chat_blocked_list">الأعضاء المحظورين</string>
+    <string name="chat_block_full">قايمة الحظر مليانة</string>
+    <string name="chat_top">الأعلى</string>
+    <string name="chat_top_solvers">الأكتر حلاً (الأسبوع)</string>
+    <string name="chat_top_members">الأنشط</string>
+    <string name="chat_top_solutions">الحلول</string>
+    <string name="chat_top_none">لسه مفيش</string>
+    <string name="chat_top_solves_n">%1$d حل</string>
+    <string name="chat_sol_question">السؤال</string>
+    <string name="chat_sol_answer">الحل</string>
+    <string name="chat_solve">✅ علّم إنها اتحلّت</string>
+    <string name="chat_unsolve">↩️ افتحها تاني</string>
+    <string name="chat_solved">اتحلّت</string>
+    <string name="chat_solved_ask">الحل نفع؟</string>
+    <string name="chat_sol_save">⭐ احفظها كحل معتمد</string>
+    <string name="chat_sol_saved">اتحفظت في الحلول المعتمدة</string>
+    <string name="chat_panel">لوحة المشرف</string>
+    <string name="chat_panel_reports">البلاغات</string>
+    <string name="chat_panel_pending">المعلّقة</string>
+    <string name="chat_panel_log">سجل الإجراءات</string>
+    <string name="chat_panel_none">مفيش حاجة هنا</string>
+    <string name="chat_report_dismiss">تجاهل</string>
+    <string name="chat_report_times">%1$d بلاغ</string>
+    <string name="chat_pend_ok">وافق</string>
+    <string name="chat_pend_no">ارفض</string>
+    <string name="chat_pend_voice">🎤 رسالة صوتية</string>
+    <string name="chat_pend_post">بوست</string>
+    <string name="chat_approve_toggle">الصور والصوت محتاجة موافقة</string>
+    <string name="chat_uname_set">اختار يوزر</string>
+    <string name="chat_uname_change">غيّر اليوزر</string>
+    <string name="chat_uname_hint">من 3 لـ 20 حرف إنجليزي أو رقم أو _. محدش تاني يقدر ياخد نفس اليوزر.</string>
+    <string name="chat_uname_saved">اليوزر اتحفظ</string>
+    <string name="chat_uname_taken">اليوزر ده واخده حد</string>
+    <string name="chat_uname_bad">استخدم من 3 لـ 20 حرف إنجليزي أو رقم أو _</string>
+    <string name="load_more">حمّل المزيد</string>
+    <string name="expand">افتح</string>
+    <string name="collapse">اقفل</string>
+    <string name="back_to_top">ارجع لفوق</string>
+    <string name="cl_error">مقدرناش نحمّل الإصدارات. اتأكد من النت وجرّب تاني.</string>
+</resources>

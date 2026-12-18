@@ -1,0 +1,31 @@
+Zest Launcher is a fast, simple Android launcher with an elegant glass look, and with no internet access, ads or tracking.
+
+LOOK
+• Liquid Glass style with glass surfaces, light edges and a slowly flowing background, or Classic if you prefer it plain
+• One-tap presets, six backgrounds and seven accent colors, plus Material You on Android 12+
+• Icon shapes (circle, rounded, square), adjustable size and columns, and ADW, Nova, Apex and Go icon packs
+• Themed icons in your device colors (Android 13+) and Material You folders
+• Smooth transitions between home and the app drawer, with full Arabic and English support (RTL included)
+
+USE
+• Quick app drawer with a swipe up, and search that understands Arabic (ignores hamza forms and ta marbuta)
+• Calculator and unit converter inside search, optional contacts search, and timers from search
+• Folders, favorites, dock and recent apps, with drag to reorder
+• Gestures: double tap, one- and two-finger swipes, and swipe up on an icon for its menu
+• Focus mode on a schedule that hides distracting apps
+• Notification dots on icons
+• Screen time in the Zest card (you turn it on yourself)
+
+PRIVACY
+• No internet permission at all: everything happens on your device
+• Hidden apps are locked behind your screen lock or fingerprint
+• No ads, no accounts, no analytics
+
+OPTIONAL PERMISSIONS AND WHY
+• Notification access: only for notification dots
+• Accessibility: only to lock the screen with a double tap on empty space. The service is empty and never reads or monitors anything
+• Contacts: only if you turn on contacts search
+• Usage access: only for screen time, if you turn it on
+• Delete packages: to uninstall an app from its long-press menu
+
+After installing, choose Zest Launcher as your Home app in device settings.

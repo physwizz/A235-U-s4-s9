@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="zest_bg">#020617</color>
+    <!-- الودجت: الافتراضي (فاتح) -->
+    <color name="widget_surface">#F0FFFFFF</color>
+    <color name="widget_border">#26000000</color>
+    <color name="widget_text">#0F172A</color>
+    <color name="widget_title">#B3261E</color>
+    <color name="widget_muted">#475569</color>
+</resources>

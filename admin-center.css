@@ -1,0 +1,14 @@
+/* Admin command center and security overview */
+body.adm .ac-card{max-width:none}
+body.adm .ac-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body.adm .ac-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-top:14px}
+body.adm .ac-metric{display:grid;gap:5px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--panel);min-width:0}
+body.adm .ac-metric span,body.adm .ac-metric small{color:var(--muted);font-size:.82rem}
+body.adm .ac-metric b{font-size:1.45rem;line-height:1.2;overflow-wrap:anywhere}
+body.adm .ac-list{display:grid;gap:8px;margin-top:12px}
+body.adm .ac-list-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:12px;min-width:0}
+body.adm .ac-list-item>div{display:grid;gap:4px;min-width:0}
+body.adm .ac-list-item b{overflow-wrap:anywhere}
+body.adm .ac-list-item small{color:var(--muted);overflow-wrap:anywhere}
+body.adm .ac-list-item .danger{border-color:#f87171;color:#f87171;flex:none}
+@media(max-width:520px){body.adm .ac-list-item{align-items:flex-start;flex-direction:column}body.adm .ac-list-item .btn{width:100%}}

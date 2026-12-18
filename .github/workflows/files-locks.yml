@@ -1,0 +1,35 @@
+# Writes the Gradle dependency lockfiles for Zile (reproducible builds for F-Droid / IzzyOnDroid).
+# Run by hand after changing a dependency version, download the artifact, copy the *.lockfile files next to the
+# matching build.gradle.kts (android-files/app/gradle.lockfile, android-files/baselineprofile/gradle.lockfile, android-files/gradle/...) and commit them.
+# Once they exist, a dependency that is not in them fails the build (see android-files/build.gradle.kts).
+name: Zile dependency locks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  locks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+      - name: Resolve every configuration and write the locks
+        working-directory: android-files
+        run: gradle -PzileProfile :app:dependencies :baselineprofile:dependencies --write-locks --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zile-lockfiles
+          path: |
+            android-files/**/gradle.lockfile
+            android-files/gradle/dependency-locks/**
+          if-no-files-found: error

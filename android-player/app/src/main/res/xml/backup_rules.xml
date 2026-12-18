@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- أندرويد 11 وأقدم: بنعمل نسخة احتياطية للقوائم والمفضّلة والإعدادات وإعدادات المعادل (EQ) بس.
+     الاستكمال (resume) وعدّادات التشغيل بره عمدًا لأنها مبنية على MediaStore ids اللي بتختلف بين الأجهزة. -->
+<full-backup-content>
+    <include domain="sharedpref" path="zest_player.xml" />
+    <include domain="sharedpref" path="zest_player_settings.xml" />
+    <include domain="sharedpref" path="zest_player_eq.xml" />
+</full-backup-content>

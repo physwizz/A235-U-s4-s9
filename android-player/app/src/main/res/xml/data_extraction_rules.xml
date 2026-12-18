@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- أندرويد 12+: نفس القواعد للنسخ السحابي ونقل الجهاز. بعد الاستعادة المسارات المحفوظة بترجّع القوائم لأغانيها الصح. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="sharedpref" path="zest_player.xml" />
+        <include domain="sharedpref" path="zest_player_settings.xml" />
+        <include domain="sharedpref" path="zest_player_eq.xml" />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="sharedpref" path="zest_player.xml" />
+        <include domain="sharedpref" path="zest_player_settings.xml" />
+        <include domain="sharedpref" path="zest_player_eq.xml" />
+    </device-transfer>
+</data-extraction-rules>

@@ -1,0 +1,76 @@
+# Turnstile (optional, see README): to use it, add https://challenges.cloudflare.com to script-src and connect-src
+# and add "frame-src https://challenges.cloudflare.com" to the Content-Security-Policy below. Left out on purpose while it is off.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(self), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  Speculation-Rules: "/rules.json"
+  Content-Security-Policy: default-src 'self'; media-src 'self' data: blob:; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' data: blob: https://projectzest.velytz.workers.dev https://zestest.velytz.workers.dev https://*.telesco.pe https://t.me; font-src https://fonts.gstatic.com; connect-src 'self' https://zestest.velytz.workers.dev wss://zestest.velytz.workers.dev; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+# versioned with ?v= (tools/build.py --bump): safe to cache for a year
+/*.js
+  Cache-Control: public, max-age=31536000, immutable
+/*.css
+  Cache-Control: public, max-age=31536000, immutable
+/i18n/*
+  Cache-Control: public, max-age=31536000, immutable
+# these two are loaded without ?v=, so they must always revalidate.
+# "! Cache-Control" first: when several rules match, Cloudflare MERGES same-name headers, so without it
+# these files would get "immutable, no-cache" together from the /*.js rule above.
+/sw.js
+  ! Cache-Control
+  Cache-Control: no-cache
+/config.js
+  ! Cache-Control
+  Cache-Control: no-cache
+
+/manifest.webmanifest
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+/humans.txt
+  Cache-Control: public, max-age=86400
+
+/*.webp
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/*.png
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/*.jpg
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/*.svg
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+
+# admin.html: same CSP as above + api.github.com in connect-src for the GitPush tab (only this page gets it)
+/admin.html
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; media-src 'self' data: blob:; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' data: blob: https://projectzest.velytz.workers.dev https://zestest.velytz.workers.dev https://*.telesco.pe https://t.me; font-src https://fonts.gstatic.com; connect-src 'self' https://zestest.velytz.workers.dev wss://zestest.velytz.workers.dev https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/admin
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; media-src 'self' data: blob:; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' data: blob: https://projectzest.velytz.workers.dev https://zestest.velytz.workers.dev https://*.telesco.pe https://t.me; font-src https://fonts.gstatic.com; connect-src 'self' https://zestest.velytz.workers.dev wss://zestest.velytz.workers.dev https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/admin/
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: no-store
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; media-src 'self' data: blob:; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' data: blob: https://projectzest.velytz.workers.dev https://zestest.velytz.workers.dev https://*.telesco.pe https://t.me; font-src https://fonts.gstatic.com; connect-src 'self' https://zestest.velytz.workers.dev wss://zestest.velytz.workers.dev https://api.github.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+# the share-preview image may be embedded by other sites
+/og.jpg
+  ! Cross-Origin-Resource-Policy
+  Cross-Origin-Resource-Policy: cross-origin
+
+# prefetch rules for same-site links (see Speculation-Rules above); must be served with this content type
+/rules.json
+  Content-Type: application/speculationrules+json
+  Cache-Control: public, max-age=3600
+
+/*.avif
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400

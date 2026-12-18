@@ -1,0 +1,201 @@
+[
+  {
+    "pattern": "DeadObjectException|DeadSystemException",
+    "why": "العملية التانية (Service أو النظام) ماتت أثناء ما كنت بتكلمها عبر Binder.",
+    "fix": "امسك الاستثناء وأعد الربط بالخدمة، ولا تفترض إن الاتصال بيفضل شغال.",
+    "why_en": "The other process (a Service or the system) died while you were talking to it over Binder.",
+    "fix_en": "Catch the exception and rebind to the service; don't assume the connection stays alive."
+  },
+  {
+    "pattern": "Bad notification|Invalid channel for service notification|Couldn't create icon",
+    "why": "إشعار الـ Foreground Service ناقص: قناة (channel) مش موجودة أو أيقونة صغيرة مش صالحة.",
+    "fix": "أنشئ NotificationChannel قبل startForeground وحط setSmallIcon بأيقونة موجودة فعلاً.",
+    "why_en": "The Foreground Service notification is incomplete: the channel doesn't exist or the small icon is invalid.",
+    "fix_en": "Create a NotificationChannel before startForeground and call setSmallIcon with an icon that actually exists."
+  },
+  {
+    "pattern": "View .* not attached to window manager|not attached to window manager",
+    "why": "بتشيل Dialog أو View بعد ما النافذة بتاعتها اتدمّرت (غالباً من callback متأخر).",
+    "fix": "اعمل dismiss قبل onDestroy وتأكد !isFinishing && !isDestroyed قبل ما تلمس الـ Dialog.",
+    "why_en": "You are removing a Dialog or View after its window was destroyed (usually from a late callback).",
+    "fix_en": "Dismiss before onDestroy and check !isFinishing && !isDestroyed before touching the Dialog."
+  },
+  {
+    "pattern": "CursorWindowAllocationException|Row too big to fit into CursorWindow",
+    "why": "صف في قاعدة البيانات (أو BLOB) أكبر من حد الـ CursorWindow (حوالي 2MB).",
+    "fix": "خزّن الملفات الكبيرة على القرص واحفظ مسارها بس، واقرأ أعمدة أقل في الاستعلام.",
+    "why_en": "A database row (or BLOB) is larger than the CursorWindow limit (about 2MB).",
+    "fix_en": "Store large files on disk and keep only their path; read fewer columns in the query."
+  },
+  {
+    "pattern": "avc:\\s+denied",
+    "scope": "line",
+    "title": "رفض SELinux",
+    "kind": "SELinux",
+    "why": "SELinux منع عملية من الوصول لمورد. على رومات معدّلة أو أجهزة روت ده سبب شائع لخدمات بتقع.",
+    "fix": "شوف سطر avc: scontext (مين) وtcontext (على إيه) وtclass. للتجربة بس: setenforce 0 ثم راجع القاعدة المناسبة بـ audit2allow.",
+    "why_en": "SELinux blocked a process from accessing a resource. On modified ROMs or rooted devices this is a common cause of crashing services.",
+    "fix_en": "Look at the avc: scontext (who), tcontext (on what) and tclass. For testing only: setenforce 0, then review the right rule with audit2allow.",
+    "title_en": "SELinux denial",
+    "kind_en": "SELinux"
+  },
+  {
+    "pattern": "has leaked (?:window|IntentReceiver|ServiceConnection)",
+    "scope": "line",
+    "title": "تسريب Window/Receiver/Service",
+    "kind": "تسريب",
+    "why": "Activity اتقفلت وهي لسه ماسكة Dialog أو BroadcastReceiver أو ServiceConnection ما اتشالوش. ده بيسرّب الـ Activity بكل اللي جواها.",
+    "fix": "شيل الـ receiver بـ unregisterReceiver والـ service بـ unbindService، واعمل dismiss للـ Dialog في onStop أو onDestroy.",
+    "why_en": "An Activity closed while still holding a Dialog, BroadcastReceiver or ServiceConnection that was not removed. This leaks the Activity and everything in it.",
+    "fix_en": "Remove the receiver with unregisterReceiver and the service with unbindService, and dismiss the Dialog in onStop or onDestroy.",
+    "title_en": "Window/Receiver/Service leak",
+    "kind_en": "Leak"
+  },
+  {
+    "pattern": "A resource was acquired at attached stack trace but never released|Explicit termination method '.*' not called",
+    "scope": "line",
+    "title": "مورد اتفتح وماتقفلش",
+    "kind": "تسريب",
+    "why": "Cursor أو Stream أو ملف اتفتح ومحدش قفله (StrictMode/CloseGuard لقطه).",
+    "fix": "استخدم .use { } على أي Closeable عشان يتقفل حتى لو حصل استثناء.",
+    "why_en": "A Cursor, Stream or file was opened and nobody closed it (caught by StrictMode/CloseGuard).",
+    "fix_en": "Use .use { } on any Closeable so it is closed even if an exception occurs.",
+    "title_en": "Resource opened and never closed",
+    "kind_en": "Leak"
+  },
+  {
+    "pattern": "APPLICATION LEAKS|LeakCanary.*leak|Leaking: YES",
+    "scope": "line",
+    "title": "LeakCanary لقى تسريب ذاكرة",
+    "kind": "تسريب",
+    "why": "كائن (غالباً Activity أو View) فاضل في الذاكرة بعد ما المفروض يتمسح، لأن حاجة طويلة العمر ماسكاه.",
+    "fix": "افتح تقرير LeakCanary وشوف سلسلة المراجع (leak trace). الأسباب الشائعة: Singleton أو Listener أو Handler ماسك Context.",
+    "why_en": "An object (usually an Activity or View) stayed in memory after it should have been freed, because something long-lived holds it.",
+    "fix_en": "Open the LeakCanary report and follow the reference chain (leak trace). Common causes: a Singleton, Listener or Handler holding a Context.",
+    "title_en": "LeakCanary found a memory leak",
+    "kind_en": "Leak"
+  },
+  {
+    "pattern": "Too many open files|EMFILE",
+    "title": "ملفات مفتوحة كتير",
+    "kind": "موارد",
+    "why": "وصلت لحد الـ file descriptors للعملية: ملفات أو sockets أو Cursors بتتفتح ومبتتقفلش.",
+    "fix": "اقفل كل Closeable (.use { })، وراجع الـ OkHttp response bodies (لازم تتقفل) وعدد الـ connections.",
+    "why_en": "The process reached its file descriptor limit: files, sockets or Cursors are opened and never closed.",
+    "fix_en": "Close every Closeable (.use { }), and check OkHttp response bodies (they must be closed) and the number of connections.",
+    "title_en": "Too many open files",
+    "kind_en": "Resources"
+  },
+  {
+    "pattern": "Key .* was already used|unique key for each item",
+    "title": "مفتاح مكرر في LazyColumn/LazyRow",
+    "kind": "Compose",
+    "why": "عنصرين في قائمة Compose ليهم نفس الـ key، والـ key لازم يكون فريد.",
+    "fix": "استخدم id حقيقي ثابت للعنصر (مش index ولا اسم ممكن يتكرر) في items(list, key = { it.id }).",
+    "why_en": "Two items in a Compose list have the same key, and keys must be unique.",
+    "fix_en": "Use a real stable id for the item (not the index or a name that can repeat) in items(list, key = { it.id }).",
+    "title_en": "Duplicate key in LazyColumn/LazyRow"
+  },
+  {
+    "pattern": "CompositionLocal \\S+ not present",
+    "title": "CompositionLocal مش متوفر",
+    "kind": "Compose",
+    "why": "في Composable بيقرا CompositionLocal ما اتوفّرش له قيمة (غالباً Theme أو Provider ناقص فوقه).",
+    "fix": "لف الـ Composable بالـ Provider المطلوب (CompositionLocalProvider أو الـ Theme) أو حط defaultFactory للـ local.",
+    "why_en": "A Composable reads a CompositionLocal that was never given a value (usually a Theme or Provider is missing above it).",
+    "fix_en": "Wrap the Composable with the required Provider (CompositionLocalProvider or the Theme), or set a defaultFactory for the local.",
+    "title_en": "CompositionLocal not provided"
+  },
+  {
+    "pattern": "Cannot access database on the main thread",
+    "title": "Room على الـ Main thread",
+    "kind": "قاعدة بيانات",
+    "why": "استعلام Room اشتغل على الـ Main thread وده بيجمّد الواجهة فـ Room بيمنعه.",
+    "fix": "اعمل الدوال suspend أو ارجّع Flow، ونفّذها من coroutine على Dispatchers.IO.",
+    "why_en": "A Room query ran on the Main thread, which freezes the UI, so Room blocks it.",
+    "fix_en": "Make the functions suspend or return Flow, and run them from a coroutine on Dispatchers.IO.",
+    "title_en": "Room on the Main thread",
+    "kind_en": "Database"
+  },
+  {
+    "pattern": "Cannot create an instance of class .*ViewModel|Unable to instantiate .*ViewModel",
+    "title": "فشل إنشاء ViewModel",
+    "kind": "ViewModel",
+    "why": "الـ Factory مش عارف يبني الـ ViewModel: constructor فيه باراميترات من غير Factory، أو Hilt/Koin مش متفعّل.",
+    "fix": "وفّر ViewModelProvider.Factory مناسب، أو لو بتستخدم Hilt حط @HiltViewModel و@AndroidEntryPoint.",
+    "why_en": "The Factory doesn't know how to build the ViewModel: the constructor has parameters but no Factory, or Hilt/Koin is not set up.",
+    "fix_en": "Provide a suitable ViewModelProvider.Factory, or with Hilt add @HiltViewModel and @AndroidEntryPoint.",
+    "title_en": "ViewModel creation failed"
+  },
+  {
+    "pattern": "Expected BEGIN_(?:OBJECT|ARRAY) but was|JsonDataException|JsonEncodingException|MalformedJsonException",
+    "title": "شكل الـ JSON مش زي المتوقع",
+    "kind": "JSON",
+    "why": "السيرفر رجّع شكل مختلف عن الـ model (مصفوفة بدل object، أو حقل بنوع تاني، أو رد خطأ HTML).",
+    "fix": "اطبع الرد الخام (logging interceptor) وقارنه بالـ data class، واعمل الحقول الاختيارية nullable مع قيمة افتراضية.",
+    "why_en": "The server returned a different shape than the model expects (an array instead of an object, a field with another type, or an HTML error response).",
+    "fix_en": "Print the raw response (logging interceptor) and compare it with the data class; make optional fields nullable with a default value.",
+    "title_en": "Unexpected JSON shape"
+  },
+  {
+    "pattern": "CLEARTEXT communication to .* not permitted",
+    "title": "HTTP من غير تشفير ممنوع",
+    "kind": "شبكة",
+    "why": "التطبيق بيكلم رابط http:// وأندرويد 9+ بيمنع ده افتراضياً.",
+    "fix": "استخدم https:// وده الأحسن. لو لازم للتطوير بس، حدد الدومين في network_security_config.xml.",
+    "why_en": "The app is calling an http:// URL and Android 9+ blocks that by default.",
+    "fix_en": "Use https://, which is best. If you need it for development only, specify the domain in network_security_config.xml.",
+    "title_en": "Cleartext HTTP not permitted",
+    "kind_en": "Network"
+  },
+  {
+    "pattern": "One of RECEIVER_EXPORTED or RECEIVER_NOT_EXPORTED should be specified",
+    "title": "registerReceiver من غير flag",
+    "kind": "Receiver",
+    "why": "من أندرويد 14 لازم تحدد هل الـ BroadcastReceiver المسجّل بالكود مكشوف لتطبيقات تانية ولا لا.",
+    "fix": "استخدم ContextCompat.registerReceiver(ctx, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED) (أو EXPORTED لو محتاجه فعلاً).",
+    "why_en": "From Android 14 you must specify whether a code-registered BroadcastReceiver is exposed to other apps.",
+    "fix_en": "Use ContextCompat.registerReceiver(ctx, receiver, filter, ContextCompat.RECEIVER_NOT_EXPORTED) (or EXPORTED if you really need it).",
+    "title_en": "registerReceiver without a flag"
+  },
+  {
+    "pattern": "requires that one of FLAG_IMMUTABLE or FLAG_MUTABLE be specified",
+    "title": "PendingIntent من غير flag",
+    "kind": "PendingIntent",
+    "why": "من أندرويد 12 لازم تحدد PendingIntent هيتغيّر ولا لا.",
+    "fix": "ضيف PendingIntent.FLAG_IMMUTABLE (الأفضل)، أو FLAG_MUTABLE بس لو محتاج (زي الردود المباشرة).",
+    "why_en": "From Android 12 you must specify whether a PendingIntent is mutable.",
+    "fix_en": "Add PendingIntent.FLAG_IMMUTABLE (preferred), or FLAG_MUTABLE only if needed (like direct replies).",
+    "title_en": "PendingIntent without a flag"
+  },
+  {
+    "pattern": "ForegroundServiceStartNotAllowedException",
+    "title": "بدء Foreground Service ممنوع",
+    "kind": "Service",
+    "why": "بدأت Foreground Service والتطبيق في الخلفية، وأندرويد 12+ بيمنع ده.",
+    "fix": "ابدأها وإنت في الواجهة، أو استخدم WorkManager (setExpedited) أو إشعار بإجراء من المستخدم.",
+    "title_en": "Foreground Service start not allowed",
+    "why_en": "You started a Foreground Service while the app was in the background, which Android 12+ forbids.",
+    "fix_en": "Start it while in the foreground, or use WorkManager (setExpedited) or a user-initiated notification action."
+  },
+  {
+    "pattern": "java\\.lang\\.SecurityException",
+    "title": "استثناء أمني (صلاحية)",
+    "kind": "Permission",
+    "why": "عملية محتاجة صلاحية أو إذن المستخدم ومش متاح للتطبيق.",
+    "fix": "راجع رسالة الاستثناء لمعرفة الصلاحية، وأضفها في الـ Manifest واطلبها وقت التشغيل قبل الاستدعاء.",
+    "title_en": "Security exception (permission)",
+    "why_en": "An operation needs a permission or user consent that the app doesn't have.",
+    "fix_en": "Read the exception message to find the permission, declare it in the Manifest and request it at runtime before the call."
+  },
+  {
+    "pattern": "ActivityNotFoundException",
+    "title": "مفيش Activity للـ Intent",
+    "kind": "Intent",
+    "why": "مفيش تطبيق على الجهاز يقدر يفتح الـ Intent ده.",
+    "fix": "لف startActivity بـ try/catch، وأعلن <queries> في الـ Manifest لو أندرويد 11+.",
+    "title_en": "No Activity for the Intent",
+    "why_en": "No app on the device can handle this Intent.",
+    "fix_en": "Wrap startActivity in try/catch, and declare <queries> in the Manifest on Android 11+."
+  }
+]

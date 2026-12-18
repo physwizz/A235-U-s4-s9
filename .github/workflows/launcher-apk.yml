@@ -1,0 +1,185 @@
+# Builds the Zest Launcher app (android-launcher/): tests + lint, debug APK, and (manually or on tags zestlauncher-v*)
+# a signed, minified release APK + R8 mapping. A tag also publishes a GitHub Release with the APK and its SHA-256.
+name: Build Zest Launcher APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["**"]
+    tags: ["zestlauncher-v*"]
+    paths:
+      - "android-launcher/**"
+      - ".github/workflows/launcher-apk.yml"
+      - ".github/actions/setup-android/**"
+  pull_request:
+    paths:
+      - "android-launcher/**"
+      - ".github/workflows/launcher-apk.yml"
+      - ".github/actions/setup-android/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zestlauncher-${{ github.ref }}
+  # لا نلغي إصدار شغّال لو اتعاد push لنفس الـ tag
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+env:
+  ZEST_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+  ZEST_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+  ZEST_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+
+jobs:
+  verify:
+    name: Unit tests and lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: android-launcher
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-android
+      - name: Lint becomes strict once a baseline is committed
+        run: |
+          # أول مرة: gradle :app:updateLintBaseline ثم commit لـ app/lint-baseline.xml. بعدها أي مشكلة lint جديدة بتكسر الـ build.
+          if [ -f app/lint-baseline.xml ]; then echo "ZEST_LINT_STRICT=true" >> "$GITHUB_ENV"; fi
+      - name: Unit tests and lint
+        run: gradle :app:testDebugUnitTest :app:lintDebug --no-daemon
+      - name: Upload test and lint reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-launcher-reports
+          path: |
+            android-launcher/app/build/reports/tests/
+            android-launcher/app/build/reports/lint-results-debug.html
+          if-no-files-found: ignore
+
+  apk:
+    name: Debug APK
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: android-launcher
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restore signing key
+        working-directory: .
+        env:
+          KS: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KS" ]; then
+            echo "$KS" | base64 -d > "$RUNNER_TEMP/zest.jks"
+            echo "ZEST_KEYSTORE_FILE=$RUNNER_TEMP/zest.jks" >> "$GITHUB_ENV"
+          else
+            echo "::warning::KEYSTORE_BASE64 secret missing: APK is signed with a random debug key and cannot update an installed copy"
+          fi
+      - uses: ./.github/actions/setup-android
+      - name: Build debug APK
+        run: gradle :app:assembleDebug --no-daemon
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-launcher-apk
+          path: android-launcher/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+  release:
+    name: Release APK (signed, minified) + R8 mapping
+    # يشتغل يدوياً من Actions أو عند tag بالشكل zestlauncher-v1.8 (النسخة بتتاخد من اسم الـ tag)
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/zestlauncher-v')
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write   # عشان إنشاء GitHub Release عند الـ tag بس
+    defaults:
+      run:
+        working-directory: android-launcher
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require signing secrets and restore the key
+        working-directory: .
+        env:
+          KS: ${{ secrets.KEYSTORE_BASE64 }}
+          KS_PASS: ${{ secrets.KEYSTORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KS_KEY_PASS: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          missing=""
+          [ -z "$KS" ] && missing="$missing KEYSTORE_BASE64"
+          [ -z "$KS_PASS" ] && missing="$missing KEYSTORE_PASSWORD"
+          [ -z "$KS_ALIAS" ] && missing="$missing KEY_ALIAS"
+          [ -z "$KS_KEY_PASS" ] && missing="$missing KEY_PASSWORD"
+          if [ -n "$missing" ]; then
+            echo "::error::Release needs these secrets:$missing. Refusing to build a release signed with the debug key."
+            exit 1
+          fi
+          echo "$KS" | base64 -d > "$RUNNER_TEMP/zest.jks"
+          echo "ZEST_KEYSTORE_FILE=$RUNNER_TEMP/zest.jks" >> "$GITHUB_ENV"
+      - name: Version from the tag (zestlauncher-v1.8 -> 1.8)
+        working-directory: .
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/zestlauncher-v* ]]; then
+            echo "ZEST_VERSION_NAME=${GITHUB_REF_NAME#zestlauncher-v}" >> "$GITHUB_ENV"
+          fi
+      - uses: ./.github/actions/setup-android
+      - name: Build release APK
+        run: gradle :app:assembleRelease --no-daemon
+      - name: Verify the APK (signature is not debug, version matches, mapping exists)
+        working-directory: .
+        run: |
+          apk=$(ls android-launcher/app/build/outputs/apk/release/*.apk | head -1)
+          bt="$ANDROID_HOME/build-tools/35.0.0"
+          certs=$("$bt/apksigner" verify --print-certs "$apk")
+          echo "$certs"
+          if grep -qi "CN=Android Debug" <<<"$certs"; then
+            echo "::error::The release APK is signed with the debug key"
+            exit 1
+          fi
+          badging=$("$bt/aapt2" dump badging "$apk")
+          grep -E "^package:" <<<"$badging"
+          if [ -n "${ZEST_VERSION_NAME:-}" ] && ! grep -q "versionName='$ZEST_VERSION_NAME'" <<<"$badging"; then
+            echo "::error::versionName in the APK does not match the tag ($ZEST_VERSION_NAME)"
+            exit 1
+          fi
+          test -s android-launcher/app/build/outputs/mapping/release/mapping.txt
+      - name: Name the APK and write its SHA-256
+        id: pack
+        working-directory: .
+        run: |
+          v="${ZEST_VERSION_NAME:-dev-$GITHUB_RUN_NUMBER}"
+          mkdir -p dist
+          cp android-launcher/app/build/outputs/apk/release/*.apk "dist/ZestLauncher-$v.apk"
+          (cd dist && sha256sum "ZestLauncher-$v.apk" > "ZestLauncher-$v.apk.sha256")
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+      - name: Upload release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-launcher-release-apk
+          path: dist/
+          if-no-files-found: error
+      # التطبيق نفسه بيفك mapping.txt: احفظه مع كل إصدار عشان تحلل كراشات النسخة دي بـ Zest Launcher.
+      # مش بنحطه في الـ GitHub Release العام، وبنسيبه سنة.
+      - name: Upload R8 mapping
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-launcher-r8-mapping-${{ steps.pack.outputs.version }}
+          path: android-launcher/app/build/outputs/mapping/release/mapping.txt
+          retention-days: 365
+          if-no-files-found: error
+      - name: Publish GitHub Release (tags only)
+        if: startsWith(github.ref, 'refs/tags/zestlauncher-v')
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.pack.outputs.version }}
+        run: |
+          flags=""
+          # tag فيه "-" (مثلاً zestlauncher-v1.8-rc1) = إصدار تجريبي
+          if [[ "$VERSION" == *-* ]]; then flags="--prerelease"; fi
+          gh release create "$GITHUB_REF_NAME" dist/* --title "Zest Launcher $VERSION" --generate-notes $flags

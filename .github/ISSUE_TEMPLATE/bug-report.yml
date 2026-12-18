@@ -1,0 +1,29 @@
+name: Bug report / بلاغ مشكلة
+description: Something does not work on your phone or on the website
+labels: [bug]
+body:
+  - type: input
+    id: device
+    attributes:
+      label: Device / الجهاز
+      placeholder: Galaxy A23 (SM-A235F)
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: ROM version / رقم الإصدار
+      placeholder: Settings > About phone > Software information
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / إيه اللي حصل؟
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / خطوات تكرار المشكلة
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots / لوج أو صور

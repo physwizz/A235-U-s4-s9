@@ -1,0 +1,47 @@
+# يبني AAB موقّع جاهز للرفع على Google Play (يدوي). بيستخدم نفس secrets بتاعة launcher-apk.yml: KEYSTORE_BASE64 وKEYSTORE_PASSWORD وKEY_ALIAS وKEY_PASSWORD.
+name: Zest Launcher Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: "versionName (مثلاً 1.4.0)"
+        required: true
+        default: "1.0"
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-android
+      - name: Decode keystore
+        env:
+          KS_B64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          test -n "$KS_B64" || { echo "KEYSTORE_BASE64 secret مش موجود"; exit 1; }
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/zest-upload.jks"
+      - name: Unit tests
+        working-directory: android-launcher
+        run: gradle :app:testDebugUnitTest --no-daemon
+      - name: Build signed AAB
+        working-directory: android-launcher
+        env:
+          ZEST_KEYSTORE_FILE: ${{ runner.temp }}/zest-upload.jks
+          ZEST_KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          ZEST_KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          ZEST_KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          ZEST_VERSION_NAME: ${{ inputs.version_name }}
+        run: gradle :app:bundleRelease --no-daemon
+      - name: Upload bundle and mapping
+        uses: actions/upload-artifact@v4
+        with:
+          name: zest-launcher-release
+          path: |
+            android-launcher/app/build/outputs/bundle/release/*.aab
+            android-launcher/app/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: error

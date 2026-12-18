@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- اختصارات أيقونة التطبيق (res/xml/shortcuts.xml) -->
+    <string name="sc_read_short">اقرأ logcat</string>
+    <string name="sc_read_long">اقرأ logcat وحلّله</string>
+    <string name="sc_analyze_short">حلّل التسجيل</string>
+    <string name="sc_analyze_long">حلّل التسجيل المحفوظ</string>
+    <string name="sc_live_short">لوج حي</string>
+    <string name="sc_live_long">شغّل اللوج الحي</string>
+</resources>

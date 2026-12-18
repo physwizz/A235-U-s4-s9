@@ -1,0 +1,29 @@
+{
+  "name": "project-zest",
+  "private": true,
+  "description": "Project Zest website + zestest Worker",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "dev:api": "cd zestest && wrangler dev",
+    "check": "python3 tools/check.py",
+    "test": "node --test",
+    "bump": "python3 tools/build.py --bump",
+    "prepare": "git config core.hooksPath .githooks || true",
+    "deploy:site": "wrangler deploy",
+    "deploy:api": "cd zestest && wrangler deploy",
+    "verify": "npm run check && npm run lint:strict && npm test",
+    "deploy": "npm run verify && npm run deploy:api && npm run deploy:site",
+    "lint": "eslint .",
+    "lint:strict": "eslint . --max-warnings 0",
+    "release": "bash tools/release.sh",
+    "foundation": "python3 tools/foundation.py"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0",
+    "eslint": "^9.0.0"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

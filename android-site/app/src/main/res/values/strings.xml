@@ -1,0 +1,564 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Project Zest</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_download">Download</string>
+    <string name="nav_features">Features</string>
+    <string name="nav_screens">Screenshots</string>
+    <string name="nav_supported">Supported Phones</string>
+    <string name="nav_install">Install &amp; FAQ</string>
+    <string name="nav_about">The Contributor</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_chat">Live Chat</string>
+    <string name="nav_rom_settings">ProjectZesT Settings</string>
+    <string name="nav_addons">Add-ons</string>
+    <string name="nav_community">Community Projects</string>
+    <string name="community_title">Community Projects</string>
+    <string name="community_intro">Projects made by the Project Zest community.</string>
+    <string name="community_empty">No projects yet. Check back soon.</string>
+    <string name="community_error">Couldn\'t load the projects. Check your connection and try again.</string>
+    <string name="community_offline">No connection — showing the saved list.</string>
+    <string name="community_retry">Try again</string>
+    <string name="community_open">Open</string>
+    <string name="community_share">Share</string>
+    <string name="community_by">By %1$s</string>
+    <string name="nav_credits">Credits</string>
+    <string name="credits_kicker">THANKS TO</string>
+    <string name="nav_privacy">Privacy</string>
+    <string name="nav_suggest">Have a suggestion?</string>
+    <string name="nav_changelog">Changelog</string>
+    <string name="menu">Menu</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="try_again">Try again</string>
+    <string name="loading">Loading…</string>
+    <string name="copied">Copied</string>
+    <string name="copy_link">Copy link</string>
+    <string name="cancel">Cancel</string>
+    <string name="save">Save</string>
+    <string name="send">Send</string>
+    <string name="home_badge">ZestUI Core • Flagship Port &amp; Custom Engineering</string>
+    <string name="home_h1a">Flagship Power.</string>
+    <string name="home_h1b">Engineered by Zest.</string>
+    <string name="home_sub">Born from passion, precision, and countless hours of low-level Android craftsmanship.</string>
+    <string name="home_desc">ProjectZesT brings authentic Samsung flagship intelligence, silky-smooth animations, and exclusive custom-built innovations to devices left behind.</string>
+    <string name="home_explore">Explore Builds</string>
+    <string name="home_join_tg">Join Telegram</string>
+    <string name="home_chip1">Silky Frame Pacing</string>
+    <string name="home_chip2">Flagship &amp; Custom Mods</string>
+    <string name="home_chip3">Community Driven</string>
+    <string name="home_explore_kicker">EXPLORE PROJECT ZEST</string>
+    <string name="home_explore_title">Everything in Its Own Place</string>
+    <string name="home_explore_sub">Pick a page to dive in.</string>
+    <string name="home_card_about">Meet Zest and the people behind the ROM.</string>
+    <string name="home_card_features">Preview Samsung flagship ports and ZesT-exclusive features.</string>
+    <string name="home_card_settings">Every settings page, from Dynamic Island to HMA.</string>
+    <string name="home_card_shots">See how the ROM looks.</string>
+    <string name="home_card_supported">See which phone can run Project Zest.</string>
+    <string name="home_card_download">Latest build info and where to get it.</string>
+    <string name="home_cta_kicker">JOIN THE PROJECT ZEST MOVEMENT</string>
+    <string name="home_cta_title">Ready to Experience Project Zest?</string>
+    <string name="home_cta_desc">Follow Zest’s latest releases, explore changelogs, and give your device the flagship experience it always deserved.</string>
+    <string name="home_cta_tg">Try the ROMs on Telegram</string>
+    <string name="home_new_version">New version available</string>
+    <string name="maint_title">The site is under maintenance</string>
+    <string name="dl_title">ROM versions</string>
+    <string name="dl_none">No versions yet.</string>
+    <string name="dl_fail">Could not load the list.</string>
+    <string name="dl_whats_new">What’s new</string>
+    <string name="dl_downloads">downloads</string>
+    <string name="dl_new">New</string>
+    <string name="dl_all_devices">All devices</string>
+    <string name="dl_device">Device</string>
+    <string name="dl_download">Download</string>
+    <string name="dl_changelog_sub">Every build with its notes, size and SHA256, so you can check your download.</string>
+    <string name="dl_report">Report a problem with this build</string>
+    <string name="dl_how">How to install</string>
+    <string name="dl_tap">Tap to download</string>
+    <string name="dl_sha_copied">SHA256 copied</string>
+    <string name="dl_hint_verify">Compare the SHA256 of the downloaded file with the code shown here.</string>
+    <string name="feat_kicker">BEST OF BOTH WORLDS</string>
+    <string name="feat_title">Samsung Flagship DNA + Zest Originals</string>
+    <string name="feat_desc">Every build combines authentic Samsung flagship software with bespoke features engineered from scratch by Zest.</string>
+    <string name="feat_all">All features</string>
+    <string name="feat_flagship">Samsung Flagship Port</string>
+    <string name="feat_exclusive">ProjectZesT-exclusive features</string>
+    <string name="feat_tag_flagship">FLAGSHIP PORT</string>
+    <string name="feat_tag_exclusive">ZEST EXCLUSIVE</string>
+    <string name="shots_kicker">SEE IT IN ACTION</string>
+    <string name="shots_title">Screenshots</string>
+    <string name="shots_sub">A look at ProjectZesT on a real device. Tap a picture to enlarge it.</string>
+    <string name="shot_home">Home screen</string>
+    <string name="shot_lock">Lock screen editor</string>
+    <string name="shot_apps">App drawer</string>
+    <string name="shot_settings">Settings</string>
+    <string name="shot_intel">Intelligent features</string>
+    <string name="shot_about">About phone</string>
+    <string name="shot_software">Software information</string>
+    <string name="sup_kicker">DEVICE SUPPORT</string>
+    <string name="sup_title">Supported Phones</string>
+    <string name="sup_model">Model SM-A235F</string>
+    <string name="sup_name">Samsung Galaxy A23</string>
+    <string name="about_kicker">PEOPLE BEHIND THE ROM</string>
+    <string name="about_title">About ProjectZesT</string>
+    <string name="role_dev">Developer / Maintainer</string>
+    <string name="role_owner">Website Owner / Tester / Lead Admin</string>
+    <string name="role_core">Core Contributor</string>
+    <string name="about_rom_kicker">ABOUT THE ROM</string>
+    <string name="tag_oneui">One UI Experience</string>
+    <string name="tag_unica">UN1CA Build System</string>
+    <string name="tag_snap">Snapdragon SoC</string>
+    <string name="about_p1">ProjectZesT is a crafted custom firmware built for Snapdragon-powered Samsung Galaxy devices. Built on the latest iteration of Samsung’s One UI, it pairs clean, refined aesthetics with thoughtful system tweaks and flagship features for an effortless out-of-the-box experience.</string>
+    <string name="about_p2">Powered by the UN1CA build system for automated firmware extraction, precision patching, and clean flashable builds — ProjectZesT is continuously evolving with community feedback and updates.</string>
+    <string name="not_affiliated">Not affiliated with or endorsed by Samsung.</string>
+    <string name="made_by">Made with ❤️ by</string>
+    <string name="copyright">© Project Zest. Independent community project.</string>
+    <string name="inst_kicker">GETTING STARTED</string>
+    <string name="inst_title">Installation Guide</string>
+    <string name="inst_before">Before you start</string>
+    <string name="inst_warn1">Flashing a custom ROM is done at your own risk. Unlocking the bootloader trips Knox permanently on Samsung phones, which can void the warranty and turn off Samsung Pay and Secure Folder.</string>
+    <string name="inst_warn2">Project Zest is an independent community project. It is not affiliated with or endorsed by Samsung.</string>
+    <string name="inst_s1">Requirements</string>
+    <string name="inst_s1p">Get everything ready before you start.</string>
+    <string name="inst_s2">Back up your data</string>
+    <string name="inst_s2p">Back up all your data first. Unlocking the bootloader factory resets your phone, so everything on it will be erased. Follow the steps in order and read each one carefully before you do it.</string>
+    <string name="inst_s3">Unlock the bootloader</string>
+    <string name="inst_s4">Install a recovery</string>
+    <string name="inst_s5">Wipe partitions</string>
+    <string name="inst_s6">Flash the ROM</string>
+    <string name="inst_s7">After installation</string>
+    <string name="inst_s8">Troubleshooting</string>
+    <string name="faq_title">Frequently Asked Questions</string>
+    <string name="faq_kicker">FAQ</string>
+    <string name="chat_rules">Chat rules</string>
+    <string name="chat_r1">Be respectful. No insults, hate or harassment.</string>
+    <string name="chat_r2">No spam, ads or repeated messages.</string>
+    <string name="chat_r3">Do not share personal details (yours or anyone else’s).</string>
+    <string name="chat_r4">No illegal or pirated files, and no links to scams.</string>
+    <string name="chat_r5">Messages are public. The last 500 are kept, and the admins can delete messages, mute or ban people.</string>
+    <string name="chat_agree">I agree</string>
+    <string name="chat_pick">Pick a name</string>
+    <string name="chat_pick_sub">This is how others will see you. No sign-up needed.</string>
+    <string name="chat_name">Name</string>
+    <string name="chat_join">Join chat</string>
+    <string name="chat_message">Message</string>
+    <string name="chat_your_name">Your name</string>
+    <string name="chat_jump">Jump to latest</string>
+    <string name="chat_cancel_reply">Cancel reply</string>
+    <string name="chat_connecting">Connecting…</string>
+    <string name="chat_reconnecting">Reconnecting…</string>
+    <string name="chat_offline">Offline</string>
+    <string name="chat_not_connected">Not connected, try again</string>
+    <string name="chat_online">Online</string>
+    <string name="chat_members">Members</string>
+    <string name="chat_whos_online">Who\'s online</string>
+    <string name="chat_search">Search messages</string>
+    <string name="chat_search_btn">Search</string>
+    <string name="chat_no_results">No messages found.</string>
+    <string name="chat_edited">edited</string>
+    <string name="chat_edit">Edit</string>
+    <string name="chat_delete_own">Delete my message</string>
+    <string name="chat_delete_confirm">Delete your message?</string>
+    <string name="chat_editing">Editing message</string>
+    <string name="chat_too_late">It is too late to change this message.</string>
+    <string name="chat_reply">↩ Reply</string>
+    <string name="chat_copy">⧉ Copy</string>
+    <string name="chat_report">🚩 Report</string>
+    <string name="chat_report_confirm">Report this message to the admins?</string>
+    <string name="chat_reported">Thanks, the admins will take a look.</string>
+    <string name="chat_locked">The chat is locked right now.</string>
+    <string name="chat_muted_until">You are muted until</string>
+    <string name="chat_banned">You are banned</string>
+    <string name="chat_kicked">You were removed from the chat for now</string>
+    <string name="chat_slow">Slow down a little…</string>
+    <string name="chat_filtered">Your message contains a word that is not allowed here.</string>
+    <string name="chat_nolinks">Links are not allowed in this chat right now.</string>
+    <string name="chat_reserved">That name is reserved, pick another</string>
+    <string name="chat_bad_name">That name can not be used</string>
+    <string name="chat_too_many">Too many attempts, try later</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="show_more">Show more</string>
+    <string name="chat_bio">Bio</string>
+    <string name="chat_color">Color</string>
+    <string name="chat_my_profile">My profile</string>
+    <string name="chat_new_messages">New messages</string>
+    <string name="chat_mention">Someone mentioned you or replied to you.</string>
+    <string name="chat_you">you</string>
+    <string name="chat_unpin">Unpin</string>
+    <string name="chat_choose_photo">Choose photo</string>
+    <string name="chat_sound">Message sound</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="chat_alert_mentions">Alert me when someone mentions me</string>
+    <string name="chat_photo">Photo</string>
+    <string name="chat_pinned">Pinned message</string>
+    <string name="chat_typing">is typing…</string>
+    <string name="chat_online_n">%1$d online</string>
+    <string name="chat_react">React</string>
+    <string name="chat_post_slow">Wait a few seconds before sending another photo</string>
+    <string name="chat_bad_photo">This photo could not be used</string>
+    <string name="chat_profile_saved">Profile saved</string>
+    <string name="sug_title">Have a suggestion?</string>
+    <string name="sug_name">Your name (optional)</string>
+    <string name="sug_text">Your suggestion</string>
+    <string name="sug_sent">Sent. Thank you!</string>
+    <string name="sug_fail">Could not send. Try again later.</string>
+    <string name="sug_many">Too many suggestions right now. Please try again a bit later.</string>
+    <string name="set_appearance">Appearance</string>
+    <string name="set_theme">Theme</string>
+    <string name="set_light">Light</string>
+    <string name="set_dark">Dark</string>
+    <string name="set_auto">Auto</string>
+    <string name="set_amoled">AMOLED black</string>
+    <string name="set_color">Site color</string>
+    <string name="set_blue">Blue</string>
+    <string name="set_purple">Purple</string>
+    <string name="set_green">Green</string>
+    <string name="set_gray">Gray</string>
+    <string name="set_red">Red</string>
+    <string name="set_orange">Orange</string>
+    <string name="set_teal">Teal</string>
+    <string name="set_alerts">New version alerts</string>
+    <string name="set_alerts_sub">Get a notification when a new build is published.</string>
+    <string name="set_device">My phone model</string>
+    <string name="set_device_sub">Alerts and the build list can be limited to your model (for example A235F).</string>
+    <string name="set_language">Language</string>
+    <string name="set_lang_system">System</string>
+    <string name="set_version">App version</string>
+    <string name="set_notif_denied">Notifications are blocked in Android settings</string>
+    <string name="addons_title">Add-ons Center</string>
+    <string name="addons_warn">These tools are by other developers. Use them at your own risk. Back up first.</string>
+    <string name="addon_magisk_d">Root and modules</string>
+    <string name="addon_ksu_d">Kernel-level root</string>
+    <string name="addon_twrp_d">Custom recovery. Make sure it supports your model</string>
+    <string name="addons_source">Official source</string>
+    <string name="romset_title">ProjectZesT Settings</string>
+    <string name="romset_sub">What the ROM adds to the Settings app.</string>
+    <string name="romset_note">Read-only preview of the ROM’s settings pages.</string>
+    <string name="open_in_browser">Open in browser</string>
+    <string name="telegram">Telegram</string>
+    <string name="github">GitHub</string>
+    <string name="share">Share</string>
+    <string name="share_app">Share Project Zest</string>
+    <string name="notif_channel">New versions</string>
+    <string name="notif_title">New Project Zest build</string>
+    <string name="priv_h0">Data we keep</string>
+    <string name="priv_h1">Live chat</string>
+    <string name="priv_h2">On your device</string>
+    <string name="priv_h3">External services</string>
+    <string-array name="feat_flagship_items">
+        <item>Based on the latest stable Galaxy A36 firmware</item>
+        <item>High end animations</item>
+        <item>EROFS powered</item>
+        <item>Galaxy S26 wallpapers/sounds included</item>
+        <item>Native/live blur support</item>
+        <item>AOD clock transition support</item>
+        <item>Extra brightness support</item>
+        <item>Picture remaster support</item>
+        <item>Object, shadow and reflection eraser support</item>
+        <item>Image clipper support</item>
+        <item>Multi user support</item>
+        <item>Debloated from useless system services/additional apps</item>
+        <item>Dual Messenger available for all apps</item>
+        <item>Custom FlipFont fonts support</item>
+        <item>Outdoor mode support</item>
+        <item>Auto PIN confirm with 4 digits</item>
+        <item>BluetoothLibraryPatcher integrated</item>
+        <item>KnoxPatch integrated</item>
+        <item>Extra CSC features enabled (Call recording, Hiya, Network speed in status bar, AltZLife)</item>
+    </string-array>
+    <string-array name="feat_exclusive_items">
+        <item>One UI Home animations option</item>
+        <item>Vulkan renderer toggle</item>
+        <item>Key attestation spoof (TrickyStore) options*</item>
+        <item>Play Integrity Fix integrated</item>
+        <item>Ability to hide installed apps (Hide My Applist)</item>
+        <item>Ability to hide developer options</item>
+        <item>Allow app downgrade toggle</item>
+        <item>Allow installing apps with old targetSdk toggle</item>
+        <item>Allow secure screenshot toggle</item>
+        <item>Screenshot/screen recording detection toggle</item>
+        <item>Unlimited backup storage on Google Photos</item>
+        <item>Games FPS unlock toggle</item>
+        <item>Disable or Remove apk system</item>
+        <item>Dynamic Island integrated</item>
+        <item>Control Center IOS integrated</item>
+        <item>Statusbar IOS integrated</item>
+        <item>Debload system apps integrated</item>
+        <item>Control Center ColorOS integrated</item>
+        <item>Hide IMEI information</item>
+    </string-array>
+    <string-array name="inst_req_items">
+        <item>A PC with a USB cable, Odin, and the platform-tools folder (ADB &amp; Fastboot)</item>
+        <item>TWRP or OrangeFox</item>
+        <item>VBMeta Disabler</item>
+        <item>The ROM zip</item>
+        <item>Optional: an SD Card or USB OTG drive to keep the files on</item>
+    </string-array>
+    <string-array name="inst_unlock_items">
+        <item>Turn on Developer options: go to Settings &gt; About phone &gt; Software information and tap Build number 7 times until “You are now a developer” appears.</item>
+        <item>Go to Settings &gt; Developer options and turn on OEM unlock.</item>
+        <item>Boot into Download mode: hold Volume Up + Volume Down, then connect the phone to your PC with a USB cable.</item>
+        <item>Confirm the unlock on the phone’s screen. It will reset and reboot with the bootloader unlocked.</item>
+    </string-array>
+    <string-array name="inst_recovery_items">
+        <item>Flash TWRP or OrangeFox with Odin.</item>
+        <item>After flashing, hold Volume Up + Power to boot into recovery.</item>
+    </string-array>
+    <string-array name="inst_wipe_items">
+        <item>In TWRP, go to Wipe &gt; Advanced Wipe.</item>
+        <item>Select all partitions except SD Card and USB OTG, then swipe to wipe.</item>
+    </string-array>
+    <string-array name="inst_flash_items">
+        <item>Go to TWRP.</item>
+        <item>Tap Install.</item>
+        <item>Select the ROM zip.</item>
+        <item>Swipe to flash.</item>
+        <item>Format data (optional).</item>
+    </string-array>
+    <string-array name="inst_after_items">
+        <item>Boot into the system and finish the first-time setup.</item>
+    </string-array>
+    <string-array name="inst_trouble_items">
+        <item>Odin does not see the phone: install the Samsung USB drivers, try another cable or USB port, then boot into Download mode again.</item>
+        <item>The phone shows “Only official released binaries are allowed to be flashed”: OEM unlock is still off. Turn it on in Developer options and unlock the bootloader again.</item>
+        <item>Recovery does not open and the phone starts the stock system: untick Auto Reboot in Odin, then hold Volume Up + Power as soon as the screen turns off after flashing.</item>
+        <item>The ROM zip fails to install: download it again and compare its SHA256 with the one shown in the ROM list.</item>
+        <item>Stuck on the Samsung logo or in a bootloop: boot into recovery, format Data, flash the VBMeta Disabler, then flash the ROM again.</item>
+        <item>Still stuck: ask on Telegram and include your phone model, the ROM version, the step you were on, and the recovery log (TWRP: Advanced &gt; Copy Log).</item>
+    </string-array>
+    <string-array name="faq_questions">
+        <item>Which phones are supported?</item>
+        <item>Will my data be erased?</item>
+        <item>Which recovery should I use?</item>
+        <item>How do I update the ROM?</item>
+        <item>How do I check that my download is not corrupted?</item>
+        <item>Will I lose my warranty?</item>
+        <item>Can I go back to the stock firmware?</item>
+        <item>Where can I report a problem?</item>
+    </string-array>
+    <string-array name="faq_answers">
+        <item>Samsung Galaxy A23 (SM-A235F)</item>
+        <item>Yes. Unlocking the bootloader factory resets your phone, and wiping the partitions in TWRP erases everything again. Back up all your data before you start.</item>
+        <item>You can use TWRP or OrangeFox. The steps in this guide were written for TWRP.</item>
+        <item>Read the release notes of the new build first. If they say a clean install is needed, repeat the wipe and flash steps above.\n\nOtherwise, back up your data, boot into recovery and flash the new zip over the current system without wiping Data. If something misbehaves afterwards, do a clean install.</item>
+        <item>Every build in the ROM list shows a SHA256 code. After downloading, calculate the SHA256 of the zip and compare. On Windows use certutil -hashfile file.zip SHA256. On Linux or Mac use sha256sum file.zip.\n\nIf the codes are different, download the file again.</item>
+        <item>Most likely yes. Unlocking the bootloader permanently trips Knox, and Samsung may refuse warranty service afterwards. Samsung Pay and Secure Folder also stop working.</item>
+        <item>Yes. Download the official firmware for your exact model, boot into Download mode and flash it with Odin. Back up first, because a clean flash erases your data. The Knox flag stays tripped.</item>
+        <item>Join us on Telegram (the link is at the bottom of this page) and tell us your phone model, the step you were on, and what went wrong.</item>
+    </string-array>
+    <string-array name="priv_items0">
+        <item>Suggestions: the name (optional), the text and the date. They may be forwarded to the project manager on Telegram.</item>
+        <item>IP address: kept briefly to limit abuse and wrong login attempts (one to 15 minutes).</item>
+        <item>Notifications: if you turn them on we keep your subscription data and your phone model if you picked one, so we can send the right alert.</item>
+        <item>Downloads: a counter per build and a monthly counter per link source, with no data about you.</item>
+    </string-array>
+    <string-array name="priv_items1">
+        <item>We keep the nickname, messages and reactions (the last 500 only). Anyone in the chat can see them.</item>
+        <item>We keep an encrypted id of your device (never shown to anyone) so we can stop abuse and ban offenders.</item>
+        <item>If you are banned: an encrypted hash of your IP address is kept for 24 hours only, never the IP itself.</item>
+        <item>The project owner can delete any message or ban any user. Ask us if you want a message of yours removed.</item>
+    </string-array>
+    <string-array name="priv_items2">
+        <item>Preferences such as language, theme and colours, your chat nickname and id, and the last list of builds that was loaded.</item>
+    </string-array>
+    <string-array name="priv_items3">
+        <item>The site, chat and bot run on Cloudflare, and there are links to Telegram.</item>
+    </string-array>
+    <string name="mock_live">PROJECT ZEST running</string>
+    <string name="mock_title">ZestUI Flagship Engine</string>
+    <string name="mock_sub">Galaxy AI • Live Blur • Zest Tweaks</string>
+    <string name="mock_chip1">Live Blur Ultra</string>
+    <string name="mock_chip2">Flagship AI enabled</string>
+    <string name="mock_chip3">Balanced Zest kernel</string>
+    <string name="mock_smooth">Animation smoothness</string>
+    <string name="mock_ok1">No bloatware apps</string>
+    <string name="mock_ok2">Modified stock libraries</string>
+    <string name="mock_ok3">Flagship camera and AI</string>
+    <string name="chat_change_photo">Change photo</string>
+    <string name="chat_remove_photo">Remove photo</string>
+    <string name="chat_login_title">Log in</string>
+    <string name="chat_login_sub">Use the name and password you set before, to get your old identity, messages and profile back.</string>
+    <string name="chat_new_here">New here</string>
+    <string name="chat_have_account">I have an account</string>
+    <string name="chat_password">Password</string>
+    <string name="chat_old_password">Current password</string>
+    <string name="chat_new_password">New password</string>
+    <string name="chat_login">Log in</string>
+    <string name="chat_login_bad">Wrong name or password</string>
+    <string name="chat_login_locked">Too many attempts, try again in 15 minutes</string>
+    <string name="chat_account">Account</string>
+    <string name="chat_account_none">Set a password (6+ characters) so you can get this identity back after reinstalling the app. Your name is your login name.</string>
+    <string name="chat_account_has">This identity is protected by a password. You can change it here.</string>
+    <string name="chat_set_password">Save password</string>
+    <string name="chat_pass_saved">Password saved</string>
+    <string name="chat_pass_weak">The password must be 6 characters or more</string>
+    <string name="chat_pass_old_bad">The current password is wrong</string>
+    <string name="chat_nick_taken">Another account already uses this name</string>
+    <string name="chat_logout">Log out</string>
+    <string name="chat_logout_confirm">Log out of this device? You can log back in with your name and password.</string>
+    <string name="chat_logout_warn">You have no password yet, so logging out loses this identity for good. Set a password first, or log out anyway?</string>
+    <string name="chat_nudge">Set a password to keep your identity if you reinstall the app</string>
+    <string name="chat_translate">🌐 Translate</string>
+    <string name="chat_tr_fail">Translation is not available right now</string>
+    <string name="chat_search_members">Search members</string>
+    <string name="chat_no_bio">No bio yet</string>
+    <string name="chat_msgs_n">%1$d messages</string>
+    <string name="rank_owner">Owner</string>
+    <string name="rank_admin">Admin</string>
+    <string name="rank_mod">Moderator</string>
+    <string name="rank_member">Member</string>
+    <string name="perm_del">Delete messages</string>
+    <string name="perm_mute">Mute people</string>
+    <string name="perm_kick">Kick people</string>
+    <string name="perm_ban">Ban people</string>
+    <string name="perm_pin">Pin messages</string>
+    <string name="perm_lock">Lock the chat</string>
+    <string name="perm_slow">Slow mode</string>
+    <string name="perm_reports">See reports</string>
+    <string name="perm_send">Send messages</string>
+    <string name="perm_img">Send photos</string>
+    <string name="perm_links">Post links</string>
+    <string name="perm_react">React</string>
+    <string name="chat_tools">Chat tools</string>
+    <string name="chat_unlock">Unlock</string>
+    <string name="chat_off">Off</string>
+    <string name="chat_ranked">Admins and moderators</string>
+    <string name="chat_none_yet">Nobody yet</string>
+    <string name="chat_demote">Demote</string>
+    <string name="chat_promote_hint">To promote someone: press and hold one of their messages, then Change rank.</string>
+    <string name="chat_mod_pin">📌 Pin</string>
+    <string name="chat_mod_delete">🗑 Delete message</string>
+    <string name="chat_mod_mute">🔇 Mute</string>
+    <string name="chat_mod_kick">👢 Kick</string>
+    <string name="chat_mod_ban">⛔ Ban</string>
+    <string name="chat_mod_rank">👑 Change rank</string>
+    <string name="chat_mod_purge">Also delete all their messages</string>
+    <string name="chat_mod_duration">Pick the duration:</string>
+    <string name="chat_mod_ban_confirm">Ban %1$s and delete all their messages?</string>
+    <string name="chat_owner_code">Owner code</string>
+    <string name="chat_become_owner">I am the owner</string>
+    <string name="chat_owner_ok">You are the owner now</string>
+    <string name="chat_claim_need_pass">Set a password for your account first</string>
+    <string name="chat_claim_bad">Wrong owner code</string>
+    <string name="chat_claim_disabled">Owner code is not set on the server</string>
+    <string name="chat_noperm">You do not have permission to do that</string>
+    <string name="dl_share">Share</string>
+    <string name="dl_offline">No connection — showing the saved list (updated %1$s).</string>
+    <string name="dl_unsupported">No build mentions SM-%1$s yet, so your phone may not be supported. You can still browse every build.</string>
+    <string name="sc_latest">Latest build</string>
+    <string name="sc_chat">Live Chat</string>
+    <string name="sc_suggest">Send a suggestion</string>
+    <string name="widget_title">Project Zest</string>
+    <string name="widget_empty">Open the app to load the latest build</string>
+    <string name="widget_desc">Shows the newest Project Zest build for your phone</string>
+    <string name="a11y_pass">Show or hide the password</string>
+    <string name="cl_search">Search builds and changes</string>
+    <string name="cl_my_device">My phone</string>
+    <string name="cl_favs">Favorites</string>
+    <string name="cl_empty">Nothing matches your search</string>
+    <string name="fav_add">Add to favorites</string>
+    <string name="fav_remove">Remove from favorites</string>
+    <string name="qr_show">QR code</string>
+    <string name="set_dynamic">Dynamic color</string>
+    <string name="set_dynamic_sub">Use colors from your wallpaper (Android 12+) instead of the accent</string>
+    <string name="crash_send">Send last crash report</string>
+    <string name="crash_clear">Clear crash report</string>
+    <string name="crash_note">The app closed unexpectedly last time.</string>
+    <string name="set_fullscreen">Full screen</string>
+    <string name="set_fullscreen_sub">Hide the status and navigation bars. Swipe from the screen edge to show them.</string>
+    <string name="chat_save_photo">Save to gallery</string>
+    <string name="chat_saved">Saved to Pictures/ProjectZest</string>
+    <string name="chat_save_fail">Could not save the photo</string>
+    <string name="chat_swipe_reply">Reply</string>
+    <string name="flt_sender">From (name)</string>
+    <string name="flt_type">Type</string>
+    <string name="flt_all">All</string>
+    <string name="flt_photos">Photos</string>
+    <string name="flt_links">Links</string>
+    <string name="flt_when">When</string>
+    <string name="flt_any_time">Any time</string>
+    <string name="flt_24h">24 hours</string>
+    <string name="flt_7d">7 days</string>
+    <string name="flt_30d">30 days</string>
+    <string name="flt_local_hint">Filters only: searching the messages already loaded in the chat.</string>
+    <string name="chat_mic">Voice message</string>
+    <string name="chat_rec_send">Send</string>
+    <string name="chat_rec_cancel">Cancel recording</string>
+    <string name="chat_recording">Recording…</string>
+    <string name="chat_voice_fail">Could not record or play the voice message</string>
+    <string name="chat_voice_big">The voice message is too long, keep it under about 25 seconds</string>
+    <string name="chat_mic_denied">Microphone permission is needed to record</string>
+    <string name="chat_play">Play</string>
+    <string name="chat_pause">Stop</string>
+    <string name="chat_gif_big">This GIF is too big (the limit is about 58 KB)</string>
+    <string name="chat_thread_title">Thread</string>
+    <string name="chat_thread_open">View thread</string>
+    <string name="chat_replies_n">%1$d replies</string>
+    <string name="chat_share">Share</string>
+    <string name="chat_seen_by">Seen by %1$d</string>
+    <string name="chat_thread_hint">Only replies already loaded in the chat are listed.</string>
+    <string name="chat_page_title">Profile page</string>
+    <string name="chat_page_open">View page</string>
+    <string name="chat_page_my">My page</string>
+    <string name="chat_page_edit">Edit profile</string>
+    <string name="chat_page_na">This profile is not available</string>
+    <string name="chat_page_online">Online now</string>
+    <string name="chat_page_seen">Last seen %1$s</string>
+    <string name="chat_page_joined">Joined %1$s</string>
+    <string name="chat_page_phone">Phone: %1$s</string>
+    <string name="chat_page_bday">Birthday: %1$s</string>
+    <string name="chat_post_add">Add a photo post</string>
+    <string name="chat_post_caption">Caption (optional)</string>
+    <string name="chat_post_publish">Post</string>
+    <string name="chat_posts_none">No posts yet</string>
+    <string name="chat_post_archive">Archive</string>
+    <string name="chat_post_unarchive">Unarchive</string>
+    <string name="chat_post_delete">Delete post</string>
+    <string name="chat_post_delete_confirm">Delete this post?</string>
+    <string name="chat_post_full">You reached the limit of posts</string>
+    <string name="chat_held">Sent for approval. It will show up after a moderator approves it.</string>
+    <string name="chat_block">Block</string>
+    <string name="chat_unblock">Unblock</string>
+    <string name="chat_block_hint">A blocked person cannot see your profile page.</string>
+    <string name="chat_blocked_list">Blocked people</string>
+    <string name="chat_block_full">Your block list is full</string>
+    <string name="chat_top">Top</string>
+    <string name="chat_top_solvers">Top solvers (week)</string>
+    <string name="chat_top_members">Most active</string>
+    <string name="chat_top_solutions">Solutions</string>
+    <string name="chat_top_none">Nothing yet</string>
+    <string name="chat_top_solves_n">%1$d solved</string>
+    <string name="chat_sol_question">Question</string>
+    <string name="chat_sol_answer">Answer</string>
+    <string name="chat_solve">✅ Mark as solved</string>
+    <string name="chat_unsolve">↩️ Re-open</string>
+    <string name="chat_solved">Solved</string>
+    <string name="chat_solved_ask">Did it work?</string>
+    <string name="chat_sol_save">⭐ Save as solution</string>
+    <string name="chat_sol_saved">Saved to solutions</string>
+    <string name="chat_panel">Moderator panel</string>
+    <string name="chat_panel_reports">Reports</string>
+    <string name="chat_panel_pending">Waiting</string>
+    <string name="chat_panel_log">Action log</string>
+    <string name="chat_panel_none">Nothing here</string>
+    <string name="chat_report_dismiss">Dismiss</string>
+    <string name="chat_report_times">%1$d reports</string>
+    <string name="chat_pend_ok">Approve</string>
+    <string name="chat_pend_no">Reject</string>
+    <string name="chat_pend_voice">🎤 Voice message</string>
+    <string name="chat_pend_post">Post</string>
+    <string name="chat_approve_toggle">Photos and voice need approval</string>
+    <string name="chat_uname_set">Set a username</string>
+    <string name="chat_uname_change">Change username</string>
+    <string name="chat_uname_hint">3 to 20 letters, numbers or _. Nobody else can have the same one.</string>
+    <string name="chat_uname_saved">Username saved</string>
+    <string name="chat_uname_taken">This username is already taken</string>
+    <string name="chat_uname_bad">Use 3 to 20 English letters, numbers or _</string>
+    <string name="load_more">Load more</string>
+    <string name="expand">Expand</string>
+    <string name="collapse">Collapse</string>
+    <string name="back_to_top">Back to top</string>
+    <string name="cl_error">Couldn’t load the builds. Check your connection and try again.</string>
+</resources>

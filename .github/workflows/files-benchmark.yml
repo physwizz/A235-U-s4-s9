@@ -1,0 +1,58 @@
+# Startup and scroll benchmarks for Zile on every pull request that touches android-files.
+# Fails when a number in android-files/benchmark-limits.json is exceeded (see tools/check-benchmark.py).
+# Runs on a shared emulator: the limits are "clearly worse" limits, not phone goals.
+name: Zile benchmarks
+
+on:
+  pull_request:
+    paths:
+      - "android-files/**"
+      - ".github/workflows/files-benchmark.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: files-benchmark-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+      - name: Run the benchmarks on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: default
+          disable-animations: true
+          working-directory: android-files
+          script: gradle -PzileProfile :baselineprofile:connectedBenchmarkAndroidTest -Pandroid.testInstrumentationRunnerArguments.class=com.projectzest.files.baselineprofile.ZileBenchmarks --no-daemon
+      - name: Compare with the limits
+        working-directory: android-files
+        run: |
+          json=$(find baselineprofile/build/outputs -name '*benchmarkData.json' | head -n 1)
+          test -n "$json" || { echo "no benchmarkData.json was produced" >&2; exit 1; }
+          python3 tools/check-benchmark.py "$json" benchmark-limits.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: zile-benchmark-results
+          path: android-files/baselineprofile/build/outputs/connected_android_test_additional_output/**
+          if-no-files-found: warn

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="sc_read_short">Read logcat</string>
+    <string name="sc_read_long">Read and analyze logcat</string>
+    <string name="sc_analyze_short">Analyze recording</string>
+    <string name="sc_analyze_long">Analyze the saved recording</string>
+    <string name="sc_live_short">Live log</string>
+    <string name="sc_live_long">Start the live log</string>
+</resources>

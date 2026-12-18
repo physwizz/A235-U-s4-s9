@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Shizuku provider: off below Android 7 (the library needs API 24) -->
+    <bool name="shizuku_on">false</bool>
+</resources>

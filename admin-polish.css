@@ -1,0 +1,38 @@
+/* Admin polish: shared tokens, phone layout (820 / 480), touch targets, table scroll,
+   empty states, skeletons, "load more". Additive: the classic admin.css stays untouched. */
+body.adm{--adm-gap:12px;--adm-r:14px;--adm-touch:44px;--adm-danger:#f87171;--adm-ok:var(--ok,#4ade80)}
+html[data-theme="light"] body.adm{--adm-danger:#b91c1c;--adm-ok:#15803d}
+body.adm .adm-content table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+body.adm .adm-content pre,body.adm .adm-content code{max-width:100%;overflow-x:auto;overflow-wrap:anywhere}
+body.adm .adm-content img,body.adm .adm-content canvas{max-width:100%;height:auto}
+body.adm .adm-content .btn.danger,body.adm .adm-content .btn.sm.danger{border-color:var(--adm-danger);color:var(--adm-danger)}
+@media(pointer:coarse){
+  body.adm .btn,body.adm .adm-tabs button,body.adm .adm-out,body.adm .field,body.adm select.field,body.adm .adm-grp-h{min-height:var(--adm-touch)}
+  body.adm .btn.sm{min-height:var(--adm-touch);padding-inline:16px}
+}
+@media(max-width:480px){
+  body.adm .adm-wrap{padding-inline:12px}
+  body.adm .adm-content .card,body.adm .card{padding:16px;border-radius:var(--adm-r)}
+  body.adm .adm-content h2{font-size:1.25rem}
+  body.adm .ac-row{flex-direction:column;align-items:stretch}
+  body.adm .ac-row .btn,body.adm .row2 .btn{width:100%;text-align:center}
+  body.adm .row2{flex-wrap:wrap}
+  body.adm #msg{inset-inline:8px;width:auto}
+}
+/* empty state: one sentence, one hint, optional button */
+body.adm .adm-empty{display:grid;justify-items:center;gap:6px;text-align:center;padding:28px 16px;border:1px dashed var(--line);border-radius:var(--adm-r);color:var(--muted)}
+body.adm .adm-empty b{color:var(--text);font-weight:600}
+body.adm .adm-empty .btn{margin-top:6px}
+/* skeleton rows while a list loads */
+body.adm .adm-skel{display:grid;gap:10px;margin:10px 0}
+body.adm .adm-skel i{display:block;height:44px;border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--line) 55%,transparent),color-mix(in srgb,var(--line) 25%,transparent),color-mix(in srgb,var(--line) 55%,transparent));background-size:200% 100%;animation:adm-skel 1.2s linear infinite}
+@keyframes adm-skel{to{background-position:-200% 0}}
+/* long lists: first N rows, then a button */
+body.adm .adm-pg-hide{display:none}
+body.adm .adm-pg-off .adm-pg-hide{display:revert}
+body.adm .adm-pg-off [hidden],body.adm .adm-pg-hide[hidden]{display:none!important}
+body.adm .adm-more{display:flex;justify-content:center;margin:12px 0 0}
+body.adm .adm-pg-off+.adm-more{display:none}
+/* sample-data card (only with ?demo=1) */
+body.adm .adm-demo{border-style:dashed}
+body.adm .adm-demo-tag{display:inline-block;font-size:.75rem;padding:2px 10px;border-radius:99px;border:1px solid var(--adm-danger);color:var(--adm-danger);margin-inline-start:8px;vertical-align:middle}

@@ -1,0 +1,18 @@
+name: Setup Android build
+description: JDK 17 + Android SDK platform 35 + pinned Gradle (used by all Zest Log jobs, so the setup lives in one place)
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: "17"
+    - name: Accept Android SDK licenses and install platform 35
+      shell: bash
+      run: |
+        yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+        "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+    - uses: gradle/actions/setup-gradle@v4
+      with:
+        gradle-version: "8.10.2"
+        cache-read-only: ${{ github.ref != 'refs/heads/main' }}

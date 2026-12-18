@@ -1,0 +1,29 @@
+{
+ "prefetch": [
+  {
+   "where": {
+    "and": [
+     {
+      "href_matches": "/*"
+     },
+     {
+      "not": {
+       "href_matches": [
+        "/admin*",
+        "/chat.html",
+        "/sw.js",
+        "/config.js"
+       ]
+      }
+     },
+     {
+      "not": {
+       "selector_matches": "[download],[target=_blank]"
+      }
+     }
+    ]
+   },
+   "eagerness": "moderate"
+  }
+ ]
+}

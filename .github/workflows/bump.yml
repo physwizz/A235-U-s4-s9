@@ -1,0 +1,29 @@
+name: Bump version
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Bump version only if needed
+        run: python3 tools/build.py --check || python3 tools/build.py --bump
+      - name: Add a CHANGELOG entry for the live version
+        run: |
+          python3 - <<'PY'
+          import re
+          site = re.search(r'\?v=(\d+)', open('index.html', encoding='utf-8').read()).group(1)
+          t = open('CHANGELOG.md', encoding='utf-8').read()
+          m = re.search(r'^## v(\d+)', t, re.M)
+          if m.group(1) != site:
+              entry = f"## v{site} — Assistant worker uses OpenRouter\n\n- `worker.js`: `/api/assistant` now calls OpenRouter (secret `OPENROUTER_API_KEY`, optional `OPENROUTER_MODEL`).\n\n"
+              open('CHANGELOG.md', 'w', encoding='utf-8').write(t[:m.start()] + entry + t[m.start():])
+          PY
+      - run: python3 tools/build.py --check
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "chore: bump version and changelog"
+          git push

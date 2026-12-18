@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Zile: white Z on a two-tone blue diagonal (background colour #1E3A8A is the dark half). Z sits inside the 66dp safe zone of the 108dp adaptive-icon canvas. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#3B82F6"
+        android:pathData="M108,0 V108 H0 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M28,28 H80 V43 L53,65 H80 V80 H28 V65 L55,43 H28 Z" />
+</vector>
